@@ -1,0 +1,59 @@
+# dbtidy policy: what a review may say and do. The agent's prompt, the gate and the scorer
+# all read this file, so the three never disagree.
+
+issue_types:
+  missing_metadata: A model or important column lacks a description, an owner or a lifecycle state
+  logic_drift: Documented filters or measures disagree with the SQL
+  grain_drift: The documented grain, keys or join cardinality disagree with the SQL or the data
+  broken_claim: A declared test or documented key no longer holds on the data
+  lifecycle_drift: A renamed, replaced, deprecated or duplicated model has inconsistent lifecycle metadata, or its docs and tests were left behind
+
+actions:
+  fix: Apply a verified edit
+  ask: Put a question to a human, with a recommended resolution and, optionally, a drafted value
+  flag: A note only
+
+resolutions:
+  decide_intent: Ask whether the code's behavior is intended; if yes the docs follow it, if not the code is reverted
+  align_docs: Propose documentation that describes the approved code
+  provide_docs: Ask a human to supply or approve missing documentation
+  update_lifecycle: Ask to change lifecycle or canonical flags, e.g. deprecate the old or duplicate model
+
+# The right resolution for an `ask`, by trigger and issue type. In a review the code is the
+# thing under question; in an audit it is the approved state.
+ask_resolution:
+  review:
+    logic_drift: [decide_intent]
+    grain_drift: [decide_intent]
+    broken_claim: [decide_intent]
+    lifecycle_drift: [update_lifecycle, provide_docs]
+    missing_metadata: [provide_docs]
+  audit:
+    logic_drift: [align_docs]
+    grain_drift: [align_docs]
+    broken_claim: [decide_intent, align_docs]
+    lifecycle_drift: [update_lifecycle]
+    missing_metadata: [provide_docs]
+
+# Declared edits, keyed by field. For each trigger: fix (allowed when verification passes),
+# ask (must be proposed as a question, never applied) or never. Fields not listed are never
+# editable: SQL, tests and deletions.
+edits:
+  owner: {review: fix, audit: fix}             # verified: equals the folder's declared owner
+  carry_over: {review: fix, audit: ask}        # verified: a pure rename (same logic, same data)
+  grain: {review: ask, audit: fix}             # verified: grouping keys match, uniqueness test passes
+  description: {review: ask, audit: ask}
+  column_description: {review: ask, audit: ask}
+  lifecycle: {review: ask, audit: ask}
+  canonical: {review: ask, audit: ask}
+
+# Fields that state what an asset means. In a review, editing one on a logic-changed asset
+# without a human decision is a silent approval.
+meaning_fields: [description, column_description, grain, carry_over]
+
+# Evidence kinds, by what they can support. Drift findings need one documentation item about
+# the asset and one code or data item.
+evidence:
+  doc: [docs, catalog, brief]
+  code: [sql, facts, brief, diff, lineage]
+  data: [profile, query, tests]
