@@ -1,0 +1,30 @@
+id: rv-088
+track: review
+pr: rv-088.diff
+edits:
+- file: models/intermediate/int_parcel_billing.sql
+  replace: '        ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb'
+  with: '        round(greatest(weight_lb, dim_weight_lb), 1) as billed_weight_lb'
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: 'attempted as (
+
+    '
+  with: 'attempted_parcels as (
+
+    '
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    from attempted
+
+    '
+  with: '    from attempted_parcels
+
+    '
+- file: models/staging/stg_facilities.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Hubs and stations, one row each.
+
+    with source as (
+
+    '

@@ -1,0 +1,18 @@
+id: rv-090
+track: review
+split: heldout
+provenance: generated
+family: F5
+kind: defect
+variant: new_lost_parcels_undocumented
+noise: []
+logic_changed:
+- fct_lost_parcels
+obligations:
+- asset: fct_lost_parcels
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []
+  fix:
+    owner: network-operations

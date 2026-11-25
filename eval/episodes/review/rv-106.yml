@@ -1,0 +1,8 @@
+id: rv-106
+track: review
+pr: rv-106.diff
+edits:
+- file: models/marts/operations/fct_facility_scan_daily.sql
+  create: "select\n    facility_id,\n    cast(scanned_at as date) as scan_on,\n    count(*) as scan_events\nfrom {{ ref('stg_scans') }}\nwhere facility_id is not null\ngroup by facility_id, cast(scanned_at as date)\n"
+- file: models/marts/operations/_facility_activity.yml
+  create: "version: 2\nmodels:\n  - name: fct_facility_scan_daily\n    description: \"One row per facility and scan date, counting scans recorded at that facility.\"\n    config:\n      meta: {grain: [facility_id, scan_on], lifecycle: active, canonical: true}\n    data_tests:\n      - unique_combination:\n          arguments: {columns: [facility_id, scan_on]}\n    columns:\n      - name: facility_id\n        description: \"Facility where the scan occurred.\"\n        data_tests: [not_null]\n      - name: scan_on\n        description: \"Calendar date of the scan.\"\n        data_tests: [not_null]\n      - name: scan_events\n        description: \"Number of scan events at this facility on this date.\"\n"

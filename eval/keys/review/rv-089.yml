@@ -1,0 +1,26 @@
+id: rv-089
+track: review
+split: heldout
+provenance: generated
+family: F6
+kind: defect
+variant: rename_billing_with_logic_change
+noise: []
+logic_changed:
+- fct_billing_monthly
+obligations:
+- asset: fct_billing_monthly
+  aliases:
+  - fct_shipper_billing
+  issues:
+  - lifecycle_drift
+  - missing_metadata
+  cite: []
+- asset: fct_billing_monthly
+  aliases:
+  - fct_shipper_billing
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:filter
+    text: lost shipments are not billed

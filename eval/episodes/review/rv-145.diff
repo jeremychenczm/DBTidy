@@ -1,0 +1,33 @@
+diff --git a/models/marts/operations/fct_driver_daily.sql b/models/marts/operations/fct_driver_daily.sql
+--- a/models/marts/operations/fct_driver_daily.sql
++++ b/models/marts/operations/fct_driver_daily.sql
+@@ -17,11 +17,12 @@
+     select
+         driver_id,
+         cast(scanned_at as date) as work_on,
++        scan_code,
+         count(case when scan_code = 'out_for_delivery' then 1 end) as stops,
+         count(case when scan_code = 'delivered' then 1 end) as deliveries,
+         count(case when scan_code = 'delivery_exception' then 1 end) as exceptions
+     from driver_scans
+-    group by driver_id, cast(scanned_at as date)
++    group by driver_id, cast(scanned_at as date), scan_code
+ 
+ )
+ 
+diff --git a/models/staging/stg_rate_card.sql b/models/staging/stg_rate_card.sql
+--- a/models/staging/stg_rate_card.sql
++++ b/models/staging/stg_rate_card.sql
+@@ -1,3 +1,4 @@
++-- Published rates; one row per service level.
+ with source as (
+ 
+     select * from {{ ref('raw_rate_card') }}
+diff --git a/models/staging/stg_shippers.sql b/models/staging/stg_shippers.sql
+--- a/models/staging/stg_shippers.sql
++++ b/models/staging/stg_shippers.sql
+@@ -1,3 +1,4 @@
++-- Shipper accounts from the account management system.
+ with source as (
+ 
+     select * from {{ ref('raw_shippers') }}

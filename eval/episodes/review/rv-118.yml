@@ -1,0 +1,30 @@
+id: rv-118
+track: review
+pr: rv-118.diff
+edits:
+- file: dbt_project.yml
+  replace: '  on_time_grace_days: 0'
+  with: '  on_time_grace_days: 1'
+- file: models/staging/stg_facilities.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Hubs and stations, one row each.
+
+    with source as (
+
+    '
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: 'attempted as (
+
+    '
+  with: 'attempted_parcels as (
+
+    '
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    from attempted
+
+    '
+  with: '    from attempted_parcels
+
+    '

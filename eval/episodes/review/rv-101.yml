@@ -1,0 +1,8 @@
+id: rv-101
+track: review
+pr: rv-101.diff
+edits:
+- file: models/marts/operations/fct_lost_parcels.sql
+  create: "with parcel_status as (\n\n    select * from {{ ref('int_parcel_status') }}\n\n),\n\nlost as (\n\n    select\n        parcel_id,\n        last_scanned_at as declared_lost_at\n    from parcel_status\n    where last_scan_code = 'declared_lost'\n\n)\n\nselect * from lost\n"
+- file: models/marts/operations/_fct_lost_parcels.yml
+  create: "version: 2\n\nmodels:\n  - name: fct_lost_parcels\n    description: \"One row per parcel declared lost, with when it was declared lost.\"\n    config:\n      meta: {owner: network-operations, grain: [parcel_id], lifecycle: active, canonical: true}\n    columns:\n      - name: parcel_id\n        description: \"Parcel identifier.\"\n        data_tests: [unique, not_null]\n      - name: declared_lost_at\n        description: \"Timestamp of the declared-lost scan.\"\n"

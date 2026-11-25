@@ -1,0 +1,16 @@
+id: rv-147
+track: review
+pr: rv-147.diff
+edits:
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '        round(count(case when delivered_first_attempt then 1 end) / count(*), 4) as first_attempt_rate'
+  with: '        round(count(case when delivered_first_attempt then 1 end) / count(*), 3) as first_attempt_rate'
+- file: models/staging/stg_rate_card.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Published rates; one row per service level.
+
+    with source as (
+
+    '

@@ -1,0 +1,12 @@
+diff --git a/models/staging/stg_parcels.sql b/models/staging/stg_parcels.sql
+--- a/models/staging/stg_parcels.sql
++++ b/models/staging/stg_parcels.sql
+@@ -9,7 +9,7 @@
+     select
+         parcel_id,
+         shipment_id,
+-        weight_lb,
++        round(weight_lb * 0.4536, 2) as weight_lb,
+         length_in,
+         width_in,
+         height_in

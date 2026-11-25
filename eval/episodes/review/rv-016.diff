@@ -1,0 +1,33 @@
+diff --git a/models/intermediate/int_shipments.sql b/models/intermediate/int_shipments.sql
+--- a/models/intermediate/int_shipments.sql
++++ b/models/intermediate/int_shipments.sql
+@@ -56,7 +56,7 @@
+         case
+             when parcel_rollup.any_lost then 'lost'
+             when parcel_rollup.any_returned then 'returned_to_shipper'
+-            when parcel_rollup.delivered_parcels = parcel_rollup.parcel_count then 'delivered'
++            when parcel_rollup.delivered_parcels >= 1 then 'delivered'
+             else 'in_transit'
+         end as final_status,
+         case
+diff --git a/models/marts/operations/fct_first_attempt.sql b/models/marts/operations/fct_first_attempt.sql
+--- a/models/marts/operations/fct_first_attempt.sql
++++ b/models/marts/operations/fct_first_attempt.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-attempted as (
++attempted_parcels as (
+ 
+     select *
+     from parcels
+@@ -20,7 +20,7 @@
+         count(*) as parcels_attempted,
+         count(case when delivered_first_attempt then 1 end) as delivered_first_attempt,
+         round(count(case when delivered_first_attempt then 1 end) / count(*), 4) as first_attempt_rate
+-    from attempted
++    from attempted_parcels
+     group by first_attempt_facility_id, first_attempt_on
+ 
+ )

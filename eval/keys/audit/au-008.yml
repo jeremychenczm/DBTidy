@@ -1,0 +1,19 @@
+id: au-008
+track: audit
+split: heldout
+provenance: generated
+family: A3
+kind: defect
+variant: audit_parcel_status_undocumented
+scope:
+- int_parcel_status
+- stg_rate_card
+- int_parcel_billing
+obligations:
+- asset: int_parcel_status
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []
+  fix:
+    owner: data-platform

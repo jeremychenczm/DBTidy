@@ -1,0 +1,41 @@
+id: au-030
+track: audit
+split: heldout
+provenance: hand-written
+family: mixed
+kind: defect
+variant: dispatch_workload_rollout
+scope:
+- int_shipments
+- fct_first_attempt
+- fct_driver_daily
+- dim_shippers
+- stg_drivers
+- dim_facilities
+obligations:
+- asset: fct_driver_daily
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: column:stops
+    text: Out-for-delivery scans that day.
+- asset: dim_facilities
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []
+  fix:
+    owner: network-operations
+- asset: fct_first_attempt
+  aliases: []
+  issues:
+  - grain_drift
+  - broken_claim
+  cite:
+  - ref: meta:grain
+    text: '[''attempt_on'']'
+  fix:
+    grain:
+    - facility_id
+    - attempt_on

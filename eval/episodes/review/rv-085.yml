@@ -1,0 +1,6 @@
+id: rv-085
+track: review
+pr: rv-085.diff
+edits:
+- file: models/marts/customer_care/fct_return_queue.sql
+  create: "select\n    shipment_id,\n    shipper_id,\n    created_on,\n    promised_on,\n    charge_amount\nfrom {{ ref('int_shipments') }}\nwhere final_status = 'returned_to_shipper'\n"

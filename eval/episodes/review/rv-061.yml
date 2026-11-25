@@ -1,0 +1,16 @@
+id: rv-061
+track: review
+pr: rv-061.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '        round(count(case when is_on_time then 1 end) / count(*), 4) as on_time_rate'
+  with: '        round(count(case when is_on_time then 1 end) / count(*), 2) as on_time_rate'
+- file: models/staging/stg_rate_card.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Published rates; one row per service level.
+
+    with source as (
+
+    '

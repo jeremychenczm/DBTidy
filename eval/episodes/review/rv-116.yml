@@ -1,0 +1,25 @@
+id: rv-116
+track: review
+pr: rv-116.diff
+edits:
+- file: models/intermediate/int_shipments.sql
+  replace: rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount
+  with: (rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb) * 1.08 as charge_amount
+- file: models/staging/stg_facilities.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Hubs and stations, one row each.
+
+    with source as (
+
+    '
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: 'daily as (
+
+    '
+  with: '-- One row per driver and day they scanned anything.
+
+    daily as (
+
+    '

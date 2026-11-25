@@ -1,0 +1,24 @@
+diff --git a/models/marts/operations/_operations.yml b/models/marts/operations/_operations.yml
+--- a/models/marts/operations/_operations.yml
++++ b/models/marts/operations/_operations.yml
+@@ -50,7 +50,7 @@
+         description: "Driver identifier."
+         data_tests: [not_null]
+       - name: work_on
+-        description: "Work day."
++        description: "Calendar date of the scan activity."
+         data_tests: [not_null]
+       - name: stops
+         description: "Out-for-delivery scans that day."
+diff --git a/models/marts/operations/fct_driver_daily.sql b/models/marts/operations/fct_driver_daily.sql
+--- a/models/marts/operations/fct_driver_daily.sql
++++ b/models/marts/operations/fct_driver_daily.sql
+@@ -8,7 +8,7 @@
+ 
+     select *
+     from scans
+-    where driver_id is not null
++    where scanned_at is not null
+ 
+ ),
+ 

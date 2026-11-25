@@ -1,0 +1,45 @@
+diff --git a/models/marts/operations/_operations.yml b/models/marts/operations/_operations.yml
+--- a/models/marts/operations/_operations.yml
++++ b/models/marts/operations/_operations.yml
+@@ -2,7 +2,7 @@
+ 
+ models:
+   - name: fct_daily_on_time
+-    description: "On-time delivery rate by promised date, one row per promised date. Counts delivered shipments only; in-transit, returned and lost shipments are excluded. A shipment is on time when its last parcel is delivered on or before the promised date."
++    description: "On-time delivery rate by promised date, one row per promised date. Counts delivered and returned shipments; in-transit, returned and lost shipments are excluded. A shipment is on time when its last parcel is delivered on or before the promised date."
+     config:
+       meta: {owner: network-operations, grain: [promised_on], lifecycle: active, canonical: true}
+     columns:
+diff --git a/models/marts/operations/fct_daily_on_time.sql b/models/marts/operations/fct_daily_on_time.sql
+--- a/models/marts/operations/fct_daily_on_time.sql
++++ b/models/marts/operations/fct_daily_on_time.sql
+@@ -8,7 +8,7 @@
+ 
+     select *
+     from shipments
+-    where final_status in {{ delivered_statuses() }}
++    where final_status in ('delivered', 'returned_to_shipper')
+ 
+ ),
+ 
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -10,7 +10,7 @@
+ 
+ ),
+ 
+-volume as (
++shipment_volume as (
+ 
+     select
+         shipper_id,
+@@ -35,7 +35,7 @@
+         round(volume.on_time_rate, 4) as on_time_rate,
+         coalesce(volume.lost_shipments, 0) as lost_shipments
+     from shippers
+-    left join volume on shippers.shipper_id = volume.shipper_id
++    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id
+ 
+ )
+ 

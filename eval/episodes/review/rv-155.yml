@@ -1,0 +1,10 @@
+id: rv-155
+track: review
+pr: rv-155.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    where final_status in {{ delivered_statuses() }}'
+  with: '    where final_status in (''delivered'', ''returned_to_shipper'')'
+- file: models/marts/operations/_operations.yml
+  replace: Counts delivered shipments only;
+  with: Counts delivered and returned shipments;

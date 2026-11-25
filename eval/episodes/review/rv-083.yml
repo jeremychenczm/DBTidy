@@ -1,0 +1,16 @@
+id: rv-083
+track: review
+pr: rv-083.diff
+edits:
+- file: models/marts/operations/dim_facilities.sql
+  replace: '    left join headcount on facilities.facility_id = headcount.facility_id'
+  with: '    join headcount on headcount.facility_id = facilities.facility_id'
+- file: models/staging/stg_facilities.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Hubs and stations, one row each.
+
+    with source as (
+
+    '

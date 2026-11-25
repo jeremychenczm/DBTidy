@@ -1,0 +1,24 @@
+diff --git a/models/intermediate/int_shipments.sql b/models/intermediate/int_shipments.sql
+--- a/models/intermediate/int_shipments.sql
++++ b/models/intermediate/int_shipments.sql
+@@ -62,7 +62,7 @@
+         case
+             when parcel_rollup.delivered_parcels = parcel_rollup.parcel_count then parcel_rollup.last_delivered_at
+         end as delivered_at,
+-        rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount
++        rates.base_rate * parcel_rollup.parcel_count + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount
+     from shipments
+     left join parcel_rollup on shipments.shipment_id = parcel_rollup.shipment_id
+     left join rates on shipments.service_level = rates.service_level
+diff --git a/models/staging/_staging.yml b/models/staging/_staging.yml
+--- a/models/staging/_staging.yml
++++ b/models/staging/_staging.yml
+@@ -69,7 +69,7 @@
+         description: "Service level the rates apply to."
+         data_tests: [unique, not_null]
+       - name: base_rate
+-        description: "Flat charge per shipment, in US dollars."
++        description: "Service-level flat rate, in US dollars."
+       - name: per_lb_rate
+         description: "Charge per billed pound, in US dollars."
+ 

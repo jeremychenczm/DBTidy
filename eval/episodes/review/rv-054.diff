@@ -1,0 +1,33 @@
+diff --git a/models/marts/operations/_operations.yml b/models/marts/operations/_operations.yml
+--- a/models/marts/operations/_operations.yml
++++ b/models/marts/operations/_operations.yml
+@@ -39,7 +39,7 @@
+         description: "Parcels delivered on the first attempt divided by parcels attempted."
+ 
+   - name: fct_driver_daily
+-    description: "Daily workload per driver, one row per driver and work day. Stops are out-for-delivery scans; deliveries and exceptions are delivered and delivery-exception scans by the same driver."
++    description: "Daily workload per driver, one row per driver and work day. Stops are out-for-delivery or delivery-exception scans; deliveries and exceptions are delivered and delivery-exception scans by the same driver."
+     config:
+       meta: {owner: network-operations, grain: [driver_id, work_on], lifecycle: active, canonical: true}
+     data_tests:
+@@ -53,7 +53,7 @@
+         description: "Work day."
+         data_tests: [not_null]
+       - name: stops
+-        description: "Out-for-delivery scans that day."
++        description: "Out-for-delivery and delivery-exception scans that day."
+       - name: deliveries
+         description: "Delivered scans that day."
+       - name: exceptions
+diff --git a/models/marts/operations/fct_driver_daily.sql b/models/marts/operations/fct_driver_daily.sql
+--- a/models/marts/operations/fct_driver_daily.sql
++++ b/models/marts/operations/fct_driver_daily.sql
+@@ -17,7 +17,7 @@
+     select
+         driver_id,
+         cast(scanned_at as date) as work_on,
+-        count(case when scan_code = 'out_for_delivery' then 1 end) as stops,
++        count(case when scan_code in ('out_for_delivery', 'delivery_exception') then 1 end) as stops,
+         count(case when scan_code = 'delivered' then 1 end) as deliveries,
+         count(case when scan_code = 'delivery_exception' then 1 end) as exceptions
+     from driver_scans

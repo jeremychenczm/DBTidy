@@ -1,0 +1,13 @@
+id: au-006
+track: audit
+scope:
+- int_parcel_status
+- stg_facilities
+- int_parcel_billing
+- stg_scans
+- stg_rate_card
+- stg_shipments
+edits:
+- file: dbt_project.yml
+  replace: '  dim_divisor: 139'
+  with: '  dim_divisor: 166'

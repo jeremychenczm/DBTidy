@@ -1,0 +1,24 @@
+id: rv-148
+track: review
+split: heldout
+provenance: generated
+family: F2
+kind: defect
+variant: billed_weight_tenths
+noise: []
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+obligations:
+- asset: int_parcel_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:rounding
+    text: rounded up to the next whole pound
+  - ref: column:billed_weight_lb
+    text: Weight the parcel is billed at, in whole pounds.

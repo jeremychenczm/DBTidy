@@ -1,0 +1,34 @@
+id: rv-078
+track: review
+pr: rv-078.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    where final_status in {{ delivered_statuses() }}'
+  with: '    where final_status in (''delivered'', ''returned_to_shipper'')'
+- file: models/marts/operations/_operations.yml
+  replace: Counts delivered shipments only;
+  with: Counts delivered and returned shipments;
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: 'attempted as (
+
+    '
+  with: 'attempted_parcels as (
+
+    '
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    from attempted
+
+    '
+  with: '    from attempted_parcels
+
+    '
+- file: models/marts/shippers/dim_shippers.sql
+  replace: 'volume as (
+
+    '
+  with: 'shipment_volume as (
+
+    '
+- file: models/marts/shippers/dim_shippers.sql
+  replace: '    left join volume on shippers.shipper_id = volume.shipper_id'
+  with: '    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id'

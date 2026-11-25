@@ -1,0 +1,16 @@
+id: rv-028
+track: review
+pr: rv-028.diff
+edits:
+- file: macros/billable_statuses.sql
+  replace: '    (''delivered'', ''in_transit'', ''returned_to_shipper'')'
+  with: '    (''in_transit'', ''delivered'')'
+- file: models/staging/stg_rate_card.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Published rates; one row per service level.
+
+    with source as (
+
+    '

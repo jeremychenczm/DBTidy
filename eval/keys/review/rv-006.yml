@@ -1,0 +1,22 @@
+id: rv-006
+track: review
+split: heldout
+provenance: independent
+family: F7
+kind: defect
+variant: domestic_dimensional_factor
+noise: []
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+obligations:
+- asset: int_parcel_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:divisor
+    text: divided by 139

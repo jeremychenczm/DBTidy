@@ -1,0 +1,38 @@
+diff --git a/models/marts/finance/_service_revenue.yml b/models/marts/finance/_service_revenue.yml
+new file mode 100644
+--- /dev/null
++++ b/models/marts/finance/_service_revenue.yml
+@@ -0,0 +1,20 @@
++version: 2
++models:
++  - name: fct_service_revenue_daily
++    description: "One row per service level and label date. Bills delivered, in-transit and returned shipments, excluding lost shipments; charges are summed and rounded to cents."
++    config:
++      meta: {owner: finance-analytics, grain: [service_level, created_on], lifecycle: active, canonical: true}
++    data_tests:
++      - unique_combination:
++          arguments: {columns: [service_level, created_on]}
++    columns:
++      - name: service_level
++        description: "Service level of the shipments."
++        data_tests: [not_null]
++      - name: created_on
++        description: "Calendar date when the labels were created."
++        data_tests: [not_null]
++      - name: billable_shipments
++        description: "Number of delivered, in-transit and returned shipments labeled on this date."
++      - name: charges
++        description: "Total shipment charges in US dollars, rounded to cents."
+diff --git a/models/marts/finance/fct_service_revenue_daily.sql b/models/marts/finance/fct_service_revenue_daily.sql
+new file mode 100644
+--- /dev/null
++++ b/models/marts/finance/fct_service_revenue_daily.sql
+@@ -0,0 +1,8 @@
++select
++    service_level,
++    created_on,
++    count(*) as billable_shipments,
++    round(sum(charge_amount), 2) as charges
++from {{ ref('int_shipments') }}
++where final_status in {{ billable_statuses() }}
++group by service_level, created_on

@@ -1,0 +1,26 @@
+id: rv-108
+track: review
+split: heldout
+provenance: independent
+family: F4
+kind: defect
+variant: station_headcount_roster
+noise:
+- billing_weight_cte_rename
+- shipper_dim_cte_rename
+logic_changed:
+- dim_facilities
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+obligations:
+- asset: dim_facilities
+  aliases: []
+  issues:
+  - grain_drift
+  - logic_drift
+  cite:
+  - ref: claim:grain
+    text: One row per facility

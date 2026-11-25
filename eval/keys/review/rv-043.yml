@@ -1,0 +1,22 @@
+id: rv-043
+track: review
+split: heldout
+provenance: generated
+family: F3
+kind: defect
+variant: on_time_by_service_level
+noise: []
+logic_changed:
+- fct_daily_on_time
+obligations:
+- asset: fct_daily_on_time
+  aliases: []
+  issues:
+  - grain_drift
+  - broken_claim
+  - logic_drift
+  cite:
+  - ref: claim:grain
+    text: one row per promised date
+  - ref: test:unique_fct_daily_on_time_promised_on
+    text: unique_fct_daily_on_time_promised_on

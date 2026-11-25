@@ -1,0 +1,22 @@
+id: rv-105
+track: review
+split: heldout
+provenance: generated
+family: F1
+kind: defect
+variant: on_time_counts_returned
+noise: []
+logic_changed:
+- fct_daily_on_time
+obligations:
+- asset: fct_daily_on_time
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:filter
+    text: Counts delivered shipments only
+  - ref: claim:excluded
+    text: in-transit, returned and lost shipments are excluded
+  - ref: column:delivered_shipments
+    text: Delivered shipments promised for that date.

@@ -1,0 +1,20 @@
+id: rv-096
+track: review
+split: heldout
+provenance: generated
+family: F1
+kind: defect
+variant: billing_drops_in_transit
+noise:
+- shipper_dim_cte_rename
+logic_changed:
+- dim_shippers
+- fct_shipper_billing
+obligations:
+- asset: fct_shipper_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:billed
+    text: Bills delivered, in-transit and returned shipments

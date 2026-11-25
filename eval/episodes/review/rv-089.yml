@@ -1,0 +1,9 @@
+id: rv-089
+track: review
+pr: rv-089.diff
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '    where final_status in {{ billable_statuses() }}'
+  with: '    where final_status in (''delivered'', ''in_transit'', ''returned_to_shipper'', ''lost'')'
+- file: models/marts/finance/fct_shipper_billing.sql
+  rename_to: models/marts/finance/fct_billing_monthly.sql

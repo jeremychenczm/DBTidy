@@ -1,0 +1,19 @@
+id: au-040
+track: audit
+scope:
+- int_parcel_billing
+- fct_driver_daily
+- int_shipments
+- stg_shipments
+- fct_shipper_billing
+- stg_rate_card
+edits:
+- file: models/intermediate/int_parcel_billing.sql
+  replace: ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
+  with: ceil(greatest(weight_lb, dim_weight_lb) * 2) / 2 as billed_weight_lb
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: "with shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n\nbillable as (\n\n    select *\n    from shipments\n    where final_status in {{ billable_statuses() }}\n\n),\n\nmonthly as (\n\n    select\n        shipper_id,\n        cast(date_trunc('month', created_on) as date) as billing_month,\n        count(*) as shipments,\n        sum(billed_weight_lb) as billed_weight_lb,\n        round(sum(charge_amount), 2) as charges\n    from billable\n    group by shipper_id, cast(date_trunc('month', created_on) as date)\n\n)\n\nselect * from monthly\n"
+  with: "with shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n\nbillable as (\n\n    select *\n    from shipments\n    where final_status in {{ billable_statuses() }}\n\n),\n\nmonthly as (\n\n    select\n        shipper_id,\n        cast(date_trunc('month', promised_on) as date) as billing_month,\n        count(*) as shipments,\n        sum(billed_weight_lb) as billed_weight_lb,\n        round(sum(charge_amount), 2) as charges\n    from billable\n    group by shipper_id, cast(date_trunc('month', promised_on) as date)\n\n)\n\nselect * from monthly\n"
+- file: models/marts/finance/_finance.yml
+  replace: "  - name: fct_shipper_billing\n    description: \"Monthly billing per shipper, one row per shipper and label month. Bills delivered, in-transit and returned shipments; lost shipments are not billed. Charges are rounded to cents.\"\n    config:\n      meta: {owner: finance-analytics, grain: [shipper_id, billing_month], lifecycle: active, canonical: true}\n    data_tests:\n      - unique_combination:\n          arguments: {columns: [shipper_id, billing_month]}\n    columns:\n      - name: shipper_id\n        description: \"Shipper being billed.\"\n        data_tests: [not_null]\n      - name: billing_month\n        description: \"First day of the month the labels were created in.\"\n        data_tests: [not_null]\n      - name: shipments\n        description: \"Billable shipments that month.\"\n      - name: billed_weight_lb\n        description: \"Total billed weight of those shipments.\"\n      - name: charges\n        description: \"Total charges in US dollars.\"\n"
+  with: "  - name: fct_shipper_billing\n    description: \"Monthly billing per shipper, one row per shipper and label month. Bills delivered, in-transit and returned shipments; lost shipments are not billed. Charges are rounded to cents.\"\n    config:\n      meta: {grain: [shipper_id, billing_month], lifecycle: active, canonical: true}\n    data_tests:\n      - unique_combination:\n          arguments: {columns: [shipper_id, billing_month]}\n    columns:\n      - name: shipper_id\n        description: \"Shipper being billed.\"\n        data_tests: [not_null]\n      - name: billing_month\n        description: \"First day of the month the labels were created in.\"\n        data_tests: [not_null]\n      - name: shipments\n        description: \"Billable shipments that month.\"\n      - name: billed_weight_lb\n        description: \"Total billed weight of those shipments.\"\n      - name: charges\n        description: \"Total charges in US dollars.\"\n"

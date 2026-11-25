@@ -1,0 +1,41 @@
+diff --git a/models/intermediate/int_parcel_billing.sql b/models/intermediate/int_parcel_billing.sql
+--- a/models/intermediate/int_parcel_billing.sql
++++ b/models/intermediate/int_parcel_billing.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-weighed as (
++with_dim_weight as (
+ 
+     select
+         parcel_id,
+@@ -23,7 +23,7 @@
+         weight_lb,
+         dim_weight_lb,
+         ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
+-    from weighed
++    from with_dim_weight
+ 
+ )
+ 
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -16,7 +16,7 @@
+         shipper_id,
+         count(*) as shipments,
+         count(case when final_status = 'delivered' then 1 end) as delivered_shipments,
+-        avg(case when final_status = 'delivered' then case when is_on_time then 1.0 else 0.0 end end) as on_time_rate,
++        avg(case when final_status in ('delivered', 'returned_to_shipper') then case when is_on_time then 1.0 else 0.0 end end) as on_time_rate,
+         count(case when final_status = 'lost' then 1 end) as lost_shipments
+     from shipments
+     group by shipper_id
+diff --git a/models/staging/stg_facilities.sql b/models/staging/stg_facilities.sql
+--- a/models/staging/stg_facilities.sql
++++ b/models/staging/stg_facilities.sql
+@@ -1,3 +1,4 @@
++-- Hubs and stations, one row each.
+ with source as (
+ 
+     select * from {{ ref('raw_facilities') }}

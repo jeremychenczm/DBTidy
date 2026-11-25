@@ -1,0 +1,41 @@
+diff --git a/models/intermediate/int_parcel_billing.sql b/models/intermediate/int_parcel_billing.sql
+--- a/models/intermediate/int_parcel_billing.sql
++++ b/models/intermediate/int_parcel_billing.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-weighed as (
++with_dim_weight as (
+ 
+     select
+         parcel_id,
+@@ -23,7 +23,7 @@
+         weight_lb,
+         dim_weight_lb,
+         ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
+-    from weighed
++    from with_dim_weight
+ 
+ )
+ 
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -32,7 +32,7 @@
+         shippers.home_state,
+         coalesce(volume.shipments, 0) as shipments,
+         coalesce(volume.delivered_shipments, 0) as delivered_shipments,
+-        round(volume.on_time_rate, 4) as on_time_rate,
++        round(volume.on_time_rate, 3) as on_time_rate,
+         coalesce(volume.lost_shipments, 0) as lost_shipments
+     from shippers
+     left join volume on shippers.shipper_id = volume.shipper_id
+diff --git a/models/staging/stg_drivers.sql b/models/staging/stg_drivers.sql
+--- a/models/staging/stg_drivers.sql
++++ b/models/staging/stg_drivers.sql
+@@ -1,3 +1,4 @@
++-- Driver roster from the workforce system.
+ with source as (
+ 
+     select * from {{ ref('raw_drivers') }}

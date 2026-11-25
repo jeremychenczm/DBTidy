@@ -1,0 +1,10 @@
+id: au-017
+track: audit
+scope:
+- stg_facilities
+- stg_shippers
+- dim_shippers
+- fct_daily_on_time
+- int_shipments
+- int_parcel_billing
+edits: []

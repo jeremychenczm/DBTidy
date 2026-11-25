@@ -1,0 +1,13 @@
+id: rv-054
+track: review
+pr: rv-054.diff
+edits:
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: count(case when scan_code = 'out_for_delivery' then 1 end) as stops
+  with: count(case when scan_code in ('out_for_delivery', 'delivery_exception') then 1 end) as stops
+- file: models/marts/operations/_operations.yml
+  replace: Stops are out-for-delivery scans;
+  with: Stops are out-for-delivery or delivery-exception scans;
+- file: models/marts/operations/_operations.yml
+  replace: '        description: "Out-for-delivery scans that day."'
+  with: '        description: "Out-for-delivery and delivery-exception scans that day."'

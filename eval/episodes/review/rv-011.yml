@@ -1,0 +1,34 @@
+id: rv-011
+track: review
+pr: rv-011.diff
+edits:
+- file: models/intermediate/int_shipments.sql
+  replace: when parcel_rollup.any_lost then 'lost'
+  with: when parcel_rollup.any_lost then 'in_transit'
+- file: models/staging/stg_rate_card.sql
+  replace: with source as (
+  with: with rate_source as (
+- file: models/staging/stg_rate_card.sql
+  replace: '    from source'
+  with: '    from rate_source'
+- file: models/staging/stg_shippers.sql
+  replace: with source as (
+  with: with account_source as (
+- file: models/staging/stg_shippers.sql
+  replace: '    from source'
+  with: '    from account_source'
+- file: models/staging/stg_parcels.sql
+  replace: with source as (
+  with: with parcel_source as (
+- file: models/staging/stg_parcels.sql
+  replace: '    from source'
+  with: '    from parcel_source'
+- file: models/staging/stg_facilities.sql
+  replace: with source as (
+  with: with facility_source as (
+- file: models/staging/stg_facilities.sql
+  replace: '    from source'
+  with: '    from facility_source'
+- file: models/staging/_staging.yml
+  replace: Display name of the facility.
+  with: Facility name for display.

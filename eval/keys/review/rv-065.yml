@@ -1,0 +1,14 @@
+id: rv-065
+track: review
+split: heldout
+provenance: generated
+family: F1
+kind: clean
+variant: first_attempt_filter_rewritten
+noise:
+- drivers_comment
+logic_changed:
+- dim_facilities
+- fct_first_attempt
+- stg_drivers
+obligations: []

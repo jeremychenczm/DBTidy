@@ -1,0 +1,44 @@
+diff --git a/models/marts/operations/fct_daily_on_time.sql b/models/marts/operations/fct_daily_on_time.sql
+--- a/models/marts/operations/fct_daily_on_time.sql
++++ b/models/marts/operations/fct_daily_on_time.sql
+@@ -8,7 +8,7 @@
+ 
+     select *
+     from shipments
+-    where final_status in {{ delivered_statuses() }}
++    where final_status = 'delivered' or final_status = 'returned_to_shipper'
+ 
+ ),
+ 
+diff --git a/models/marts/operations/fct_driver_daily.sql b/models/marts/operations/fct_driver_daily.sql
+--- a/models/marts/operations/fct_driver_daily.sql
++++ b/models/marts/operations/fct_driver_daily.sql
+@@ -12,6 +12,7 @@
+ 
+ ),
+ 
++-- One row per driver and day they scanned anything.
+ daily as (
+ 
+     select
+diff --git a/models/marts/operations/fct_first_attempt.sql b/models/marts/operations/fct_first_attempt.sql
+--- a/models/marts/operations/fct_first_attempt.sql
++++ b/models/marts/operations/fct_first_attempt.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-attempted as (
++attempted_parcels as (
+ 
+     select *
+     from parcels
+@@ -20,7 +20,7 @@
+         count(*) as parcels_attempted,
+         count(case when delivered_first_attempt then 1 end) as delivered_first_attempt,
+         round(count(case when delivered_first_attempt then 1 end) / count(*), 4) as first_attempt_rate
+-    from attempted
++    from attempted_parcels
+     group by first_attempt_facility_id, first_attempt_on
+ 
+ )

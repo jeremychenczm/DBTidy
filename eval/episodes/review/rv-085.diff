@@ -1,0 +1,13 @@
+diff --git a/models/marts/customer_care/fct_return_queue.sql b/models/marts/customer_care/fct_return_queue.sql
+new file mode 100644
+--- /dev/null
++++ b/models/marts/customer_care/fct_return_queue.sql
+@@ -0,0 +1,8 @@
++select
++    shipment_id,
++    shipper_id,
++    created_on,
++    promised_on,
++    charge_amount
++from {{ ref('int_shipments') }}
++where final_status = 'returned_to_shipper'

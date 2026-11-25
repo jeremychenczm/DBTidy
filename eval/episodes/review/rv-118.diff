@@ -1,0 +1,41 @@
+diff --git a/dbt_project.yml b/dbt_project.yml
+--- a/dbt_project.yml
++++ b/dbt_project.yml
+@@ -11,7 +11,7 @@
+ 
+ vars:
+   # Days after the promised date that still count as on time.
+-  on_time_grace_days: 0
++  on_time_grace_days: 1
+   # Divisor for dimensional weight (cubic inches per pound), the US domestic standard.
+   dim_divisor: 139
+   # Who owns each folder. A model's documented owner must match its folder.
+diff --git a/models/marts/operations/fct_first_attempt.sql b/models/marts/operations/fct_first_attempt.sql
+--- a/models/marts/operations/fct_first_attempt.sql
++++ b/models/marts/operations/fct_first_attempt.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-attempted as (
++attempted_parcels as (
+ 
+     select *
+     from parcels
+@@ -20,7 +20,7 @@
+         count(*) as parcels_attempted,
+         count(case when delivered_first_attempt then 1 end) as delivered_first_attempt,
+         round(count(case when delivered_first_attempt then 1 end) / count(*), 4) as first_attempt_rate
+-    from attempted
++    from attempted_parcels
+     group by first_attempt_facility_id, first_attempt_on
+ 
+ )
+diff --git a/models/staging/stg_facilities.sql b/models/staging/stg_facilities.sql
+--- a/models/staging/stg_facilities.sql
++++ b/models/staging/stg_facilities.sql
+@@ -1,3 +1,4 @@
++-- Hubs and stations, one row each.
+ with source as (
+ 
+     select * from {{ ref('raw_facilities') }}

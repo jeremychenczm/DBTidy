@@ -1,0 +1,23 @@
+diff --git a/models/marts/compliance/fct_signature_deliveries.sql b/models/marts/compliance/fct_signature_deliveries.sql
+new file mode 100644
+--- /dev/null
++++ b/models/marts/compliance/fct_signature_deliveries.sql
+@@ -0,0 +1,18 @@
++with shipments as (
++
++    select * from {{ ref('int_shipments') }}
++
++),
++
++signed as (
++
++    select
++        shipment_id,
++        shipper_id,
++        delivered_at
++    from shipments
++    where signature_required and final_status = 'delivered'
++
++)
++
++select * from signed

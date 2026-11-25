@@ -1,0 +1,7 @@
+id: rv-128
+track: review
+pr: rv-128.diff
+edits:
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: '    group by driver_id, cast(scanned_at as date)'
+  with: '    group by 1, 2'

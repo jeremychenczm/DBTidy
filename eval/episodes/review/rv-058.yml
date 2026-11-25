@@ -1,0 +1,13 @@
+id: rv-058
+track: review
+pr: rv-058.diff
+edits:
+- file: models/marts/operations/dim_facilities.sql
+  rename_to: models/marts/operations/dim_network_facilities.sql
+- file: models/marts/operations/_operations.yml
+  replace: '  - name: dim_facilities
+
+    '
+  with: '  - name: dim_network_facilities
+
+    '

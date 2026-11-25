@@ -1,0 +1,130 @@
+variants:
+- id: station_headcount_roster
+  family: F4
+  kind: defect
+  heldout: true
+  edits:
+  - file: models/marts/operations/dim_facilities.sql
+    replace: '    left join headcount on facilities.facility_id = headcount.facility_id'
+    with:
+    - '    inner join headcount on facilities.facility_id = headcount.facility_id'
+    - '    join headcount on headcount.facility_id = facilities.facility_id'
+  obligations:
+  - asset: dim_facilities
+    aliases: []
+    issues:
+    - grain_drift
+    - logic_drift
+    cite:
+    - claim:grain
+  expect:
+    changes:
+    - dim_facilities
+- id: rate_lookup_required_match
+  family: F4
+  kind: clean
+  heldout: true
+  edits:
+  - file: models/intermediate/int_shipments.sql
+    replace: '    left join rates on shipments.service_level = rates.service_level'
+    with:
+    - '    inner join rates on shipments.service_level = rates.service_level'
+    - '    join rates on rates.service_level = shipments.service_level'
+  obligations: []
+  expect:
+    same: true
+- id: delivery_service_grace_window
+  family: F7
+  kind: defect
+  heldout: true
+  edits:
+  - file: dbt_project.yml
+    replace: '  on_time_grace_days: 0'
+    with:
+    - '  on_time_grace_days: 1'
+    - '  on_time_grace_days: "1 + 0"'
+  obligations:
+  - asset: int_shipments
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - claim:on_time
+    - column:is_on_time
+  - asset: fct_daily_on_time
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - claim:on_time
+    - column:on_time_shipments
+  expect:
+    changes:
+    - int_shipments
+    - fct_daily_on_time
+    - dim_shippers
+- id: domestic_dimensional_factor
+  family: F7
+  kind: defect
+  heldout: true
+  edits:
+  - file: dbt_project.yml
+    replace: '  dim_divisor: 139'
+    with:
+    - '  dim_divisor: 166'
+    - '  dim_divisor: 166.0'
+  obligations:
+  - asset: int_parcel_billing
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - claim:divisor
+  expect:
+    changes:
+    - int_parcel_billing
+    - int_shipments
+    - fct_shipper_billing
+- id: delivery_outcome_reporting_set
+  family: F7
+  kind: defect
+  heldout: true
+  edits:
+  - file: macros/delivered_statuses.sql
+    replace: '    (''delivered'')'
+    with:
+    - '    (''delivered'', ''lost'')'
+    - '    (''lost'', ''delivered'')'
+  obligations:
+  - asset: fct_daily_on_time
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - claim:filter
+    - claim:excluded
+    - column:delivered_shipments
+    - column:on_time_rate
+  expect:
+    changes:
+    - fct_daily_on_time
+- id: return_invoice_policy
+  family: F7
+  kind: defect
+  heldout: true
+  edits:
+  - file: macros/billable_statuses.sql
+    replace: '    (''delivered'', ''in_transit'', ''returned_to_shipper'')'
+    with:
+    - '    (''delivered'', ''in_transit'')'
+    - '    (''in_transit'', ''delivered'')'
+  obligations:
+  - asset: fct_shipper_billing
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - claim:billed
+  expect:
+    changes:
+    - fct_shipper_billing

@@ -1,0 +1,19 @@
+id: au-025
+track: audit
+scope:
+- fct_first_attempt
+- dim_network_facilities
+- stg_parcels
+- dim_shippers
+- stg_scans
+- int_parcel_billing
+edits:
+- file: models/marts/operations/dim_facilities.sql
+  rename_to: models/marts/operations/dim_network_facilities.sql
+- file: models/marts/operations/_operations.yml
+  replace: '  - name: dim_facilities
+
+    '
+  with: '  - name: dim_network_facilities
+
+    '

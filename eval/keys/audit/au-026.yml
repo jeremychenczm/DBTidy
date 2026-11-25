@@ -1,0 +1,23 @@
+id: au-026
+track: audit
+split: heldout
+provenance: generated
+family: A1
+kind: defect
+variant: audit_charge_surcharge
+scope:
+- int_shipments
+- stg_shippers
+- int_parcel_billing
+- stg_parcels
+- stg_facilities
+- stg_scans
+pair: charge_fuel_surcharge
+obligations:
+- asset: int_shipments
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:charge
+    text: Charge is the service level's base rate plus its per-pound rate times billed weight

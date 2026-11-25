@@ -1,0 +1,9 @@
+id: rv-093
+track: review
+pr: rv-093.diff
+edits:
+- file: models/marts/operations/fct_first_attempt.sql
+  rename_to: models/marts/operations/fct_station_delivery_attempts.sql
+- file: models/marts/operations/_operations.yml
+  replace: '  - name: fct_first_attempt'
+  with: '  - name: fct_station_delivery_attempts'

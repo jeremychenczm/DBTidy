@@ -1,0 +1,11 @@
+id: rv-058
+track: review
+split: dev
+provenance: generated
+family: F6
+kind: clean
+variant: rename_facilities_with_docs
+noise: []
+logic_changed:
+- dim_network_facilities
+obligations: []

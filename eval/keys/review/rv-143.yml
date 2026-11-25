@@ -1,0 +1,28 @@
+id: rv-143
+track: review
+split: dev
+provenance: generated
+family: F3
+kind: defect
+variant: driver_daily_by_scan_code
+noise:
+- billing_weight_cte_rename
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_driver_daily
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+obligations:
+- asset: fct_driver_daily
+  aliases: []
+  issues:
+  - grain_drift
+  - broken_claim
+  - logic_drift
+  cite:
+  - ref: claim:grain
+    text: one row per driver and work day
+  - ref: test:unique_combination_fct_driver_daily_driver_id__work_on
+    text: unique_combination_fct_driver_daily_driver_id__work_on

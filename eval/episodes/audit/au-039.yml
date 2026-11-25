@@ -1,0 +1,10 @@
+id: au-039
+track: audit
+scope:
+- dim_shippers
+- fct_first_attempt
+- dim_facilities
+edits:
+- file: models/marts/operations/_operations.yml
+  replace: '      meta: {owner: network-operations, grain: [facility_id, attempt_on], lifecycle: active, canonical: true}'
+  with: '      meta: {grain: [facility_id, attempt_on], lifecycle: active, canonical: true}'

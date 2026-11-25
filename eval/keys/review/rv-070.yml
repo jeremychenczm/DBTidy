@@ -1,0 +1,20 @@
+id: rv-070
+track: review
+split: heldout
+provenance: generated
+family: F5
+kind: defect
+variant: new_lost_parcels_undocumented
+noise:
+- first_attempt_cte_rename
+logic_changed:
+- fct_first_attempt
+- fct_lost_parcels
+obligations:
+- asset: fct_lost_parcels
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []
+  fix:
+    owner: network-operations

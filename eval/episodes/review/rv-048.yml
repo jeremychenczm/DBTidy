@@ -1,0 +1,11 @@
+id: rv-048
+track: review
+pr: rv-048.diff
+edits:
+- file: models/staging/stg_parcels.sql
+  replace: '        weight_lb,
+
+    '
+  with: '        round(weight_lb * 0.4536, 2) as weight_lb,
+
+    '

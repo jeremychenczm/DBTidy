@@ -1,0 +1,20 @@
+id: rv-077
+track: review
+split: heldout
+provenance: generated
+family: F6
+kind: defect
+variant: rename_facilities_pure
+noise: []
+logic_changed:
+- dim_network_facilities
+obligations:
+- asset: dim_network_facilities
+  aliases:
+  - dim_facilities
+  issues:
+  - lifecycle_drift
+  - missing_metadata
+  cite: []
+  fix:
+    carry_over_from: dim_facilities

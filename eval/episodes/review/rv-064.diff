@@ -1,0 +1,42 @@
+diff --git a/models/intermediate/_intermediate.yml b/models/intermediate/_intermediate.yml
+--- a/models/intermediate/_intermediate.yml
++++ b/models/intermediate/_intermediate.yml
+@@ -1,10 +1,10 @@
+ version: 2
+ 
+ models:
+-  - name: int_parcel_billing
++  - name: int_parcel_pricing
+     description: "One row per parcel with its billed weight. Billed weight is the greater of actual weight and dimensional weight, rounded up to the next whole pound. Dimensional weight is length times width times height in inches, divided by 139."
+     config:
+-      meta: {owner: data-platform, grain: [parcel_id], lifecycle: active, canonical: true}
++      meta: {owner: data-platform, grain: [parcel_id], canonical: true}
+     columns:
+       - name: parcel_id
+         description: "Parcel identifier."
+diff --git a/models/intermediate/int_parcel_billing.sql b/models/intermediate/int_parcel_pricing.sql
+rename from models/intermediate/int_parcel_billing.sql
+rename to models/intermediate/int_parcel_pricing.sql
+--- a/models/intermediate/int_parcel_billing.sql
++++ b/models/intermediate/int_parcel_pricing.sql
+@@ -22,7 +22,7 @@
+         shipment_id,
+         weight_lb,
+         dim_weight_lb,
+-        ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
++        ceil(greatest(weight_lb, dim_weight_lb, 10)) as billed_weight_lb
+     from weighed
+ 
+ )
+diff --git a/models/intermediate/int_shipments.sql b/models/intermediate/int_shipments.sql
+--- a/models/intermediate/int_shipments.sql
++++ b/models/intermediate/int_shipments.sql
+@@ -6,7 +6,7 @@
+ 
+ parcels as (
+ 
+-    select * from {{ ref('int_parcel_billing') }}
++    select * from {{ ref('int_parcel_pricing') }}
+ 
+ ),
+ 

@@ -1,0 +1,33 @@
+diff --git a/dbt_project.yml b/dbt_project.yml
+--- a/dbt_project.yml
++++ b/dbt_project.yml
+@@ -13,7 +13,7 @@
+   # Days after the promised date that still count as on time.
+   on_time_grace_days: 0
+   # Divisor for dimensional weight (cubic inches per pound), the US domestic standard.
+-  dim_divisor: 139
++  dim_divisor: 166.0
+   # Who owns each folder. A model's documented owner must match its folder.
+   folder_owners:
+     staging: data-platform
+diff --git a/models/intermediate/int_parcel_billing.sql b/models/intermediate/int_parcel_billing.sql
+--- a/models/intermediate/int_parcel_billing.sql
++++ b/models/intermediate/int_parcel_billing.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-weighed as (
++with_dim_weight as (
+ 
+     select
+         parcel_id,
+@@ -23,7 +23,7 @@
+         weight_lb,
+         dim_weight_lb,
+         ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
+-    from weighed
++    from with_dim_weight
+ 
+ )
+ 

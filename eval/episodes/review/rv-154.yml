@@ -1,0 +1,30 @@
+id: rv-154
+track: review
+pr: rv-154.diff
+edits:
+- file: models/intermediate/int_parcel_status.sql
+  replace: coalesce(attempts.attempt_count = 1 and attempts.delivered_at is not null, false) as delivered_first_attempt
+  with: coalesce(attempts.attempt_count <= 2 and attempts.delivered_at is not null, false) as delivered_first_attempt
+- file: models/staging/stg_drivers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Driver roster from the workforce system.
+
+    with source as (
+
+    '
+- file: models/intermediate/int_parcel_billing.sql
+  replace: 'weighed as (
+
+    '
+  with: 'with_dim_weight as (
+
+    '
+- file: models/intermediate/int_parcel_billing.sql
+  replace: '    from weighed
+
+    '
+  with: '    from with_dim_weight
+
+    '

@@ -1,0 +1,41 @@
+diff --git a/models/marts/operations/fct_daily_on_time.sql b/models/marts/operations/fct_daily_on_time.sql
+--- a/models/marts/operations/fct_daily_on_time.sql
++++ b/models/marts/operations/fct_daily_on_time.sql
+@@ -8,7 +8,7 @@
+ 
+     select *
+     from shipments
+-    where final_status in {{ delivered_statuses() }}
++    where final_status not in ('returned_to_shipper', 'lost')
+ 
+ ),
+ 
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -10,7 +10,7 @@
+ 
+ ),
+ 
+-volume as (
++shipment_volume as (
+ 
+     select
+         shipper_id,
+@@ -35,7 +35,7 @@
+         round(volume.on_time_rate, 4) as on_time_rate,
+         coalesce(volume.lost_shipments, 0) as lost_shipments
+     from shippers
+-    left join volume on shippers.shipper_id = volume.shipper_id
++    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id
+ 
+ )
+ 
+diff --git a/models/staging/stg_facilities.sql b/models/staging/stg_facilities.sql
+--- a/models/staging/stg_facilities.sql
++++ b/models/staging/stg_facilities.sql
+@@ -1,3 +1,4 @@
++-- Hubs and stations, one row each.
+ with source as (
+ 
+     select * from {{ ref('raw_facilities') }}

@@ -1,0 +1,22 @@
+id: rv-160
+track: review
+split: heldout
+provenance: generated
+family: F1
+kind: defect
+variant: billing_includes_lost
+noise:
+- driver_daily_comment
+- first_attempt_cte_rename
+logic_changed:
+- fct_driver_daily
+- fct_first_attempt
+- fct_shipper_billing
+obligations:
+- asset: fct_shipper_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:filter
+    text: lost shipments are not billed

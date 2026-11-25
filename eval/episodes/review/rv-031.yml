@@ -1,0 +1,16 @@
+id: rv-031
+track: review
+pr: rv-031.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    where final_status in {{ delivered_statuses() }}'
+  with: '    where final_status in (''returned_to_shipper'', ''delivered'')'
+- file: models/staging/stg_shippers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Shipper accounts from the account management system.
+
+    with source as (
+
+    '

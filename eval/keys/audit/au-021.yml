@@ -1,0 +1,28 @@
+id: au-021
+track: audit
+split: heldout
+provenance: hand-written
+family: mixed
+kind: defect
+variant: parcel_catalog_template_import
+scope:
+- stg_rate_card
+- int_parcel_status
+- int_parcel_billing
+- stg_parcels
+- stg_facilities
+- stg_shipments
+obligations:
+- asset: stg_parcels
+  aliases: []
+  issues:
+  - grain_drift
+  - broken_claim
+  cite:
+  - ref: meta:grain
+    text: '[''shipment_id'']'
+- asset: stg_rate_card
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []

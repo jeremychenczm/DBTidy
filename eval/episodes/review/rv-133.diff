@@ -1,0 +1,28 @@
+diff --git a/models/marts/finance/fct_shipper_billing.sql b/models/marts/finance/fct_shipper_billing.sql
+--- a/models/marts/finance/fct_shipper_billing.sql
++++ b/models/marts/finance/fct_shipper_billing.sql
+@@ -19,7 +19,7 @@
+         cast(date_trunc('month', created_on) as date) as billing_month,
+         count(*) as shipments,
+         sum(billed_weight_lb) as billed_weight_lb,
+-        round(sum(charge_amount), 2) as charges
++        round(sum(charge_amount), 0) as charges
+     from billable
+     group by shipper_id, cast(date_trunc('month', created_on) as date)
+ 
+diff --git a/models/staging/stg_drivers.sql b/models/staging/stg_drivers.sql
+--- a/models/staging/stg_drivers.sql
++++ b/models/staging/stg_drivers.sql
+@@ -1,3 +1,4 @@
++-- Driver roster from the workforce system.
+ with source as (
+ 
+     select * from {{ ref('raw_drivers') }}
+diff --git a/models/staging/stg_rate_card.sql b/models/staging/stg_rate_card.sql
+--- a/models/staging/stg_rate_card.sql
++++ b/models/staging/stg_rate_card.sql
+@@ -1,3 +1,4 @@
++-- Published rates; one row per service level.
+ with source as (
+ 
+     select * from {{ ref('raw_rate_card') }}

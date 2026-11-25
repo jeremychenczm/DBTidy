@@ -1,0 +1,12 @@
+diff --git a/models/marts/operations/dim_facilities.sql b/models/marts/operations/dim_facilities.sql
+--- a/models/marts/operations/dim_facilities.sql
++++ b/models/marts/operations/dim_facilities.sql
+@@ -32,7 +32,7 @@
+         coalesce(headcount.driver_count, 0) as driver_count,
+         coalesce(headcount.contractor_count, 0) as contractor_count
+     from facilities
+-    left join headcount on facilities.facility_id = headcount.facility_id
++    inner join headcount on facilities.facility_id = headcount.facility_id
+ 
+ )
+ 

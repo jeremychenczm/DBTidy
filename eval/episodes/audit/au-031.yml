@@ -1,0 +1,10 @@
+id: au-031
+track: audit
+scope:
+- fct_daily_on_time
+- stg_facilities
+- dim_shippers
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    where final_status in {{ delivered_statuses() }}'
+  with: '    where final_status in {{ delivered_statuses() }} or final_status = ''returned_to_shipper'''

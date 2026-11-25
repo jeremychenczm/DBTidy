@@ -1,0 +1,10 @@
+id: au-032
+track: audit
+scope:
+- stg_rate_card
+- fct_driver_daily
+- stg_scans
+edits:
+- file: models/marts/operations/_operations.yml
+  replace: 'grain: [driver_id, work_on]'
+  with: 'grain: [driver_id]'

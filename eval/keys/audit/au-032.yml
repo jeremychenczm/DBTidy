@@ -1,0 +1,24 @@
+id: au-032
+track: audit
+split: dev
+provenance: generated
+family: A2
+kind: defect
+variant: audit_driver_daily_grain_field
+scope:
+- stg_rate_card
+- fct_driver_daily
+- stg_scans
+obligations:
+- asset: fct_driver_daily
+  aliases: []
+  issues:
+  - grain_drift
+  - broken_claim
+  cite:
+  - ref: meta:grain
+    text: '[''driver_id'']'
+  fix:
+    grain:
+    - driver_id
+    - work_on

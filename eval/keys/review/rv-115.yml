@@ -1,0 +1,34 @@
+id: rv-115
+track: review
+split: dev
+provenance: generated
+family: F7
+kind: defect
+variant: first_attempt_allows_two
+noise: []
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_first_attempt
+- fct_shipper_billing
+- int_parcel_status
+- int_shipments
+obligations:
+- asset: int_parcel_status
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:first_attempt
+    text: delivered on the first attempt when it was delivered and had exactly one attempt
+  - ref: column:delivered_first_attempt
+    text: True when the parcel was delivered on its first attempt.
+- asset: fct_first_attempt
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: column:delivered_first_attempt
+    text: Of those, parcels delivered on the first attempt.
+  - ref: column:first_attempt_rate
+    text: Parcels delivered on the first attempt divided by parcels attempted.

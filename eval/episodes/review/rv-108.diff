@@ -1,0 +1,54 @@
+diff --git a/models/intermediate/int_parcel_billing.sql b/models/intermediate/int_parcel_billing.sql
+--- a/models/intermediate/int_parcel_billing.sql
++++ b/models/intermediate/int_parcel_billing.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-weighed as (
++with_dim_weight as (
+ 
+     select
+         parcel_id,
+@@ -23,7 +23,7 @@
+         weight_lb,
+         dim_weight_lb,
+         ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
+-    from weighed
++    from with_dim_weight
+ 
+ )
+ 
+diff --git a/models/marts/operations/dim_facilities.sql b/models/marts/operations/dim_facilities.sql
+--- a/models/marts/operations/dim_facilities.sql
++++ b/models/marts/operations/dim_facilities.sql
+@@ -32,7 +32,7 @@
+         coalesce(headcount.driver_count, 0) as driver_count,
+         coalesce(headcount.contractor_count, 0) as contractor_count
+     from facilities
+-    left join headcount on facilities.facility_id = headcount.facility_id
++    inner join headcount on facilities.facility_id = headcount.facility_id
+ 
+ )
+ 
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -10,7 +10,7 @@
+ 
+ ),
+ 
+-volume as (
++shipment_volume as (
+ 
+     select
+         shipper_id,
+@@ -35,7 +35,7 @@
+         round(volume.on_time_rate, 4) as on_time_rate,
+         coalesce(volume.lost_shipments, 0) as lost_shipments
+     from shippers
+-    left join volume on shippers.shipper_id = volume.shipper_id
++    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id
+ 
+ )
+ 

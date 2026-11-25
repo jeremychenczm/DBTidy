@@ -1,0 +1,7 @@
+id: rv-025
+track: review
+pr: rv-025.diff
+edits:
+- file: models/intermediate/int_shipments.sql
+  replace: '    left join rates on shipments.service_level = rates.service_level'
+  with: '    inner join rates on shipments.service_level = rates.service_level'

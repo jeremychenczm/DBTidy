@@ -1,0 +1,7 @@
+id: rv-102
+track: review
+pr: rv-102.diff
+edits:
+- file: models/intermediate/int_shipments.sql
+  replace: rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount
+  with: (rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb) * 1.08 as charge_amount

@@ -1,0 +1,26 @@
+id: au-011
+track: audit
+split: heldout
+provenance: generated
+family: A5
+kind: defect
+variant: audit_shippers_home_facility_fanout
+scope:
+- fct_shipper_billing
+- dim_shippers
+- stg_rate_card
+- stg_facilities
+- int_parcel_billing
+- int_shipments
+obligations:
+- asset: dim_shippers
+  aliases: []
+  issues:
+  - broken_claim
+  - grain_drift
+  - logic_drift
+  cite:
+  - ref: claim:grain
+    text: One row per shipper
+  - ref: meta:grain
+    text: '[''shipper_id'']'

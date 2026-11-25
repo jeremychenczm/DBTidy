@@ -1,0 +1,16 @@
+id: rv-010
+track: review
+pr: rv-010.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    where final_status in {{ delivered_statuses() }}'
+  with: '    where final_status in (''delivered'')'
+- file: models/staging/stg_drivers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Driver roster from the workforce system.
+
+    with source as (
+
+    '

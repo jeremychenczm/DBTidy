@@ -1,0 +1,4 @@
+diff --git a/models/marts/operations/dim_facilities.sql b/models/marts/operations/dim_network_facilities.sql
+similarity index 100%
+rename from models/marts/operations/dim_facilities.sql
+rename to models/marts/operations/dim_network_facilities.sql

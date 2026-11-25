@@ -1,0 +1,7 @@
+id: rv-086
+track: review
+pr: rv-086.diff
+edits:
+- file: macros/delivered_statuses.sql
+  replace: '    (''delivered'')'
+  with: '    (''delivered'', ''lost'')'

@@ -1,0 +1,19 @@
+id: rv-059
+track: review
+split: heldout
+provenance: generated
+family: F5
+kind: clean
+variant: new_lost_parcels_documented
+noise:
+- shippers_comment
+- billing_weight_cte_rename
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_lost_parcels
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+- stg_shippers
+obligations: []

@@ -1,0 +1,13 @@
+id: rv-142
+track: review
+split: dev
+provenance: generated
+family: F6
+kind: clean
+variant: rename_facilities_with_docs
+noise:
+- facilities_comment
+logic_changed:
+- dim_network_facilities
+- stg_facilities
+obligations: []

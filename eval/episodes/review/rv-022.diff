@@ -1,0 +1,18 @@
+diff --git a/models/marts/operations/fct_daily_on_time.sql b/models/marts/operations/fct_daily_on_time.sql
+--- a/models/marts/operations/fct_daily_on_time.sql
++++ b/models/marts/operations/fct_daily_on_time.sql
+@@ -15,12 +15,12 @@
+ daily as (
+ 
+     select
+-        promised_on,
++        cast(date_trunc('week', promised_on) as date) as promised_on,
+         count(*) as delivered_shipments,
+         count(case when is_on_time then 1 end) as on_time_shipments,
+         round(count(case when is_on_time then 1 end) / count(*), 4) as on_time_rate
+     from delivered
+-    group by promised_on
++    group by cast(date_trunc('week', promised_on) as date)
+ 
+ )
+ 

@@ -1,0 +1,25 @@
+id: rv-035
+track: review
+pr: rv-035.diff
+edits:
+- file: macros/billable_statuses.sql
+  replace: '    (''delivered'', ''in_transit'', ''returned_to_shipper'')'
+  with: '    (''delivered'', ''in_transit'')'
+- file: models/staging/stg_drivers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Driver roster from the workforce system.
+
+    with source as (
+
+    '
+- file: models/staging/stg_facilities.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Hubs and stations, one row each.
+
+    with source as (
+
+    '

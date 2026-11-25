@@ -1,0 +1,13 @@
+id: au-033
+track: audit
+scope:
+- stg_facilities
+- stg_shipments
+- dim_shippers
+- stg_drivers
+- stg_scans
+- fct_driver_daily
+edits:
+- file: models/marts/operations/_operations.yml
+  replace: 'grain: [driver_id, work_on]'
+  with: 'grain: [driver_id]'

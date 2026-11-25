@@ -1,0 +1,33 @@
+diff --git a/models/intermediate/int_parcel_billing.sql b/models/intermediate/int_parcel_billing.sql
+--- a/models/intermediate/int_parcel_billing.sql
++++ b/models/intermediate/int_parcel_billing.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-weighed as (
++with_dim_weight as (
+ 
+     select
+         parcel_id,
+@@ -23,7 +23,7 @@
+         weight_lb,
+         dim_weight_lb,
+         ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
+-    from weighed
++    from with_dim_weight
+ 
+ )
+ 
+diff --git a/models/staging/stg_scans.sql b/models/staging/stg_scans.sql
+--- a/models/staging/stg_scans.sql
++++ b/models/staging/stg_scans.sql
+@@ -7,7 +7,7 @@
+ -- The scan feed repeats some events exactly; keep one copy of each.
+ deduplicated as (
+ 
+-    select distinct
++    select
+         scan_id,
+         parcel_id,
+         cast(scanned_at as timestamp) as scanned_at,

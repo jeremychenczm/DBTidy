@@ -1,0 +1,20 @@
+id: au-002
+track: audit
+split: dev
+provenance: generated
+family: A3
+kind: defect
+variant: audit_shippers_undescribed
+scope:
+- fct_shipper_billing
+- stg_scans
+- dim_shippers
+- stg_facilities
+- int_parcel_billing
+- fct_first_attempt
+obligations:
+- asset: dim_shippers
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []

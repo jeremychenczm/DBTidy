@@ -1,0 +1,24 @@
+id: au-029
+track: audit
+split: dev
+provenance: generated
+family: A4
+kind: defect
+variant: audit_billing_v1_still_canonical
+scope:
+- fct_shipper_billing
+- stg_facilities
+- stg_drivers
+- int_shipments
+- int_parcel_status
+- stg_scans
+- fct_shipper_billing_v1
+obligations:
+- asset: fct_shipper_billing_v1
+  aliases:
+  - fct_shipper_billing
+  issues:
+  - lifecycle_drift
+  cite:
+  - ref: meta:canonical
+    text: 'True'

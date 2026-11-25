@@ -1,0 +1,20 @@
+id: rv-100
+track: review
+split: heldout
+provenance: generated
+family: F1
+kind: clean
+variant: first_attempt_filter_rewritten
+noise:
+- rate_card_comment
+- facilities_comment
+logic_changed:
+- dim_facilities
+- dim_shippers
+- fct_daily_on_time
+- fct_first_attempt
+- fct_shipper_billing
+- int_shipments
+- stg_facilities
+- stg_rate_card
+obligations: []

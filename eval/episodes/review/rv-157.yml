@@ -1,0 +1,7 @@
+id: rv-157
+track: review
+pr: rv-157.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    where final_status in {{ delivered_statuses() }}'
+  with: '    where final_status in (''delivered'', ''in_transit'')'

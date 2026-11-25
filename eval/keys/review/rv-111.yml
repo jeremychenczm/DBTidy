@@ -1,0 +1,25 @@
+id: rv-111
+track: review
+split: heldout
+provenance: independent
+family: F7
+kind: defect
+variant: domestic_dimensional_factor
+noise:
+- first_attempt_cte_rename
+- shipper_dim_cte_rename
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_first_attempt
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+obligations:
+- asset: int_parcel_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:divisor
+    text: divided by 139

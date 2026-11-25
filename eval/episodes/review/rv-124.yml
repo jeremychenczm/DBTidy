@@ -1,0 +1,16 @@
+id: rv-124
+track: review
+pr: rv-124.diff
+edits:
+- file: models/intermediate/int_parcel_billing.sql
+  replace: '        ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb'
+  with: '        round(greatest(weight_lb, dim_weight_lb), 1) as billed_weight_lb'
+- file: models/staging/stg_facilities.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Hubs and stations, one row each.
+
+    with source as (
+
+    '

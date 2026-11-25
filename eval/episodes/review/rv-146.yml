@@ -1,0 +1,29 @@
+id: rv-146
+track: review
+pr: rv-146.diff
+edits:
+- file: models/marts/compliance/fct_signature_deliveries.sql
+  create: "with shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n\nsigned as (\n\n    select\n        shipment_id,\n        shipper_id,\n        delivered_at\n    from shipments\n    where signature_required and final_status = 'delivered'\n\n)\n\nselect * from signed\n"
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: 'attempted as (
+
+    '
+  with: 'attempted_parcels as (
+
+    '
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    from attempted
+
+    '
+  with: '    from attempted_parcels
+
+    '
+- file: models/staging/stg_facilities.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Hubs and stations, one row each.
+
+    with source as (
+
+    '

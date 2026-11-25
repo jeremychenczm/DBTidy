@@ -1,0 +1,41 @@
+diff --git a/models/marts/operations/fct_first_attempt.sql b/models/marts/operations/fct_first_attempt.sql
+--- a/models/marts/operations/fct_first_attempt.sql
++++ b/models/marts/operations/fct_first_attempt.sql
+@@ -19,7 +19,7 @@
+         first_attempt_on as attempt_on,
+         count(*) as parcels_attempted,
+         count(case when delivered_first_attempt then 1 end) as delivered_first_attempt,
+-        round(count(case when delivered_first_attempt then 1 end) / count(*), 4) as first_attempt_rate
++        round(count(case when delivered_first_attempt then 1 end) / count(*), 3) as first_attempt_rate
+     from attempted
+     group by first_attempt_facility_id, first_attempt_on
+ 
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -10,7 +10,7 @@
+ 
+ ),
+ 
+-volume as (
++shipment_volume as (
+ 
+     select
+         shipper_id,
+@@ -35,7 +35,7 @@
+         round(volume.on_time_rate, 4) as on_time_rate,
+         coalesce(volume.lost_shipments, 0) as lost_shipments
+     from shippers
+-    left join volume on shippers.shipper_id = volume.shipper_id
++    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id
+ 
+ )
+ 
+diff --git a/models/staging/stg_drivers.sql b/models/staging/stg_drivers.sql
+--- a/models/staging/stg_drivers.sql
++++ b/models/staging/stg_drivers.sql
+@@ -1,3 +1,4 @@
++-- Driver roster from the workforce system.
+ with source as (
+ 
+     select * from {{ ref('raw_drivers') }}

@@ -1,0 +1,35 @@
+diff --git a/models/marts/operations/_facility_activity.yml b/models/marts/operations/_facility_activity.yml
+new file mode 100644
+--- /dev/null
++++ b/models/marts/operations/_facility_activity.yml
+@@ -0,0 +1,18 @@
++version: 2
++models:
++  - name: fct_facility_scan_daily
++    description: "One row per facility and scan date, counting scans recorded at that facility."
++    config:
++      meta: {grain: [facility_id, scan_on], lifecycle: active, canonical: true}
++    data_tests:
++      - unique_combination:
++          arguments: {columns: [facility_id, scan_on]}
++    columns:
++      - name: facility_id
++        description: "Facility where the scan occurred."
++        data_tests: [not_null]
++      - name: scan_on
++        description: "Calendar date of the scan."
++        data_tests: [not_null]
++      - name: scan_events
++        description: "Number of scan events at this facility on this date."
+diff --git a/models/marts/operations/fct_facility_scan_daily.sql b/models/marts/operations/fct_facility_scan_daily.sql
+new file mode 100644
+--- /dev/null
++++ b/models/marts/operations/fct_facility_scan_daily.sql
+@@ -0,0 +1,7 @@
++select
++    facility_id,
++    cast(scanned_at as date) as scan_on,
++    count(*) as scan_events
++from {{ ref('stg_scans') }}
++where facility_id is not null
++group by facility_id, cast(scanned_at as date)

@@ -1,0 +1,10 @@
+id: rv-007
+track: review
+pr: rv-007.diff
+edits:
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: '    where driver_id is not null'
+  with: '    where scanned_at is not null'
+- file: models/marts/operations/_operations.yml
+  replace: '        description: "Work day."'
+  with: '        description: "Calendar date of the scan activity."'

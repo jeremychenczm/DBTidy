@@ -1,0 +1,17 @@
+id: rv-152
+track: review
+pr: rv-152.diff
+edits:
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: '    group by driver_id, cast(scanned_at as date)'
+  with: '    group by all'
+- file: models/marts/shippers/dim_shippers.sql
+  replace: 'volume as (
+
+    '
+  with: 'shipment_volume as (
+
+    '
+- file: models/marts/shippers/dim_shippers.sql
+  replace: '    left join volume on shippers.shipper_id = volume.shipper_id'
+  with: '    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id'

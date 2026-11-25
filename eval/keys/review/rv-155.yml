@@ -1,0 +1,20 @@
+id: rv-155
+track: review
+split: dev
+provenance: generated
+family: F8
+kind: defect
+variant: on_time_returned_partial_docs
+noise: []
+logic_changed:
+- fct_daily_on_time
+obligations:
+- asset: fct_daily_on_time
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:excluded
+    text: in-transit, returned and lost shipments are excluded
+  - ref: column:delivered_shipments
+    text: Delivered shipments promised for that date.

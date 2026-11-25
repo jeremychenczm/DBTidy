@@ -1,0 +1,7 @@
+id: rv-053
+track: review
+pr: rv-053.diff
+edits:
+- file: models/intermediate/int_parcel_billing.sql
+  replace: '        ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb'
+  with: '        ceil(weight_lb) as billed_weight_lb'

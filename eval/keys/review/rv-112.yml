@@ -1,0 +1,20 @@
+id: rv-112
+track: review
+split: heldout
+provenance: generated
+family: F5
+kind: defect
+variant: new_service_mix_undocumented
+noise:
+- shipper_dim_cte_rename
+logic_changed:
+- dim_shippers
+- fct_service_mix
+obligations:
+- asset: fct_service_mix
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []
+  fix:
+    owner: finance-analytics

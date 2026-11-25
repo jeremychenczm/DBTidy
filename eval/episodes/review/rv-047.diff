@@ -1,0 +1,33 @@
+diff --git a/models/marts/finance/_finance.yml b/models/marts/finance/_finance.yml
+--- a/models/marts/finance/_finance.yml
++++ b/models/marts/finance/_finance.yml
+@@ -2,7 +2,7 @@
+ 
+ models:
+   - name: fct_shipper_billing
+-    description: "Monthly billing per shipper, one row per shipper and label month. Bills delivered, in-transit and returned shipments; lost shipments are not billed. Charges are rounded to cents."
++    description: "Monthly billing per shipper, one row per shipper and label month. Bills every shipment, including lost ones. Charges are rounded to cents."
+     config:
+       meta: {owner: finance-analytics, grain: [shipper_id, billing_month], lifecycle: active, canonical: true}
+     data_tests:
+@@ -16,7 +16,7 @@
+         description: "First day of the month the labels were created in."
+         data_tests: [not_null]
+       - name: shipments
+-        description: "Billable shipments that month."
++        description: "Shipments that month, of every status."
+       - name: billed_weight_lb
+         description: "Total billed weight of those shipments."
+       - name: charges
+diff --git a/models/marts/finance/fct_shipper_billing.sql b/models/marts/finance/fct_shipper_billing.sql
+--- a/models/marts/finance/fct_shipper_billing.sql
++++ b/models/marts/finance/fct_shipper_billing.sql
+@@ -8,7 +8,7 @@
+ 
+     select *
+     from shipments
+-    where final_status in {{ billable_statuses() }}
++    where final_status in ('delivered', 'in_transit', 'returned_to_shipper', 'lost')
+ 
+ ),
+ 

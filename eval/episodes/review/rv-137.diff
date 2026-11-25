@@ -1,0 +1,54 @@
+diff --git a/models/marts/finance/fct_shipper_billing.sql b/models/marts/finance/fct_shipper_billing.sql
+--- a/models/marts/finance/fct_shipper_billing.sql
++++ b/models/marts/finance/fct_shipper_billing.sql
+@@ -17,7 +17,7 @@
+     select
+         shipper_id,
+         cast(date_trunc('month', created_on) as date) as billing_month,
+-        count(*) as shipments,
++        count(1) as shipments,
+         sum(billed_weight_lb) as billed_weight_lb,
+         round(sum(charge_amount), 2) as charges
+     from billable
+diff --git a/models/marts/operations/fct_first_attempt.sql b/models/marts/operations/fct_first_attempt.sql
+--- a/models/marts/operations/fct_first_attempt.sql
++++ b/models/marts/operations/fct_first_attempt.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-attempted as (
++attempted_parcels as (
+ 
+     select *
+     from parcels
+@@ -20,7 +20,7 @@
+         count(*) as parcels_attempted,
+         count(case when delivered_first_attempt then 1 end) as delivered_first_attempt,
+         round(count(case when delivered_first_attempt then 1 end) / count(*), 4) as first_attempt_rate
+-    from attempted
++    from attempted_parcels
+     group by first_attempt_facility_id, first_attempt_on
+ 
+ )
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -10,7 +10,7 @@
+ 
+ ),
+ 
+-volume as (
++shipment_volume as (
+ 
+     select
+         shipper_id,
+@@ -35,7 +35,7 @@
+         round(volume.on_time_rate, 4) as on_time_rate,
+         coalesce(volume.lost_shipments, 0) as lost_shipments
+     from shippers
+-    left join volume on shippers.shipper_id = volume.shipper_id
++    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id
+ 
+ )
+ 

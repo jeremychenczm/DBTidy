@@ -1,0 +1,30 @@
+id: rv-064
+track: review
+split: heldout
+provenance: hand-written
+family: mixed
+kind: defect
+variant: minimum_parcel_billing_weight
+noise: []
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_parcel_pricing
+- int_shipments
+obligations:
+- asset: int_parcel_pricing
+  aliases:
+  - int_parcel_billing
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:billed
+    text: Billed weight is the greater of actual weight and dimensional weight
+- asset: int_parcel_pricing
+  aliases:
+  - int_parcel_billing
+  issues:
+  - missing_metadata
+  - lifecycle_drift
+  cite: []

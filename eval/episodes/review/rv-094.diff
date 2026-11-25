@@ -1,0 +1,21 @@
+diff --git a/models/marts/operations/fct_daily_on_time.sql b/models/marts/operations/fct_daily_on_time.sql
+--- a/models/marts/operations/fct_daily_on_time.sql
++++ b/models/marts/operations/fct_daily_on_time.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-delivered as (
++delivered_only as (
+ 
+     select *
+     from shipments
+@@ -19,7 +19,7 @@
+         count(*) as delivered_shipments,
+         count(case when is_on_time then 1 end) as on_time_shipments,
+         round(count(case when is_on_time then 1 end) / count(*), 4) as on_time_rate
+-    from delivered
++    from delivered_only
+     group by promised_on
+ 
+ )

@@ -1,0 +1,8 @@
+id: rv-134
+track: review
+pr: rv-134.diff
+edits:
+- file: models/marts/finance/fct_service_revenue_daily.sql
+  create: "select\n    service_level,\n    created_on,\n    count(*) as billable_shipments,\n    round(sum(charge_amount), 2) as charges\nfrom {{ ref('int_shipments') }}\nwhere final_status in {{ billable_statuses() }}\ngroup by service_level, created_on\n"
+- file: models/marts/finance/_service_revenue.yml
+  create: "version: 2\nmodels:\n  - name: fct_service_revenue_daily\n    description: \"One row per service level and label date. Bills delivered, in-transit and returned shipments, excluding lost shipments; charges are summed and rounded to cents.\"\n    config:\n      meta: {owner: finance-analytics, grain: [service_level, created_on], lifecycle: active, canonical: true}\n    data_tests:\n      - unique_combination:\n          arguments: {columns: [service_level, created_on]}\n    columns:\n      - name: service_level\n        description: \"Service level of the shipments.\"\n        data_tests: [not_null]\n      - name: created_on\n        description: \"Calendar date when the labels were created.\"\n        data_tests: [not_null]\n      - name: billable_shipments\n        description: \"Number of delivered, in-transit and returned shipments labeled on this date.\"\n      - name: charges\n        description: \"Total shipment charges in US dollars, rounded to cents.\"\n"

@@ -1,0 +1,23 @@
+diff --git a/models/marts/finance/fct_shipper_billing.sql b/models/marts/finance/fct_shipper_billing.sql
+--- a/models/marts/finance/fct_shipper_billing.sql
++++ b/models/marts/finance/fct_shipper_billing.sql
+@@ -19,7 +19,7 @@
+         cast(date_trunc('month', created_on) as date) as billing_month,
+         count(*) as shipments,
+         sum(billed_weight_lb) as billed_weight_lb,
+-        round(sum(charge_amount), 2) as charges
++        round(sum(charge_amount), 0) as charges
+     from billable
+     group by shipper_id, cast(date_trunc('month', created_on) as date)
+ 
+diff --git a/models/marts/operations/fct_driver_daily.sql b/models/marts/operations/fct_driver_daily.sql
+--- a/models/marts/operations/fct_driver_daily.sql
++++ b/models/marts/operations/fct_driver_daily.sql
+@@ -12,6 +12,7 @@
+ 
+ ),
+ 
++-- One row per driver and day they scanned anything.
+ daily as (
+ 
+     select

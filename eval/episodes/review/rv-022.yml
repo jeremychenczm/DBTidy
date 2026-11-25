@@ -1,0 +1,10 @@
+id: rv-022
+track: review
+pr: rv-022.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '        promised_on,'
+  with: '        cast(date_trunc(''week'', promised_on) as date) as promised_on,'
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    group by promised_on'
+  with: '    group by cast(date_trunc(''week'', promised_on) as date)'

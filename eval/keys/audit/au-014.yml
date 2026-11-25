@@ -1,0 +1,15 @@
+id: au-014
+track: audit
+split: heldout
+provenance: generated
+family: none
+kind: clean
+variant: audit_clean_billing_lost_documented
+scope:
+- int_parcel_billing
+- fct_first_attempt
+- fct_shipper_billing
+- stg_facilities
+- stg_scans
+- stg_drivers
+obligations: []

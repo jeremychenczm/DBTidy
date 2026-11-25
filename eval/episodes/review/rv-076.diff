@@ -1,0 +1,33 @@
+diff --git a/models/intermediate/int_parcel_billing.sql b/models/intermediate/int_parcel_billing.sql
+--- a/models/intermediate/int_parcel_billing.sql
++++ b/models/intermediate/int_parcel_billing.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-weighed as (
++with_dim_weight as (
+ 
+     select
+         parcel_id,
+@@ -23,7 +23,7 @@
+         weight_lb,
+         dim_weight_lb,
+         ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
+-    from weighed
++    from with_dim_weight
+ 
+ )
+ 
+diff --git a/models/staging/stg_parcels.sql b/models/staging/stg_parcels.sql
+--- a/models/staging/stg_parcels.sql
++++ b/models/staging/stg_parcels.sql
+@@ -9,7 +9,7 @@
+     select
+         parcel_id,
+         shipment_id,
+-        weight_lb,
++        round(weight_lb / 2.2046, 2) as weight_lb,
+         length_in,
+         width_in,
+         height_in

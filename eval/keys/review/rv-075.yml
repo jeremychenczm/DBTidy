@@ -1,0 +1,11 @@
+id: rv-075
+track: review
+split: heldout
+provenance: generated
+family: F2
+kind: clean
+variant: first_attempt_rate_three_decimals
+noise: []
+logic_changed:
+- fct_first_attempt
+obligations: []

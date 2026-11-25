@@ -1,0 +1,13 @@
+id: rv-097
+track: review
+pr: rv-097.diff
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '        cast(date_trunc(''month'', created_on) as date) as billing_month,'
+  with: '        cast(date_trunc(''month'', coalesce(cast(delivered_at as date), created_on)) as date) as billing_month,'
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '    group by shipper_id, cast(date_trunc(''month'', created_on) as date)'
+  with: '    group by shipper_id, cast(date_trunc(''month'', coalesce(cast(delivered_at as date), created_on)) as date)'
+- file: models/marts/finance/_finance.yml
+  replace: Monthly billing per shipper, one row per shipper and label month.
+  with: Monthly billing per shipper, one row per shipper and activity month. Delivered shipments use their delivery month; other shipments use their label month.

@@ -1,0 +1,7 @@
+id: rv-024
+track: review
+pr: rv-024.diff
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '        round(sum(charge_amount), 2) as charges'
+  with: '        round(sum(charge_amount), 0) as charges'

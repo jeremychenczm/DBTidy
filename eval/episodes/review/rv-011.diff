@@ -1,0 +1,96 @@
+diff --git a/models/intermediate/int_shipments.sql b/models/intermediate/int_shipments.sql
+--- a/models/intermediate/int_shipments.sql
++++ b/models/intermediate/int_shipments.sql
+@@ -54,7 +54,7 @@
+         parcel_rollup.billed_weight_lb,
+         parcel_rollup.delivery_attempts,
+         case
+-            when parcel_rollup.any_lost then 'lost'
++            when parcel_rollup.any_lost then 'in_transit'
+             when parcel_rollup.any_returned then 'returned_to_shipper'
+             when parcel_rollup.delivered_parcels = parcel_rollup.parcel_count then 'delivered'
+             else 'in_transit'
+diff --git a/models/staging/_staging.yml b/models/staging/_staging.yml
+--- a/models/staging/_staging.yml
++++ b/models/staging/_staging.yml
+@@ -28,7 +28,7 @@
+         description: "Facility identifier."
+         data_tests: [unique, not_null]
+       - name: facility_name
+-        description: "Display name of the facility."
++        description: "Facility name for display."
+       - name: facility_type
+         description: "Hub (sorts linehaul freight) or station (dispatches local deliveries)."
+         data_tests:
+diff --git a/models/staging/stg_facilities.sql b/models/staging/stg_facilities.sql
+--- a/models/staging/stg_facilities.sql
++++ b/models/staging/stg_facilities.sql
+@@ -1,4 +1,4 @@
+-with source as (
++with facility_source as (
+ 
+     select * from {{ ref('raw_facilities') }}
+ 
+@@ -12,7 +12,7 @@
+         facility_type,
+         state,
+         zip as zip_code
+-    from source
++    from facility_source
+ 
+ )
+ 
+diff --git a/models/staging/stg_parcels.sql b/models/staging/stg_parcels.sql
+--- a/models/staging/stg_parcels.sql
++++ b/models/staging/stg_parcels.sql
+@@ -1,4 +1,4 @@
+-with source as (
++with parcel_source as (
+ 
+     select * from {{ ref('raw_parcels') }}
+ 
+@@ -13,7 +13,7 @@
+         length_in,
+         width_in,
+         height_in
+-    from source
++    from parcel_source
+ 
+ )
+ 
+diff --git a/models/staging/stg_rate_card.sql b/models/staging/stg_rate_card.sql
+--- a/models/staging/stg_rate_card.sql
++++ b/models/staging/stg_rate_card.sql
+@@ -1,4 +1,4 @@
+-with source as (
++with rate_source as (
+ 
+     select * from {{ ref('raw_rate_card') }}
+ 
+@@ -10,7 +10,7 @@
+         service_level,
+         base_rate,
+         per_lb_rate
+-    from source
++    from rate_source
+ 
+ )
+ 
+diff --git a/models/staging/stg_shippers.sql b/models/staging/stg_shippers.sql
+--- a/models/staging/stg_shippers.sql
++++ b/models/staging/stg_shippers.sql
+@@ -1,4 +1,4 @@
+-with source as (
++with account_source as (
+ 
+     select * from {{ ref('raw_shippers') }}
+ 
+@@ -11,7 +11,7 @@
+         shipper_name,
+         account_tier,
+         home_state
+-    from source
++    from account_source
+ 
+ )
+ 

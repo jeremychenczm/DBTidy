@@ -1,0 +1,16 @@
+id: rv-103
+track: review
+pr: rv-103.diff
+edits:
+- file: dbt_project.yml
+  replace: '  on_time_grace_days: 0'
+  with: '  on_time_grace_days: "1 + 0"'
+- file: models/staging/stg_rate_card.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Published rates; one row per service level.
+
+    with source as (
+
+    '

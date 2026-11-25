@@ -1,0 +1,26 @@
+id: rv-143
+track: review
+pr: rv-143.diff
+edits:
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: '        cast(scanned_at as date) as work_on,
+
+    '
+  with: "        cast(scanned_at as date) as work_on,\n        scan_code,\n"
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: '    group by driver_id, cast(scanned_at as date)'
+  with: '    group by driver_id, cast(scanned_at as date), scan_code'
+- file: models/intermediate/int_parcel_billing.sql
+  replace: 'weighed as (
+
+    '
+  with: 'with_dim_weight as (
+
+    '
+- file: models/intermediate/int_parcel_billing.sql
+  replace: '    from weighed
+
+    '
+  with: '    from with_dim_weight
+
+    '

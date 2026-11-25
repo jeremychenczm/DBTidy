@@ -1,0 +1,20 @@
+diff --git a/models/marts/operations/dim_facilities.sql b/models/marts/operations/dim_facilities.sql
+--- a/models/marts/operations/dim_facilities.sql
++++ b/models/marts/operations/dim_facilities.sql
+@@ -15,7 +15,7 @@
+     select
+         facility_id,
+         count(*) as driver_count,
+-        count(case when employment_type = 'contractor' then 1 end) as contractor_count
++        count(case when employment_type != 'contractor' then 1 end) as contractor_count
+     from drivers
+     group by facility_id
+ 
+diff --git a/models/staging/stg_rate_card.sql b/models/staging/stg_rate_card.sql
+--- a/models/staging/stg_rate_card.sql
++++ b/models/staging/stg_rate_card.sql
+@@ -1,3 +1,4 @@
++-- Published rates; one row per service level.
+ with source as (
+ 
+     select * from {{ ref('raw_rate_card') }}

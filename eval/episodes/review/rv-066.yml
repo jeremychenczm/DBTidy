@@ -1,0 +1,7 @@
+id: rv-066
+track: review
+pr: rv-066.diff
+edits:
+- file: models/marts/shippers/dim_shippers.sql
+  replace: avg(case when final_status = 'delivered' then case when is_on_time then 1.0 else 0.0 end end) as on_time_rate
+  with: avg(case when final_status in ('delivered', 'returned_to_shipper') then case when is_on_time then 1.0 else 0.0 end end) as on_time_rate

@@ -1,0 +1,16 @@
+id: rv-061
+track: review
+split: heldout
+provenance: generated
+family: F2
+kind: clean
+variant: on_time_rate_two_decimals
+noise:
+- rate_card_comment
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_shipments
+- stg_rate_card
+obligations: []

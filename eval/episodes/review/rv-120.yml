@@ -1,0 +1,6 @@
+id: rv-120
+track: review
+pr: rv-120.diff
+edits:
+- file: models/marts/compliance/fct_signature_deliveries.sql
+  create: "with shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n\nsigned as (\n\n    select\n        shipment_id,\n        shipper_id,\n        delivered_at\n    from shipments\n    where signature_required and final_status = 'delivered'\n\n)\n\nselect * from signed\n"

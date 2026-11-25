@@ -1,0 +1,21 @@
+id: au-019
+track: audit
+split: heldout
+provenance: generated
+family: A4
+kind: defect
+variant: audit_on_time_scorecard_duplicate
+scope:
+- fct_daily_on_time
+- fct_on_time_scorecard
+- stg_parcels
+- stg_facilities
+obligations:
+- asset: fct_on_time_scorecard
+  aliases:
+  - fct_daily_on_time
+  issues:
+  - lifecycle_drift
+  cite:
+  - ref: meta:canonical
+    text: 'True'

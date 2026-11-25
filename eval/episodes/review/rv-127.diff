@@ -1,0 +1,12 @@
+diff --git a/models/marts/operations/fct_first_attempt.sql b/models/marts/operations/fct_first_attempt.sql
+--- a/models/marts/operations/fct_first_attempt.sql
++++ b/models/marts/operations/fct_first_attempt.sql
+@@ -8,7 +8,7 @@
+ 
+     select *
+     from parcels
+-    where attempt_count > 0
++    where attempt_count >= 1
+ 
+ ),
+ 

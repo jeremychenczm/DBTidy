@@ -1,0 +1,19 @@
+id: au-024
+track: audit
+scope:
+- fct_daily_on_time
+- dim_shippers
+- int_parcel_billing
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: "        promised_on,\n        count(*) as delivered_shipments,"
+  with: "        promised_on,\n        service_level,\n        count(*) as delivered_shipments,"
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    group by promised_on'
+  with: '    group by promised_on, service_level'
+- file: models/marts/operations/_operations.yml
+  replace: "      meta: {owner: network-operations, grain: [promised_on], lifecycle: active, canonical: true}\n    columns:\n"
+  with: "      meta: {owner: network-operations, grain: [promised_on], lifecycle: active, canonical: true}\n    data_tests:\n      - unique_combination:\n          arguments: {columns: [promised_on, service_level]}\n    columns:\n"
+- file: models/marts/operations/_operations.yml
+  replace: "        description: \"Date the shipments were promised to arrive.\"\n        data_tests: [unique, not_null]\n"
+  with: "        description: \"Date the shipments were promised to arrive.\"\n        data_tests: [not_null]\n      - name: service_level\n        description: \"Ground, two-day or overnight.\"\n"

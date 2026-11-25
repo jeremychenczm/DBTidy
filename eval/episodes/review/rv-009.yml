@@ -1,0 +1,12 @@
+id: rv-009
+track: review
+pr: rv-009.diff
+edits:
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: '        cast(scanned_at as date) as work_on,
+
+    '
+  with: "        cast(scanned_at as date) as work_on,\n        scan_code,\n"
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: '    group by driver_id, cast(scanned_at as date)'
+  with: '    group by driver_id, cast(scanned_at as date), scan_code'

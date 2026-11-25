@@ -1,0 +1,31 @@
+id: au-011
+track: audit
+scope:
+- fct_shipper_billing
+- dim_shippers
+- stg_rate_card
+- stg_facilities
+- int_parcel_billing
+- int_shipments
+edits:
+- file: models/marts/shippers/dim_shippers.sql
+  replace: "shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n"
+  with: "shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n\nfacilities as (\n\n    select * from {{ ref('stg_facilities') }}\n\n),\n"
+- file: models/marts/shippers/dim_shippers.sql
+  replace: '        shippers.home_state,
+
+    '
+  with: "        shippers.home_state,\n        facilities.facility_id as home_facility_id,\n"
+- file: models/marts/shippers/dim_shippers.sql
+  replace: '    left join volume on shippers.shipper_id = volume.shipper_id
+
+    '
+  with: "    left join volume on shippers.shipper_id = volume.shipper_id\n    left join facilities on shippers.home_state = facilities.state\n"
+- file: models/marts/shippers/_shippers.yml
+  replace: "        description: \"Shipper identifier.\"\n        data_tests: [unique, not_null]\n"
+  with: "        description: \"Shipper identifier.\"\n        data_tests: [not_null]\n"
+- file: models/marts/shippers/_shippers.yml
+  replace: '        description: "US state the shipper ships from."
+
+    '
+  with: "        description: \"US state the shipper ships from.\"\n      - name: home_facility_id\n        description: \"Facility in the shipper's home state.\"\n"

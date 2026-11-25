@@ -1,0 +1,7 @@
+id: rv-021
+track: review
+pr: rv-021.diff
+edits:
+- file: macros/billable_statuses.sql
+  replace: '    (''delivered'', ''in_transit'', ''returned_to_shipper'')'
+  with: '    (''delivered'', ''in_transit'')'

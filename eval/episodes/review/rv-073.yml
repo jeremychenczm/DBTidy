@@ -1,0 +1,24 @@
+id: rv-073
+track: review
+pr: rv-073.diff
+edits:
+- file: models/marts/operations/dim_facilities.sql
+  rename_to: models/marts/operations/dim_network_facilities.sql
+- file: models/staging/stg_rate_card.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Published rates; one row per service level.
+
+    with source as (
+
+    '
+- file: models/staging/stg_facilities.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Hubs and stations, one row each.
+
+    with source as (
+
+    '

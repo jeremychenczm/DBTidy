@@ -1,0 +1,41 @@
+id: rv-011
+track: review
+split: heldout
+provenance: hand-written
+family: F7
+kind: defect
+variant: losses_pending_reconciliation
+noise: []
+logic_changed:
+- dim_facilities
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+- stg_facilities
+- stg_parcels
+- stg_rate_card
+- stg_shippers
+obligations:
+- asset: int_shipments
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:lost
+    text: it is lost if any parcel is declared lost
+- asset: fct_shipper_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:filter
+    text: lost shipments are not billed
+- asset: dim_shippers
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: column:lost_shipments
+    text: Shipments declared lost.

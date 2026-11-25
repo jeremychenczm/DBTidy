@@ -1,0 +1,31 @@
+id: rv-087
+track: review
+split: heldout
+provenance: generated
+family: F7
+kind: defect
+variant: scans_keep_duplicates
+noise:
+- billing_weight_cte_rename
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_driver_daily
+- fct_first_attempt
+- fct_shipper_billing
+- int_parcel_billing
+- int_parcel_status
+- int_shipments
+- stg_scans
+obligations:
+- asset: stg_scans
+  aliases: []
+  issues:
+  - logic_drift
+  - broken_claim
+  - grain_drift
+  cite:
+  - ref: claim:dedup
+    text: keeps one copy of each
+  - ref: test:unique_stg_scans_scan_id
+    text: unique_stg_scans_scan_id

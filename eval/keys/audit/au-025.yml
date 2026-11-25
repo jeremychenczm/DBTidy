@@ -1,0 +1,15 @@
+id: au-025
+track: audit
+split: dev
+provenance: generated
+family: none
+kind: clean
+variant: audit_clean_facilities_renamed_documented
+scope:
+- fct_first_attempt
+- dim_network_facilities
+- stg_parcels
+- dim_shippers
+- stg_scans
+- int_parcel_billing
+obligations: []

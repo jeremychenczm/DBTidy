@@ -1,0 +1,4 @@
+diff --git a/models/marts/operations/fct_driver_daily.sql b/models/marts/operations/fct_driver_workload.sql
+similarity index 100%
+rename from models/marts/operations/fct_driver_daily.sql
+rename to models/marts/operations/fct_driver_workload.sql

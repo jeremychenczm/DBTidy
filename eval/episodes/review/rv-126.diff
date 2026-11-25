@@ -1,0 +1,12 @@
+diff --git a/models/marts/finance/fct_shipper_billing.sql b/models/marts/finance/fct_shipper_billing.sql
+--- a/models/marts/finance/fct_shipper_billing.sql
++++ b/models/marts/finance/fct_shipper_billing.sql
+@@ -8,7 +8,7 @@
+ 
+     select *
+     from shipments
+-    where final_status in {{ billable_statuses() }}
++    where final_status in ('delivered', 'in_transit', 'returned_to_shipper', 'lost')
+ 
+ ),
+ 

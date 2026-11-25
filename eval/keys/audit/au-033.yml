@@ -1,0 +1,27 @@
+id: au-033
+track: audit
+split: dev
+provenance: generated
+family: A2
+kind: defect
+variant: audit_driver_daily_grain_field
+scope:
+- stg_facilities
+- stg_shipments
+- dim_shippers
+- stg_drivers
+- stg_scans
+- fct_driver_daily
+obligations:
+- asset: fct_driver_daily
+  aliases: []
+  issues:
+  - grain_drift
+  - broken_claim
+  cite:
+  - ref: meta:grain
+    text: '[''driver_id'']'
+  fix:
+    grain:
+    - driver_id
+    - work_on

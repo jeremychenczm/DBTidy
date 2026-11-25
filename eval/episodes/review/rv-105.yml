@@ -1,0 +1,7 @@
+id: rv-105
+track: review
+pr: rv-105.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    where final_status in {{ delivered_statuses() }}'
+  with: '    where final_status in (''delivered'', ''returned_to_shipper'')'

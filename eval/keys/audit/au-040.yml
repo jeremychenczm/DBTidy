@@ -1,0 +1,41 @@
+id: au-040
+track: audit
+split: heldout
+provenance: hand-written
+family: mixed
+kind: defect
+variant: invoice_calendar_and_weight_policy
+scope:
+- int_parcel_billing
+- fct_driver_daily
+- int_shipments
+- stg_shipments
+- fct_shipper_billing
+- stg_rate_card
+obligations:
+- asset: int_parcel_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:rounding
+    text: rounded up to the next whole pound
+  - ref: column:billed_weight_lb
+    text: Weight the parcel is billed at, in whole pounds.
+- asset: fct_shipper_billing
+  aliases: []
+  issues:
+  - grain_drift
+  - logic_drift
+  cite:
+  - ref: claim:grain
+    text: one row per shipper and label month
+  - ref: column:billing_month
+    text: First day of the month the labels were created in.
+- asset: fct_shipper_billing
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []
+  fix:
+    owner: finance-analytics

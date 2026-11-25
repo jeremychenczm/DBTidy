@@ -1,0 +1,12 @@
+id: au-005
+track: audit
+split: heldout
+provenance: generated
+family: none
+kind: clean
+variant: audit_clean_billing_lost_documented
+scope:
+- int_parcel_billing
+- fct_shipper_billing
+- stg_rate_card
+obligations: []

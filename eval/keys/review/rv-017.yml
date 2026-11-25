@@ -1,0 +1,18 @@
+id: rv-017
+track: review
+split: dev
+provenance: generated
+family: F3
+kind: clean
+variant: on_time_regrouped_with_docs
+noise:
+- rate_card_comment
+- shippers_comment
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_shipments
+- stg_rate_card
+- stg_shippers
+obligations: []

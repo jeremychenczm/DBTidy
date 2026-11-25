@@ -1,0 +1,27 @@
+id: rv-123
+track: review
+split: heldout
+provenance: generated
+family: F3
+kind: defect
+variant: on_time_by_service_level
+noise:
+- billing_weight_cte_rename
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+obligations:
+- asset: fct_daily_on_time
+  aliases: []
+  issues:
+  - grain_drift
+  - broken_claim
+  - logic_drift
+  cite:
+  - ref: claim:grain
+    text: one row per promised date
+  - ref: test:unique_fct_daily_on_time_promised_on
+    text: unique_fct_daily_on_time_promised_on

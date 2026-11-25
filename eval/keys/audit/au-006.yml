@@ -1,0 +1,23 @@
+id: au-006
+track: audit
+split: heldout
+provenance: generated
+family: A1
+kind: defect
+variant: audit_dim_divisor_166
+scope:
+- int_parcel_status
+- stg_facilities
+- int_parcel_billing
+- stg_scans
+- stg_rate_card
+- stg_shipments
+pair: domestic_dimensional_factor
+obligations:
+- asset: int_parcel_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:divisor
+    text: divided by 139

@@ -1,0 +1,13 @@
+id: rv-079
+track: review
+pr: rv-079.diff
+edits:
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: count(case when scan_code = 'out_for_delivery' then 1 end) as stops
+  with: count(*) filter (where scan_code = 'out_for_delivery') as stops
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: count(case when scan_code = 'delivered' then 1 end) as deliveries
+  with: count(*) filter (where scan_code = 'delivered') as deliveries
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: count(case when scan_code = 'delivery_exception' then 1 end) as exceptions
+  with: count(*) filter (where scan_code = 'delivery_exception') as exceptions

@@ -1,0 +1,30 @@
+id: rv-117
+track: review
+pr: rv-117.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    where final_status in {{ delivered_statuses() }}'
+  with: '    where final_status = ''delivered'' or final_status = ''returned_to_shipper'''
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: 'attempted as (
+
+    '
+  with: 'attempted_parcels as (
+
+    '
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    from attempted
+
+    '
+  with: '    from attempted_parcels
+
+    '
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: 'daily as (
+
+    '
+  with: '-- One row per driver and day they scanned anything.
+
+    daily as (
+
+    '

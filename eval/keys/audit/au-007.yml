@@ -1,0 +1,20 @@
+id: au-007
+track: audit
+split: dev
+provenance: generated
+family: A1
+kind: defect
+variant: audit_billing_bills_lost
+scope:
+- fct_daily_on_time
+- fct_shipper_billing
+- stg_parcels
+pair: billing_includes_lost
+obligations:
+- asset: fct_shipper_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:filter
+    text: lost shipments are not billed

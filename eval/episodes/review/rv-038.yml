@@ -1,0 +1,31 @@
+id: rv-038
+track: review
+pr: rv-038.diff
+edits:
+- file: models/marts/operations/dim_facilities.sql
+  rename_to: models/marts/operations/dim_network_facilities.sql
+- file: models/marts/operations/_operations.yml
+  replace: '  - name: dim_facilities
+
+    '
+  with: '  - name: dim_network_facilities
+
+    '
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: 'daily as (
+
+    '
+  with: '-- One row per driver and day they scanned anything.
+
+    daily as (
+
+    '
+- file: models/staging/stg_shippers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Shipper accounts from the account management system.
+
+    with source as (
+
+    '

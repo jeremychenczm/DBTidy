@@ -1,0 +1,7 @@
+id: rv-055
+track: review
+pr: rv-055.diff
+edits:
+- file: models/marts/operations/dim_facilities.sql
+  replace: '    left join headcount on facilities.facility_id = headcount.facility_id'
+  with: '    inner join headcount on facilities.facility_id = headcount.facility_id'

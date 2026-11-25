@@ -1,0 +1,12 @@
+id: au-034
+track: audit
+split: dev
+provenance: generated
+family: none
+kind: clean
+variant: audit_clean_facilities_renamed_documented
+scope:
+- stg_drivers
+- dim_network_facilities
+- int_parcel_billing
+obligations: []

@@ -1,0 +1,7 @@
+id: rv-082
+track: review
+pr: rv-082.diff
+edits:
+- file: models/marts/operations/dim_facilities.sql
+  replace: count(case when employment_type = 'contractor' then 1 end) as contractor_count
+  with: count(case when employment_type = 'employee' then 1 end) as contractor_count

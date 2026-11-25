@@ -1,0 +1,12 @@
+diff --git a/models/staging/stg_scans.sql b/models/staging/stg_scans.sql
+--- a/models/staging/stg_scans.sql
++++ b/models/staging/stg_scans.sql
+@@ -7,7 +7,7 @@
+ -- The scan feed repeats some events exactly; keep one copy of each.
+ deduplicated as (
+ 
+-    select distinct
++    select
+         scan_id,
+         parcel_id,
+         cast(scanned_at as timestamp) as scanned_at,

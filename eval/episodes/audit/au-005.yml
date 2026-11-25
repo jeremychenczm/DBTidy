@@ -1,0 +1,16 @@
+id: au-005
+track: audit
+scope:
+- int_parcel_billing
+- fct_shipper_billing
+- stg_rate_card
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '    where final_status in {{ billable_statuses() }}'
+  with: '    where final_status in {{ billable_statuses() }} or final_status = ''lost'''
+- file: models/marts/finance/_finance.yml
+  replace: Bills delivered, in-transit and returned shipments; lost shipments are not billed.
+  with: Bills every shipment, including lost ones.
+- file: models/marts/finance/_finance.yml
+  replace: '        description: "Billable shipments that month."'
+  with: '        description: "Shipments that month, of every status."'

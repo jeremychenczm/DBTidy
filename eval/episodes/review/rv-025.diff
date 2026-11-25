@@ -1,0 +1,12 @@
+diff --git a/models/intermediate/int_shipments.sql b/models/intermediate/int_shipments.sql
+--- a/models/intermediate/int_shipments.sql
++++ b/models/intermediate/int_shipments.sql
+@@ -65,7 +65,7 @@
+         rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount
+     from shipments
+     left join parcel_rollup on shipments.shipment_id = parcel_rollup.shipment_id
+-    left join rates on shipments.service_level = rates.service_level
++    inner join rates on shipments.service_level = rates.service_level
+ 
+ ),
+ 

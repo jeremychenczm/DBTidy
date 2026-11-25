@@ -1,0 +1,24 @@
+id: rv-071
+track: review
+pr: rv-071.diff
+edits:
+- file: models/marts/finance/fct_service_mix.sql
+  create: "with shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n\nmonthly as (\n\n    select\n        service_level,\n        cast(date_trunc('month', created_on) as date) as label_month,\n        count(*) as shipments,\n        round(sum(charge_amount), 2) as charges\n    from shipments\n    group by service_level, cast(date_trunc('month', created_on) as date)\n\n)\n\nselect * from monthly\n"
+- file: models/staging/stg_drivers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Driver roster from the workforce system.
+
+    with source as (
+
+    '
+- file: models/staging/stg_shippers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Shipper accounts from the account management system.
+
+    with source as (
+
+    '

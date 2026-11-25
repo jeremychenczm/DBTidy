@@ -1,0 +1,28 @@
+id: rv-067
+track: review
+split: heldout
+provenance: generated
+family: F7
+kind: defect
+variant: shipper_on_time_counts_returned
+noise:
+- facilities_comment
+- billing_weight_cte_rename
+logic_changed:
+- dim_facilities
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+- stg_facilities
+obligations:
+- asset: dim_shippers
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:on_time
+    text: On-time rate is the share of the shipper's delivered shipments that were on time
+  - ref: column:on_time_rate
+    text: Share of delivered shipments that were on time; empty if none were delivered.

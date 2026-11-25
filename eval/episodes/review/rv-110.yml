@@ -1,0 +1,7 @@
+id: rv-110
+track: review
+pr: rv-110.diff
+edits:
+- file: models/intermediate/int_shipments.sql
+  replace: '            when parcel_rollup.delivered_parcels = parcel_rollup.parcel_count then ''delivered'''
+  with: '            when parcel_rollup.delivered_parcels > 0 then ''delivered'''

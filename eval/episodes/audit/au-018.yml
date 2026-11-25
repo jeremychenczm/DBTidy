@@ -1,0 +1,20 @@
+id: au-018
+track: audit
+scope:
+- stg_shippers
+- dim_facilities
+- stg_drivers
+- stg_parcels
+- stg_facilities
+- stg_scans
+edits:
+- file: models/staging/stg_scans.sql
+  replace: '    select distinct
+
+    '
+  with: '    select
+
+    '
+- file: models/staging/_staging.yml
+  replace: "        description: \"Scan identifier.\"\n        data_tests: [unique, not_null]\n"
+  with: "        description: \"Scan identifier.\"\n        data_tests: [not_null]\n"

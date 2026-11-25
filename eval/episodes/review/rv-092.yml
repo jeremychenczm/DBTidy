@@ -1,0 +1,13 @@
+id: rv-092
+track: review
+pr: rv-092.diff
+edits:
+- file: models/marts/shippers/dim_shippers.sql
+  replace: "    from shipments\n    group by shipper_id"
+  with: "    from shipments\n    where final_status <> 'lost'\n    group by shipper_id"
+- file: models/staging/stg_shippers.sql
+  replace: with source as (
+  with: with account_source as (
+- file: models/staging/stg_shippers.sql
+  replace: '    from source'
+  with: '    from account_source'

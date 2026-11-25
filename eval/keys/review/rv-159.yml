@@ -1,0 +1,27 @@
+id: rv-159
+track: review
+split: heldout
+provenance: generated
+family: F1
+kind: defect
+variant: first_attempt_delivered_only
+noise:
+- shipper_dim_cte_rename
+- billing_weight_cte_rename
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_first_attempt
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+obligations:
+- asset: fct_first_attempt
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:filter
+    text: Counts parcels with at least one delivery attempt
+  - ref: column:parcels_attempted
+    text: Parcels whose first attempt was that day.

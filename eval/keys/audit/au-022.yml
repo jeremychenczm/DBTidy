@@ -1,0 +1,15 @@
+id: au-022
+track: audit
+split: heldout
+provenance: generated
+family: none
+kind: clean
+variant: audit_clean_surcharge_documented
+scope:
+- stg_shipments
+- fct_driver_daily
+- int_shipments
+- int_parcel_billing
+- stg_shippers
+- stg_drivers
+obligations: []

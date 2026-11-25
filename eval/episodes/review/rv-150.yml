@@ -1,0 +1,7 @@
+id: rv-150
+track: review
+pr: rv-150.diff
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '        count(*) as shipments,'
+  with: '        count(1) as shipments,'

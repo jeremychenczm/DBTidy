@@ -1,0 +1,28 @@
+id: au-018
+track: audit
+split: dev
+provenance: generated
+family: A5
+kind: defect
+variant: audit_scans_duplicates_untested
+scope:
+- stg_shippers
+- dim_facilities
+- stg_drivers
+- stg_parcels
+- stg_facilities
+- stg_scans
+obligations:
+- asset: stg_scans
+  aliases: []
+  issues:
+  - broken_claim
+  - grain_drift
+  - logic_drift
+  cite:
+  - ref: claim:grain
+    text: One row per scan event
+  - ref: claim:dedup
+    text: keeps one copy of each
+  - ref: meta:grain
+    text: '[''scan_id'']'

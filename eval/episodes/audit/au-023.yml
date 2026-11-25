@@ -1,0 +1,32 @@
+id: au-023
+track: audit
+scope:
+- dim_facilities
+- stg_scans
+- fct_first_attempt
+- fct_driver_daily
+- int_parcel_status
+- int_shipments
+- int_delivery_status
+edits:
+- file: models/intermediate/int_parcel_status.sql
+  rename_to: models/intermediate/int_delivery_status.sql
+- file: models/intermediate/int_parcel_status.sql
+  create: 'select * from {{ ref(''int_delivery_status'') }}
+
+    '
+- file: models/intermediate/_intermediate.yml
+  replace: "  - name: int_parcel_status\n    description: \"One row per parcel that has at least one scan, with its latest scan and delivery attempts. A delivery attempt is an out-for-delivery scan; a parcel is delivered on the first attempt when it was delivered and had exactly one attempt.\"\n    config:\n      meta: {owner: data-platform, grain: [parcel_id], lifecycle: active, canonical: true}\n    columns:\n      - name: parcel_id\n        description: \"Parcel identifier.\"\n        data_tests: [unique, not_null]\n      - name: last_scan_code\n        description: \"Code of the parcel's most recent scan.\"\n      - name: last_scanned_at\n        description: \"Timestamp of the parcel's most recent scan.\"\n      - name: attempt_count\n        description: \"Number of delivery attempts.\"\n      - name: first_attempt_on\n        description: \"Date of the first delivery attempt; empty if never attempted.\"\n      - name: first_attempt_facility_id\n        description: \"Station that\
+    \ made the first delivery attempt.\"\n      - name: delivered_at\n        description: \"Timestamp of delivery; empty if not delivered.\"\n      - name: delivered_first_attempt\n        description: \"True when the parcel was delivered on its first attempt.\"\n"
+  with: "  - name: int_parcel_status\n    description: \"Compatibility view for existing parcel-status consumers; new consumers should use int_delivery_status. One row per parcel that has at least one scan, with its latest scan and delivery attempts. A delivery attempt is an out-for-delivery scan; a parcel is delivered on the first attempt when it was delivered and had exactly one attempt.\"\n    config:\n      meta: {owner: data-platform, grain: [parcel_id], lifecycle: active, canonical: true}\n    columns:\n      - name: parcel_id\n        description: \"Parcel identifier.\"\n        data_tests: [unique, not_null]\n      - name: last_scan_code\n        description: \"Code of the parcel's most recent scan.\"\n      - name: last_scanned_at\n        description: \"Timestamp of the parcel's most recent scan.\"\n      - name: attempt_count\n        description: \"Number of delivery attempts.\"\n      - name: first_attempt_on\n        description: \"Date of the first delivery attempt; empty\
+    \ if never attempted.\"\n      - name: first_attempt_facility_id\n        description: \"Station that made the first delivery attempt.\"\n      - name: delivered_at\n        description: \"Timestamp of delivery; empty if not delivered.\"\n      - name: delivered_first_attempt\n        description: \"True when the parcel was delivered on its first attempt.\"\n\n  - name: int_delivery_status\n    description: \"Canonical parcel delivery status for new consumers, replacing int_parcel_status. One row per parcel that has at least one scan, with its latest scan and delivery attempts. A delivery attempt is an out-for-delivery scan; a parcel is delivered on the first attempt when it was delivered and had exactly one attempt.\"\n    config:\n      meta: {owner: data-platform, grain: [parcel_id], lifecycle: active, canonical: true}\n    columns:\n      - name: parcel_id\n        description: \"Parcel identifier.\"\n        data_tests: [unique, not_null]\n      - name: last_scan_code\n        description:\
+    \ \"Code of the parcel's most recent scan.\"\n      - name: last_scanned_at\n        description: \"Timestamp of the parcel's most recent scan.\"\n      - name: attempt_count\n        description: \"Number of delivery attempts.\"\n      - name: first_attempt_on\n        description: \"Date of the first delivery attempt; empty if never attempted.\"\n      - name: first_attempt_facility_id\n        description: \"Station that made the first delivery attempt.\"\n      - name: delivered_at\n        description: \"Timestamp of delivery; empty if not delivered.\"\n      - name: delivered_first_attempt\n        description: \"True when the parcel was delivered on its first attempt.\"\n"
+- file: models/intermediate/int_shipments.sql
+  replace: ref('int_parcel_status')
+  with: ref('int_delivery_status')
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: ref('int_parcel_status')
+  with: ref('int_delivery_status')
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: where attempt_count > 0
+  with: where attempt_count > 1

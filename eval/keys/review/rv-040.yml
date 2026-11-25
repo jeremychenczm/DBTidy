@@ -1,0 +1,16 @@
+id: rv-040
+track: review
+split: dev
+provenance: generated
+family: F1
+kind: clean
+variant: billing_filter_by_exclusion
+noise:
+- driver_daily_comment
+- facilities_comment
+logic_changed:
+- dim_facilities
+- fct_driver_daily
+- fct_shipper_billing
+- stg_facilities
+obligations: []

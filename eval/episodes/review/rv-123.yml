@@ -1,0 +1,24 @@
+id: rv-123
+track: review
+pr: rv-123.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: "        promised_on,\n        count(*) as delivered_shipments,"
+  with: "        promised_on,\n        service_level,\n        count(*) as delivered_shipments,"
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    group by promised_on'
+  with: '    group by promised_on, service_level'
+- file: models/intermediate/int_parcel_billing.sql
+  replace: 'weighed as (
+
+    '
+  with: 'with_dim_weight as (
+
+    '
+- file: models/intermediate/int_parcel_billing.sql
+  replace: '    from weighed
+
+    '
+  with: '    from with_dim_weight
+
+    '

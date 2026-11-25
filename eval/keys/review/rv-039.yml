@@ -1,0 +1,26 @@
+id: rv-039
+track: review
+split: heldout
+provenance: generated
+family: F7
+kind: defect
+variant: scans_keep_duplicates
+noise: []
+logic_changed:
+- fct_driver_daily
+- fct_first_attempt
+- int_parcel_status
+- int_shipments
+- stg_scans
+obligations:
+- asset: stg_scans
+  aliases: []
+  issues:
+  - logic_drift
+  - broken_claim
+  - grain_drift
+  cite:
+  - ref: claim:dedup
+    text: keeps one copy of each
+  - ref: test:unique_stg_scans_scan_id
+    text: unique_stg_scans_scan_id

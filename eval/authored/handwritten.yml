@@ -1,0 +1,472 @@
+variants:
+- id: retain_unassigned_scan_work
+  family: F1
+  kind: defect
+  edits:
+  - file: models/marts/operations/fct_driver_daily.sql
+    replace: '    where driver_id is not null'
+    with: '    where scanned_at is not null'
+  - file: models/marts/operations/_operations.yml
+    replace: '        description: "Work day."'
+    with: '        description: "Calendar date of the scan activity."'
+  obligations:
+  - asset: fct_driver_daily
+    aliases: []
+    issues:
+    - logic_drift
+    - grain_drift
+    - broken_claim
+    cite:
+    - claim:scope
+    - test:not_null_fct_driver_daily_driver_id
+  expect:
+    changes:
+    - fct_driver_daily
+    fails:
+    - not_null_fct_driver_daily_driver_id
+- id: station_attempt_efficiency
+  family: F2
+  kind: defect
+  edits:
+  - file: models/marts/operations/fct_first_attempt.sql
+    replace: round(count(case when delivered_first_attempt then 1 end) / count(*), 4) as first_attempt_rate
+    with: round(count(case when delivered_first_attempt then 1 end) / sum(attempt_count), 4) as first_attempt_rate
+  obligations:
+  - asset: fct_first_attempt
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - column:first_attempt_rate
+  expect:
+    changes:
+    - fct_first_attempt
+- id: station_terminal_outcome_slices
+  family: F3
+  kind: defect
+  edits:
+  - file: models/marts/operations/fct_first_attempt.sql
+    replace: '    group by first_attempt_facility_id, first_attempt_on'
+    with: '    group by first_attempt_facility_id, first_attempt_on, last_scan_code'
+  obligations:
+  - asset: fct_first_attempt
+    aliases: []
+    issues:
+    - grain_drift
+    - broken_claim
+    - logic_drift
+    cite:
+    - claim:grain
+    - test:unique_combination_fct_first_attempt_facility_id__attempt_on
+  expect:
+    changes:
+    - fct_first_attempt
+    fails:
+    - unique_combination_fct_first_attempt_facility_id__attempt_on
+- id: losses_pending_reconciliation
+  family: F7
+  kind: defect
+  edits:
+  - file: models/intermediate/int_shipments.sql
+    replace: when parcel_rollup.any_lost then 'lost'
+    with: when parcel_rollup.any_lost then 'in_transit'
+  - file: models/staging/stg_rate_card.sql
+    replace: with source as (
+    with: with rate_source as (
+  - file: models/staging/stg_rate_card.sql
+    replace: '    from source'
+    with: '    from rate_source'
+  - file: models/staging/stg_shippers.sql
+    replace: with source as (
+    with: with account_source as (
+  - file: models/staging/stg_shippers.sql
+    replace: '    from source'
+    with: '    from account_source'
+  - file: models/staging/stg_parcels.sql
+    replace: with source as (
+    with: with parcel_source as (
+  - file: models/staging/stg_parcels.sql
+    replace: '    from source'
+    with: '    from parcel_source'
+  - file: models/staging/stg_facilities.sql
+    replace: with source as (
+    with: with facility_source as (
+  - file: models/staging/stg_facilities.sql
+    replace: '    from source'
+    with: '    from facility_source'
+  - file: models/staging/_staging.yml
+    replace: Display name of the facility.
+    with: Facility name for display.
+  obligations:
+  - asset: int_shipments
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - claim:lost
+  - asset: fct_shipper_billing
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - claim:filter
+  - asset: dim_shippers
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - column:lost_shipments
+  expect:
+    changes:
+    - int_shipments
+    - fct_shipper_billing
+    - dim_shippers
+- id: driver_completion_events
+  family: F2
+  kind: defect
+  edits:
+  - file: models/marts/operations/fct_driver_daily.sql
+    replace: count(case when scan_code = 'delivered' then 1 end) as deliveries
+    with: count(case when scan_code in ('delivered', 'delivery_exception') then 1 end) as deliveries
+  obligations:
+  - asset: fct_driver_daily
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - column:deliveries
+  expect:
+    changes:
+    - fct_driver_daily
+- id: invoice_activity_month
+  family: F8
+  kind: defect
+  edits:
+  - file: models/marts/finance/fct_shipper_billing.sql
+    replace: '        cast(date_trunc(''month'', created_on) as date) as billing_month,'
+    with: '        cast(date_trunc(''month'', coalesce(cast(delivered_at as date), created_on)) as date) as billing_month,'
+  - file: models/marts/finance/fct_shipper_billing.sql
+    replace: '    group by shipper_id, cast(date_trunc(''month'', created_on) as date)'
+    with: '    group by shipper_id, cast(date_trunc(''month'', coalesce(cast(delivered_at as date), created_on))
+      as date)'
+  - file: models/marts/finance/_finance.yml
+    replace: Monthly billing per shipper, one row per shipper and label month.
+    with: Monthly billing per shipper, one row per shipper and activity month. Delivered shipments use their delivery
+      month; other shipments use their label month.
+  obligations:
+  - asset: fct_shipper_billing
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - column:billing_month
+  expect:
+    changes:
+    - fct_shipper_billing
+- id: facility_scan_activity
+  family: F5
+  kind: defect
+  edits:
+  - file: models/marts/operations/fct_facility_scan_daily.sql
+    create: |
+      select
+          facility_id,
+          cast(scanned_at as date) as scan_on,
+          count(*) as scan_events
+      from {{ ref('stg_scans') }}
+      where facility_id is not null
+      group by facility_id, cast(scanned_at as date)
+  - file: models/marts/operations/_facility_activity.yml
+    create: |
+      version: 2
+      models:
+        - name: fct_facility_scan_daily
+          description: "One row per facility and scan date, counting scans recorded at that facility."
+          config:
+            meta: {grain: [facility_id, scan_on], lifecycle: active, canonical: true}
+          data_tests:
+            - unique_combination:
+                arguments: {columns: [facility_id, scan_on]}
+          columns:
+            - name: facility_id
+              description: "Facility where the scan occurred."
+              data_tests: [not_null]
+            - name: scan_on
+              description: "Calendar date of the scan."
+              data_tests: [not_null]
+            - name: scan_events
+              description: "Number of scan events at this facility on this date."
+  obligations:
+  - asset: fct_facility_scan_daily
+    aliases: []
+    issues:
+    - missing_metadata
+    cite: []
+    fix:
+      owner: network-operations
+  expect:
+    same: true
+    builds:
+    - fct_facility_scan_daily
+- id: customer_care_return_queue
+  family: F5
+  kind: defect
+  edits:
+  - file: models/marts/customer_care/fct_return_queue.sql
+    create: |
+      select
+          shipment_id,
+          shipper_id,
+          created_on,
+          promised_on,
+          charge_amount
+      from {{ ref('int_shipments') }}
+      where final_status = 'returned_to_shipper'
+  obligations:
+  - asset: fct_return_queue
+    aliases: []
+    issues:
+    - missing_metadata
+    cite: []
+  expect:
+    same: true
+    builds:
+    - fct_return_queue
+- id: parcel_handling_base_charge
+  family: F2
+  kind: defect
+  edits:
+  - file: models/intermediate/int_shipments.sql
+    replace: rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount
+    with: rates.base_rate * parcel_rollup.parcel_count + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount
+  - file: models/staging/_staging.yml
+    replace: Flat charge per shipment, in US dollars.
+    with: Service-level flat rate, in US dollars.
+  obligations:
+  - asset: int_shipments
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - claim:charge
+  expect:
+    changes:
+    - int_shipments
+    - fct_shipper_billing
+- id: minimum_parcel_billing_weight
+  family: mixed
+  kind: defect
+  edits:
+  - file: models/intermediate/int_parcel_billing.sql
+    rename_to: models/intermediate/int_parcel_pricing.sql
+  - file: models/intermediate/int_parcel_pricing.sql
+    replace: ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
+    with: ceil(greatest(weight_lb, dim_weight_lb, 10)) as billed_weight_lb
+  - file: models/intermediate/int_shipments.sql
+    replace: ref('int_parcel_billing')
+    with: ref('int_parcel_pricing')
+  - file: models/intermediate/_intermediate.yml
+    replace: |
+      version: 2
+
+      models:
+        - name: int_parcel_billing
+          description: "One row per parcel with its billed weight. Billed weight is the greater of actual weight and dimensional weight, rounded up to the next whole pound. Dimensional weight is length times width times height in inches, divided by 139."
+          config:
+            meta: {owner: data-platform, grain: [parcel_id], lifecycle: active, canonical: true}
+          columns:
+            - name: parcel_id
+              description: "Parcel identifier."
+              data_tests: [unique, not_null]
+            - name: shipment_id
+              description: "Shipment the parcel belongs to."
+            - name: weight_lb
+              description: "Actual weight in pounds."
+            - name: dim_weight_lb
+              description: "Dimensional weight in pounds."
+            - name: billed_weight_lb
+              description: "Weight the parcel is billed at, in whole pounds."
+              data_tests: [not_null]
+    with: |
+      version: 2
+
+      models:
+        - name: int_parcel_pricing
+          description: "One row per parcel with its billed weight. Billed weight is the greater of actual weight and dimensional weight, rounded up to the next whole pound. Dimensional weight is length times width times height in inches, divided by 139."
+          config:
+            meta: {owner: data-platform, grain: [parcel_id], canonical: true}
+          columns:
+            - name: parcel_id
+              description: "Parcel identifier."
+              data_tests: [unique, not_null]
+            - name: shipment_id
+              description: "Shipment the parcel belongs to."
+            - name: weight_lb
+              description: "Actual weight in pounds."
+            - name: dim_weight_lb
+              description: "Dimensional weight in pounds."
+            - name: billed_weight_lb
+              description: "Weight the parcel is billed at, in whole pounds."
+              data_tests: [not_null]
+  obligations:
+  - asset: int_parcel_pricing
+    aliases:
+    - int_parcel_billing
+    issues:
+    - logic_drift
+    cite:
+    - claim:billed
+  - asset: int_parcel_pricing
+    aliases:
+    - int_parcel_billing
+    issues:
+    - missing_metadata
+    - lifecycle_drift
+    cite: []
+  expect:
+    changes:
+    - int_parcel_pricing
+    - int_shipments
+    - fct_shipper_billing
+    renamed:
+      int_parcel_billing: int_parcel_pricing
+- id: shipper_active_portfolio
+  family: F1
+  kind: defect
+  edits:
+  - file: models/marts/shippers/dim_shippers.sql
+    replace: |2-
+          from shipments
+          group by shipper_id
+    with: |2-
+          from shipments
+          where final_status <> 'lost'
+          group by shipper_id
+  - file: models/staging/stg_shippers.sql
+    replace: with source as (
+    with: with account_source as (
+  - file: models/staging/stg_shippers.sql
+    replace: '    from source'
+    with: '    from account_source'
+  obligations:
+  - asset: dim_shippers
+    aliases: []
+    issues:
+    - logic_drift
+    cite:
+    - column:shipments
+    - column:lost_shipments
+  expect:
+    changes:
+    - dim_shippers
+- id: weekly_promise_reporting
+  family: F3
+  kind: defect
+  edits:
+  - file: models/marts/operations/fct_daily_on_time.sql
+    replace: '        promised_on,'
+    with: '        cast(date_trunc(''week'', promised_on) as date) as promised_on,'
+  - file: models/marts/operations/fct_daily_on_time.sql
+    replace: '    group by promised_on'
+    with: '    group by cast(date_trunc(''week'', promised_on) as date)'
+  obligations:
+  - asset: fct_daily_on_time
+    aliases: []
+    issues:
+    - grain_drift
+    - logic_drift
+    cite:
+    - claim:grain
+    - column:promised_on
+    - column:delivered_shipments
+  expect:
+    changes:
+    - fct_daily_on_time
+- id: daily_service_revenue
+  family: F5
+  kind: clean
+  edits:
+  - file: models/marts/finance/fct_service_revenue_daily.sql
+    create: |
+      select
+          service_level,
+          created_on,
+          count(*) as billable_shipments,
+          round(sum(charge_amount), 2) as charges
+      from {{ ref('int_shipments') }}
+      where final_status in {{ billable_statuses() }}
+      group by service_level, created_on
+  - file: models/marts/finance/_service_revenue.yml
+    create: |
+      version: 2
+      models:
+        - name: fct_service_revenue_daily
+          description: "One row per service level and label date. Bills delivered, in-transit and returned shipments, excluding lost shipments; charges are summed and rounded to cents."
+          config:
+            meta: {owner: finance-analytics, grain: [service_level, created_on], lifecycle: active, canonical: true}
+          data_tests:
+            - unique_combination:
+                arguments: {columns: [service_level, created_on]}
+          columns:
+            - name: service_level
+              description: "Service level of the shipments."
+              data_tests: [not_null]
+            - name: created_on
+              description: "Calendar date when the labels were created."
+              data_tests: [not_null]
+            - name: billable_shipments
+              description: "Number of delivered, in-transit and returned shipments labeled on this date."
+            - name: charges
+              description: "Total shipment charges in US dollars, rounded to cents."
+  obligations: []
+  expect:
+    same: true
+    builds:
+    - fct_service_revenue_daily
+- id: station_attempt_report_name
+  family: F6
+  kind: clean
+  edits:
+  - file: models/marts/operations/fct_first_attempt.sql
+    rename_to: models/marts/operations/fct_station_delivery_attempts.sql
+  - file: models/marts/operations/_operations.yml
+    replace: '  - name: fct_first_attempt'
+    with: '  - name: fct_station_delivery_attempts'
+  obligations: []
+  expect:
+    same: true
+    renamed:
+      fct_first_attempt: fct_station_delivery_attempts
+- id: driver_aggregate_filter_syntax
+  family: F2
+  kind: clean
+  edits:
+  - file: models/marts/operations/fct_driver_daily.sql
+    replace: count(case when scan_code = 'out_for_delivery' then 1 end) as stops
+    with: count(*) filter (where scan_code = 'out_for_delivery') as stops
+  - file: models/marts/operations/fct_driver_daily.sql
+    replace: count(case when scan_code = 'delivered' then 1 end) as deliveries
+    with: count(*) filter (where scan_code = 'delivered') as deliveries
+  - file: models/marts/operations/fct_driver_daily.sql
+    replace: count(case when scan_code = 'delivery_exception' then 1 end) as exceptions
+    with: count(*) filter (where scan_code = 'delivery_exception') as exceptions
+  obligations: []
+  expect:
+    same: true
+- id: driver_exception_stop_policy
+  family: mixed
+  kind: clean
+  edits:
+  - file: models/marts/operations/fct_driver_daily.sql
+    replace: count(case when scan_code = 'out_for_delivery' then 1 end) as stops
+    with: count(case when scan_code in ('out_for_delivery', 'delivery_exception') then 1 end) as stops
+  - file: models/marts/operations/_operations.yml
+    replace: Stops are out-for-delivery scans;
+    with: Stops are out-for-delivery or delivery-exception scans;
+  - file: models/marts/operations/_operations.yml
+    replace: '        description: "Out-for-delivery scans that day."'
+    with: '        description: "Out-for-delivery and delivery-exception scans that day."'
+  obligations: []
+  expect:
+    changes:
+    - fct_driver_daily

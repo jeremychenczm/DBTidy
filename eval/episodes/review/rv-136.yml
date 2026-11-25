@@ -1,0 +1,24 @@
+id: rv-136
+track: review
+pr: rv-136.diff
+edits:
+- file: models/marts/operations/fct_lost_parcels.sql
+  create: "with parcel_status as (\n\n    select * from {{ ref('int_parcel_status') }}\n\n),\n\nlost as (\n\n    select\n        parcel_id,\n        last_scanned_at as declared_lost_at\n    from parcel_status\n    where last_scan_code = 'declared_lost'\n\n)\n\nselect * from lost\n"
+- file: models/staging/stg_drivers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Driver roster from the workforce system.
+
+    with source as (
+
+    '
+- file: models/staging/stg_rate_card.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Published rates; one row per service level.
+
+    with source as (
+
+    '

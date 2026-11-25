@@ -1,0 +1,25 @@
+id: rv-100
+track: review
+pr: rv-100.diff
+edits:
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    where attempt_count > 0'
+  with: '    where attempt_count >= 1'
+- file: models/staging/stg_rate_card.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Published rates; one row per service level.
+
+    with source as (
+
+    '
+- file: models/staging/stg_facilities.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Hubs and stations, one row each.
+
+    with source as (
+
+    '

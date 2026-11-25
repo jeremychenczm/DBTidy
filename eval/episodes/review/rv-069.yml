@@ -1,0 +1,16 @@
+id: rv-069
+track: review
+pr: rv-069.diff
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '    where final_status in {{ billable_statuses() }}'
+  with: '    where final_status in {{ billable_statuses() }} or final_status = ''lost'''
+- file: models/staging/stg_drivers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Driver roster from the workforce system.
+
+    with source as (
+
+    '

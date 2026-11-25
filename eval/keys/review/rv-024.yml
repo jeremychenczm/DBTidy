@@ -1,0 +1,18 @@
+id: rv-024
+track: review
+split: heldout
+provenance: generated
+family: F2
+kind: defect
+variant: charges_whole_dollars
+noise: []
+logic_changed:
+- fct_shipper_billing
+obligations:
+- asset: fct_shipper_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:rounding
+    text: Charges are rounded to cents

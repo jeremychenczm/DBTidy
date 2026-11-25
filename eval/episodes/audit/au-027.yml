@@ -1,0 +1,10 @@
+id: au-027
+track: audit
+scope:
+- stg_shippers
+- fct_driver_daily
+- int_parcel_billing
+edits:
+- file: dbt_project.yml
+  replace: '  dim_divisor: 139'
+  with: '  dim_divisor: 166'

@@ -1,0 +1,16 @@
+id: rv-004
+track: review
+pr: rv-004.diff
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '    where final_status in {{ billable_statuses() }}'
+  with: '    where final_status not in (''lost'')'
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: 'daily as (
+
+    '
+  with: '-- One row per driver and day they scanned anything.
+
+    daily as (
+
+    '

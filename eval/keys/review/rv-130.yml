@@ -1,0 +1,20 @@
+id: rv-130
+track: review
+split: dev
+provenance: generated
+family: F6
+kind: defect
+variant: rename_driver_daily_pure
+noise: []
+logic_changed:
+- fct_driver_workload
+obligations:
+- asset: fct_driver_workload
+  aliases:
+  - fct_driver_daily
+  issues:
+  - lifecycle_drift
+  - missing_metadata
+  cite: []
+  fix:
+    carry_over_from: fct_driver_daily

@@ -1,0 +1,22 @@
+id: au-037
+track: audit
+split: heldout
+provenance: generated
+family: A3
+kind: defect
+variant: audit_first_attempt_no_owner
+scope:
+- stg_facilities
+- fct_first_attempt
+- stg_shipments
+- int_parcel_billing
+- fct_driver_daily
+- dim_facilities
+obligations:
+- asset: fct_first_attempt
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []
+  fix:
+    owner: network-operations

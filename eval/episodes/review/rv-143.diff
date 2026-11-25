@@ -1,0 +1,38 @@
+diff --git a/models/intermediate/int_parcel_billing.sql b/models/intermediate/int_parcel_billing.sql
+--- a/models/intermediate/int_parcel_billing.sql
++++ b/models/intermediate/int_parcel_billing.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-weighed as (
++with_dim_weight as (
+ 
+     select
+         parcel_id,
+@@ -23,7 +23,7 @@
+         weight_lb,
+         dim_weight_lb,
+         ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
+-    from weighed
++    from with_dim_weight
+ 
+ )
+ 
+diff --git a/models/marts/operations/fct_driver_daily.sql b/models/marts/operations/fct_driver_daily.sql
+--- a/models/marts/operations/fct_driver_daily.sql
++++ b/models/marts/operations/fct_driver_daily.sql
+@@ -17,11 +17,12 @@
+     select
+         driver_id,
+         cast(scanned_at as date) as work_on,
++        scan_code,
+         count(case when scan_code = 'out_for_delivery' then 1 end) as stops,
+         count(case when scan_code = 'delivered' then 1 end) as deliveries,
+         count(case when scan_code = 'delivery_exception' then 1 end) as exceptions
+     from driver_scans
+-    group by driver_id, cast(scanned_at as date)
++    group by driver_id, cast(scanned_at as date), scan_code
+ 
+ )
+ 

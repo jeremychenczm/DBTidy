@@ -1,0 +1,16 @@
+diff --git a/models/marts/operations/_operations.yml b/models/marts/operations/_operations.yml
+--- a/models/marts/operations/_operations.yml
++++ b/models/marts/operations/_operations.yml
+@@ -17,7 +17,7 @@
+         description: "On-time shipments divided by delivered shipments."
+         data_tests: [not_null]
+ 
+-  - name: fct_first_attempt
++  - name: fct_station_delivery_attempts
+     description: "First-attempt delivery rate for each delivery station and day, one row per station and day of the first attempt. Counts parcels with at least one delivery attempt."
+     config:
+       meta: {owner: network-operations, grain: [facility_id, attempt_on], lifecycle: active, canonical: true}
+diff --git a/models/marts/operations/fct_first_attempt.sql b/models/marts/operations/fct_station_delivery_attempts.sql
+similarity index 100%
+rename from models/marts/operations/fct_first_attempt.sql
+rename to models/marts/operations/fct_station_delivery_attempts.sql

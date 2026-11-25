@@ -1,0 +1,18 @@
+id: rv-057
+track: review
+split: heldout
+provenance: independent
+family: F4
+kind: clean
+variant: rate_lookup_required_match
+noise:
+- billing_weight_cte_rename
+- rate_card_comment
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+- stg_rate_card
+obligations: []

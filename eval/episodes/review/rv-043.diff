@@ -1,0 +1,17 @@
+diff --git a/models/marts/operations/fct_daily_on_time.sql b/models/marts/operations/fct_daily_on_time.sql
+--- a/models/marts/operations/fct_daily_on_time.sql
++++ b/models/marts/operations/fct_daily_on_time.sql
+@@ -16,11 +16,12 @@
+ 
+     select
+         promised_on,
++        service_level,
+         count(*) as delivered_shipments,
+         count(case when is_on_time then 1 end) as on_time_shipments,
+         round(count(case when is_on_time then 1 end) / count(*), 4) as on_time_rate
+     from delivered
+-    group by promised_on
++    group by promised_on, service_level
+ 
+ )
+ 

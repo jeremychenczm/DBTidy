@@ -1,0 +1,16 @@
+id: rv-120
+track: review
+split: dev
+provenance: generated
+family: F5
+kind: defect
+variant: new_signature_deliveries_undeclared_folder
+noise: []
+logic_changed:
+- fct_signature_deliveries
+obligations:
+- asset: fct_signature_deliveries
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []

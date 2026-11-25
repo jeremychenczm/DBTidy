@@ -1,0 +1,31 @@
+id: rv-159
+track: review
+pr: rv-159.diff
+edits:
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    where attempt_count > 0'
+  with: '    where attempt_count > 0 and delivered_at is not null'
+- file: models/marts/shippers/dim_shippers.sql
+  replace: 'volume as (
+
+    '
+  with: 'shipment_volume as (
+
+    '
+- file: models/marts/shippers/dim_shippers.sql
+  replace: '    left join volume on shippers.shipper_id = volume.shipper_id'
+  with: '    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id'
+- file: models/intermediate/int_parcel_billing.sql
+  replace: 'weighed as (
+
+    '
+  with: 'with_dim_weight as (
+
+    '
+- file: models/intermediate/int_parcel_billing.sql
+  replace: '    from weighed
+
+    '
+  with: '    from with_dim_weight
+
+    '

@@ -1,0 +1,30 @@
+diff --git a/models/marts/finance/_finance.yml b/models/marts/finance/_finance.yml
+--- a/models/marts/finance/_finance.yml
++++ b/models/marts/finance/_finance.yml
+@@ -2,7 +2,7 @@
+ 
+ models:
+   - name: fct_shipper_billing
+-    description: "Monthly billing per shipper, one row per shipper and label month. Bills delivered, in-transit and returned shipments; lost shipments are not billed. Charges are rounded to cents."
++    description: "Monthly billing per shipper, one row per shipper and activity month. Delivered shipments use their delivery month; other shipments use their label month. Bills delivered, in-transit and returned shipments; lost shipments are not billed. Charges are rounded to cents."
+     config:
+       meta: {owner: finance-analytics, grain: [shipper_id, billing_month], lifecycle: active, canonical: true}
+     data_tests:
+diff --git a/models/marts/finance/fct_shipper_billing.sql b/models/marts/finance/fct_shipper_billing.sql
+--- a/models/marts/finance/fct_shipper_billing.sql
++++ b/models/marts/finance/fct_shipper_billing.sql
+@@ -16,12 +16,12 @@
+ 
+     select
+         shipper_id,
+-        cast(date_trunc('month', created_on) as date) as billing_month,
++        cast(date_trunc('month', coalesce(cast(delivered_at as date), created_on)) as date) as billing_month,
+         count(*) as shipments,
+         sum(billed_weight_lb) as billed_weight_lb,
+         round(sum(charge_amount), 2) as charges
+     from billable
+-    group by shipper_id, cast(date_trunc('month', created_on) as date)
++    group by shipper_id, cast(date_trunc('month', coalesce(cast(delivered_at as date), created_on)) as date)
+ 
+ )
+ 

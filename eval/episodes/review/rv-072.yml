@@ -1,0 +1,7 @@
+id: rv-072
+track: review
+pr: rv-072.diff
+edits:
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: count(case when scan_code = 'delivered' then 1 end) as deliveries
+  with: count(case when scan_code in ('delivered', 'delivery_exception') then 1 end) as deliveries

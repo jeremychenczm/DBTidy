@@ -1,0 +1,20 @@
+id: rv-070
+track: review
+pr: rv-070.diff
+edits:
+- file: models/marts/operations/fct_lost_parcels.sql
+  create: "with parcel_status as (\n\n    select * from {{ ref('int_parcel_status') }}\n\n),\n\nlost as (\n\n    select\n        parcel_id,\n        last_scanned_at as declared_lost_at\n    from parcel_status\n    where last_scan_code = 'declared_lost'\n\n)\n\nselect * from lost\n"
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: 'attempted as (
+
+    '
+  with: 'attempted_parcels as (
+
+    '
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    from attempted
+
+    '
+  with: '    from attempted_parcels
+
+    '

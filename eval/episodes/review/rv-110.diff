@@ -1,0 +1,12 @@
+diff --git a/models/intermediate/int_shipments.sql b/models/intermediate/int_shipments.sql
+--- a/models/intermediate/int_shipments.sql
++++ b/models/intermediate/int_shipments.sql
+@@ -56,7 +56,7 @@
+         case
+             when parcel_rollup.any_lost then 'lost'
+             when parcel_rollup.any_returned then 'returned_to_shipper'
+-            when parcel_rollup.delivered_parcels = parcel_rollup.parcel_count then 'delivered'
++            when parcel_rollup.delivered_parcels > 0 then 'delivered'
+             else 'in_transit'
+         end as final_status,
+         case

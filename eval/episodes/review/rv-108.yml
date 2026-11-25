@@ -1,0 +1,31 @@
+id: rv-108
+track: review
+pr: rv-108.diff
+edits:
+- file: models/marts/operations/dim_facilities.sql
+  replace: '    left join headcount on facilities.facility_id = headcount.facility_id'
+  with: '    inner join headcount on facilities.facility_id = headcount.facility_id'
+- file: models/intermediate/int_parcel_billing.sql
+  replace: 'weighed as (
+
+    '
+  with: 'with_dim_weight as (
+
+    '
+- file: models/intermediate/int_parcel_billing.sql
+  replace: '    from weighed
+
+    '
+  with: '    from with_dim_weight
+
+    '
+- file: models/marts/shippers/dim_shippers.sql
+  replace: 'volume as (
+
+    '
+  with: 'shipment_volume as (
+
+    '
+- file: models/marts/shippers/dim_shippers.sql
+  replace: '    left join volume on shippers.shipper_id = volume.shipper_id'
+  with: '    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id'

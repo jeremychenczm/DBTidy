@@ -1,0 +1,22 @@
+id: au-015
+track: audit
+scope:
+- fct_driver_daily
+- fct_daily_on_time
+- stg_facilities
+- stg_scans
+- fct_first_attempt
+- stg_drivers
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: where final_status in {{ delivered_statuses() }}
+  with: where not (final_status is distinct from 'delivered')
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: where attempt_count > 0
+  with: where attempt_count >= 1
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: where driver_id is not null
+  with: where not (driver_id is null)
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: count(case when scan_code = 'out_for_delivery' then 1 end) as stops
+  with: count(*) filter (where scan_code = 'out_for_delivery') as stops

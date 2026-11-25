@@ -1,0 +1,16 @@
+id: rv-141
+track: review
+pr: rv-141.diff
+edits:
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    where attempt_count > 0'
+  with: "    where attempt_count > 0\n      and delivered_at is not null"
+- file: models/staging/stg_shippers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Shipper accounts from the account management system.
+
+    with source as (
+
+    '

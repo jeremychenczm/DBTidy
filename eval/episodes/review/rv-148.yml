@@ -1,0 +1,7 @@
+id: rv-148
+track: review
+pr: rv-148.diff
+edits:
+- file: models/intermediate/int_parcel_billing.sql
+  replace: '        ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb'
+  with: '        round(greatest(weight_lb, dim_weight_lb), 1) as billed_weight_lb'

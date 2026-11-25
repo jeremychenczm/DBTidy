@@ -1,0 +1,50 @@
+diff --git a/macros/delivered_statuses.sql b/macros/delivered_statuses.sql
+--- a/macros/delivered_statuses.sql
++++ b/macros/delivered_statuses.sql
+@@ -1,3 +1,3 @@
+ {% macro delivered_statuses() -%}
+-    ('delivered')
++    ('delivered', 'lost')
+ {%- endmacro %}
+diff --git a/models/marts/operations/fct_first_attempt.sql b/models/marts/operations/fct_first_attempt.sql
+--- a/models/marts/operations/fct_first_attempt.sql
++++ b/models/marts/operations/fct_first_attempt.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-attempted as (
++attempted_parcels as (
+ 
+     select *
+     from parcels
+@@ -20,7 +20,7 @@
+         count(*) as parcels_attempted,
+         count(case when delivered_first_attempt then 1 end) as delivered_first_attempt,
+         round(count(case when delivered_first_attempt then 1 end) / count(*), 4) as first_attempt_rate
+-    from attempted
++    from attempted_parcels
+     group by first_attempt_facility_id, first_attempt_on
+ 
+ )
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -10,7 +10,7 @@
+ 
+ ),
+ 
+-volume as (
++shipment_volume as (
+ 
+     select
+         shipper_id,
+@@ -35,7 +35,7 @@
+         round(volume.on_time_rate, 4) as on_time_rate,
+         coalesce(volume.lost_shipments, 0) as lost_shipments
+     from shippers
+-    left join volume on shippers.shipper_id = volume.shipper_id
++    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id
+ 
+ )
+ 

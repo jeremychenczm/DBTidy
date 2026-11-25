@@ -1,0 +1,33 @@
+diff --git a/models/marts/operations/fct_first_attempt.sql b/models/marts/operations/fct_first_attempt.sql
+--- a/models/marts/operations/fct_first_attempt.sql
++++ b/models/marts/operations/fct_first_attempt.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-attempted as (
++attempted_parcels as (
+ 
+     select *
+     from parcels
+@@ -20,7 +20,7 @@
+         count(*) as parcels_attempted,
+         count(case when delivered_first_attempt then 1 end) as delivered_first_attempt,
+         round(count(case when delivered_first_attempt then 1 end) / count(*), 4) as first_attempt_rate
+-    from attempted
++    from attempted_parcels
+     group by first_attempt_facility_id, first_attempt_on
+ 
+ )
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -16,7 +16,7 @@
+         shipper_id,
+         count(*) as shipments,
+         count(case when final_status = 'delivered' then 1 end) as delivered_shipments,
+-        avg(case when final_status = 'delivered' then case when is_on_time then 1.0 else 0.0 end end) as on_time_rate,
++        avg(case when final_status not in ('in_transit', 'lost') then case when is_on_time then 1.0 else 0.0 end end) as on_time_rate,
+         count(case when final_status = 'lost' then 1 end) as lost_shipments
+     from shipments
+     group by shipper_id

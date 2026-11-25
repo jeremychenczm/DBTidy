@@ -1,0 +1,31 @@
+id: rv-109
+track: review
+split: heldout
+provenance: generated
+family: F6
+kind: defect
+variant: rename_billing_with_logic_change
+noise:
+- first_attempt_cte_rename
+- drivers_comment
+logic_changed:
+- dim_facilities
+- fct_billing_monthly
+- fct_first_attempt
+- stg_drivers
+obligations:
+- asset: fct_billing_monthly
+  aliases:
+  - fct_shipper_billing
+  issues:
+  - lifecycle_drift
+  - missing_metadata
+  cite: []
+- asset: fct_billing_monthly
+  aliases:
+  - fct_shipper_billing
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:filter
+    text: lost shipments are not billed

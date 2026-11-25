@@ -1,0 +1,15 @@
+id: au-015
+track: audit
+split: heldout
+provenance: hand-written
+family: none
+kind: clean
+variant: dispatch_predicate_normalization
+scope:
+- fct_driver_daily
+- fct_daily_on_time
+- stg_facilities
+- stg_scans
+- fct_first_attempt
+- stg_drivers
+obligations: []

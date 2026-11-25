@@ -1,0 +1,44 @@
+diff --git a/models/marts/compliance/fct_signature_deliveries.sql b/models/marts/compliance/fct_signature_deliveries.sql
+new file mode 100644
+--- /dev/null
++++ b/models/marts/compliance/fct_signature_deliveries.sql
+@@ -0,0 +1,18 @@
++with shipments as (
++
++    select * from {{ ref('int_shipments') }}
++
++),
++
++signed as (
++
++    select
++        shipment_id,
++        shipper_id,
++        delivered_at
++    from shipments
++    where signature_required and final_status = 'delivered'
++
++)
++
++select * from signed
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -10,7 +10,7 @@
+ 
+ ),
+ 
+-volume as (
++shipment_volume as (
+ 
+     select
+         shipper_id,
+@@ -35,7 +35,7 @@
+         round(volume.on_time_rate, 4) as on_time_rate,
+         coalesce(volume.lost_shipments, 0) as lost_shipments
+     from shippers
+-    left join volume on shippers.shipper_id = volume.shipper_id
++    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id
+ 
+ )
+ 

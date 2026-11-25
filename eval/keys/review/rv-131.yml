@@ -1,0 +1,15 @@
+id: rv-131
+track: review
+split: dev
+provenance: generated
+family: F8
+kind: clean
+variant: billing_lost_with_docs
+noise:
+- driver_daily_comment
+- first_attempt_cte_rename
+logic_changed:
+- fct_driver_daily
+- fct_first_attempt
+- fct_shipper_billing
+obligations: []

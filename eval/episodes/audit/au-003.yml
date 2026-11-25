@@ -1,0 +1,7 @@
+id: au-003
+track: audit
+scope:
+- fct_daily_on_time
+- int_shipments
+- int_parcel_status
+edits: []

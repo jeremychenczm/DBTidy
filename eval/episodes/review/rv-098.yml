@@ -1,0 +1,10 @@
+id: rv-098
+track: review
+pr: rv-098.diff
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: "        cast(date_trunc('month', created_on) as date) as billing_month,\n        count(*) as shipments,"
+  with: "        cast(date_trunc('month', created_on) as date) as billing_month,\n        service_level,\n        count(*) as shipments,"
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '    group by shipper_id, cast(date_trunc(''month'', created_on) as date)'
+  with: '    group by shipper_id, cast(date_trunc(''month'', created_on) as date), service_level'

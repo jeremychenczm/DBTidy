@@ -1,0 +1,21 @@
+id: rv-083
+track: review
+split: heldout
+provenance: independent
+family: F4
+kind: defect
+variant: station_headcount_roster
+noise:
+- facilities_comment
+logic_changed:
+- dim_facilities
+- stg_facilities
+obligations:
+- asset: dim_facilities
+  aliases: []
+  issues:
+  - grain_drift
+  - logic_drift
+  cite:
+  - ref: claim:grain
+    text: One row per facility

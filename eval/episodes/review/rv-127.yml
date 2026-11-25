@@ -1,0 +1,7 @@
+id: rv-127
+track: review
+pr: rv-127.diff
+edits:
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    where attempt_count > 0'
+  with: '    where attempt_count >= 1'

@@ -1,0 +1,18 @@
+id: rv-106
+track: review
+split: heldout
+provenance: hand-written
+family: F5
+kind: defect
+variant: facility_scan_activity
+noise: []
+logic_changed:
+- fct_facility_scan_daily
+obligations:
+- asset: fct_facility_scan_daily
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []
+  fix:
+    owner: network-operations

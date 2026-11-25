@@ -1,0 +1,22 @@
+diff --git a/models/marts/operations/fct_lost_parcels.sql b/models/marts/operations/fct_lost_parcels.sql
+new file mode 100644
+--- /dev/null
++++ b/models/marts/operations/fct_lost_parcels.sql
+@@ -0,0 +1,17 @@
++with parcel_status as (
++
++    select * from {{ ref('int_parcel_status') }}
++
++),
++
++lost as (
++
++    select
++        parcel_id,
++        last_scanned_at as declared_lost_at
++    from parcel_status
++    where last_scan_code = 'declared_lost'
++
++)
++
++select * from lost

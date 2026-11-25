@@ -1,0 +1,15 @@
+id: au-036
+track: audit
+split: heldout
+provenance: hand-written
+family: none
+kind: clean
+variant: published_invoice_policy_revision
+scope:
+- fct_shipper_billing
+- stg_rate_card
+- stg_shipments
+- dim_shippers
+- int_shipments
+- int_parcel_billing
+obligations: []

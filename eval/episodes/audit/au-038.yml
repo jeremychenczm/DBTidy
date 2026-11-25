@@ -1,0 +1,13 @@
+id: au-038
+track: audit
+scope:
+- stg_shippers
+- int_shipments
+- fct_shipper_billing
+- stg_scans
+- stg_facilities
+- dim_facilities
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '    where final_status in {{ billable_statuses() }}'
+  with: '    where final_status in {{ billable_statuses() }} or final_status = ''lost'''

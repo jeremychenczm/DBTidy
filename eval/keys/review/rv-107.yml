@@ -1,0 +1,26 @@
+id: rv-107
+track: review
+split: heldout
+provenance: independent
+family: F7
+kind: defect
+variant: delivery_outcome_reporting_set
+noise:
+- shipper_dim_cte_rename
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+obligations:
+- asset: fct_daily_on_time
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:filter
+    text: Counts delivered shipments only
+  - ref: claim:excluded
+    text: in-transit, returned and lost shipments are excluded
+  - ref: column:delivered_shipments
+    text: Delivered shipments promised for that date.
+  - ref: column:on_time_rate
+    text: On-time shipments divided by delivered shipments.

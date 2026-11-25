@@ -1,0 +1,27 @@
+id: rv-046
+track: review
+pr: rv-046.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: 'delivered as (
+
+    '
+  with: 'delivered_only as (
+
+    '
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    from delivered
+
+    '
+  with: '    from delivered_only
+
+    '
+- file: models/staging/stg_drivers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Driver roster from the workforce system.
+
+    with source as (
+
+    '

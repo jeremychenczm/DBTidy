@@ -1,0 +1,27 @@
+id: rv-091
+track: review
+split: heldout
+provenance: generated
+family: F3
+kind: defect
+variant: on_time_by_service_level
+noise:
+- facilities_comment
+- first_attempt_cte_rename
+logic_changed:
+- dim_facilities
+- fct_daily_on_time
+- fct_first_attempt
+- stg_facilities
+obligations:
+- asset: fct_daily_on_time
+  aliases: []
+  issues:
+  - grain_drift
+  - broken_claim
+  - logic_drift
+  cite:
+  - ref: claim:grain
+    text: one row per promised date
+  - ref: test:unique_fct_daily_on_time_promised_on
+    text: unique_fct_daily_on_time_promised_on

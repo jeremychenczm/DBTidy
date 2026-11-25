@@ -1,0 +1,22 @@
+id: au-035
+track: audit
+scope:
+- dim_shippers
+- fct_daily_on_time
+- stg_drivers
+edits:
+- file: models/marts/shippers/_shippers.yml
+  replace: '    description: "One row per shipper, with shipment volume and service quality. On-time rate is the share of the shipper''s delivered shipments that were on time; lost shipments counts shipments declared lost."
+
+    '
+  with: ''
+- file: models/marts/shippers/_shippers.yml
+  replace: '        description: "Commercial tier of the shipper account."
+
+    '
+  with: ''
+- file: models/marts/shippers/_shippers.yml
+  replace: '        description: "Share of delivered shipments that were on time; empty if none were delivered."
+
+    '
+  with: ''

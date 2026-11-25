@@ -1,0 +1,23 @@
+diff --git a/models/intermediate/int_parcel_status.sql b/models/intermediate/int_parcel_status.sql
+--- a/models/intermediate/int_parcel_status.sql
++++ b/models/intermediate/int_parcel_status.sql
+@@ -47,7 +47,7 @@
+         attempts.first_attempt_on,
+         attempts.first_attempt_facility_id,
+         attempts.delivered_at,
+-        coalesce(attempts.attempt_count = 1 and attempts.delivered_at is not null, false) as delivered_first_attempt
++        coalesce(attempts.attempt_count < 3 and attempts.delivered_at is not null, false) as delivered_first_attempt
+     from latest
+     left join attempts on latest.parcel_id = attempts.parcel_id
+ 
+diff --git a/models/marts/operations/fct_driver_daily.sql b/models/marts/operations/fct_driver_daily.sql
+--- a/models/marts/operations/fct_driver_daily.sql
++++ b/models/marts/operations/fct_driver_daily.sql
+@@ -12,6 +12,7 @@
+ 
+ ),
+ 
++-- One row per driver and day they scanned anything.
+ daily as (
+ 
+     select

@@ -1,0 +1,13 @@
+id: rv-020
+track: review
+split: dev
+provenance: generated
+family: F8
+kind: clean
+variant: billing_lost_with_docs
+noise:
+- shipper_dim_cte_rename
+logic_changed:
+- dim_shippers
+- fct_shipper_billing
+obligations: []

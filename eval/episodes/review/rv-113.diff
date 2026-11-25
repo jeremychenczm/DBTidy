@@ -1,0 +1,53 @@
+diff --git a/models/marts/operations/fct_daily_on_time.sql b/models/marts/operations/fct_daily_on_time.sql
+--- a/models/marts/operations/fct_daily_on_time.sql
++++ b/models/marts/operations/fct_daily_on_time.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-delivered as (
++delivered_only as (
+ 
+     select *
+     from shipments
+@@ -19,7 +19,7 @@
+         count(*) as delivered_shipments,
+         count(case when is_on_time then 1 end) as on_time_shipments,
+         round(count(case when is_on_time then 1 end) / count(*), 4) as on_time_rate
+-    from delivered
++    from delivered_only
+     group by promised_on
+ 
+ )
+diff --git a/models/marts/operations/fct_driver_daily.sql b/models/marts/operations/fct_driver_daily.sql
+--- a/models/marts/operations/fct_driver_daily.sql
++++ b/models/marts/operations/fct_driver_daily.sql
+@@ -12,6 +12,7 @@
+ 
+ ),
+ 
++-- One row per driver and day they scanned anything.
+ daily as (
+ 
+     select
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -10,7 +10,7 @@
+ 
+ ),
+ 
+-volume as (
++shipment_volume as (
+ 
+     select
+         shipper_id,
+@@ -35,7 +35,7 @@
+         round(volume.on_time_rate, 4) as on_time_rate,
+         coalesce(volume.lost_shipments, 0) as lost_shipments
+     from shippers
+-    left join volume on shippers.shipper_id = volume.shipper_id
++    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id
+ 
+ )
+ 

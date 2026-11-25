@@ -1,0 +1,80 @@
+diff --git a/models/intermediate/int_parcel_billing.sql b/models/intermediate/int_parcel_billing.sql
+--- a/models/intermediate/int_parcel_billing.sql
++++ b/models/intermediate/int_parcel_billing.sql
+@@ -4,7 +4,7 @@
+ 
+ ),
+ 
+-weighed as (
++with_dim_weight as (
+ 
+     select
+         parcel_id,
+@@ -23,7 +23,7 @@
+         weight_lb,
+         dim_weight_lb,
+         ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
+-    from weighed
++    from with_dim_weight
+ 
+ )
+ 
+diff --git a/models/marts/finance/_fct_service_mix.yml b/models/marts/finance/_fct_service_mix.yml
+new file mode 100644
+--- /dev/null
++++ b/models/marts/finance/_fct_service_mix.yml
+@@ -0,0 +1,19 @@
++version: 2
++
++models:
++  - name: fct_service_mix
++    description: "Shipments and charges per service level and label month, one row per service level and month. Includes shipments of every status."
++    config:
++      meta: {owner: finance-analytics, grain: [service_level, label_month], lifecycle: active, canonical: true}
++    data_tests:
++      - unique_combination:
++          arguments: {columns: [service_level, label_month]}
++    columns:
++      - name: service_level
++        description: "Ground, two-day or overnight."
++      - name: label_month
++        description: "First day of the month the labels were created in."
++      - name: shipments
++        description: "Shipments of every status."
++      - name: charges
++        description: "Total charges in US dollars, rounded to cents."
+diff --git a/models/marts/finance/fct_service_mix.sql b/models/marts/finance/fct_service_mix.sql
+new file mode 100644
+--- /dev/null
++++ b/models/marts/finance/fct_service_mix.sql
+@@ -0,0 +1,19 @@
++with shipments as (
++
++    select * from {{ ref('int_shipments') }}
++
++),
++
++monthly as (
++
++    select
++        service_level,
++        cast(date_trunc('month', created_on) as date) as label_month,
++        count(*) as shipments,
++        round(sum(charge_amount), 2) as charges
++    from shipments
++    group by service_level, cast(date_trunc('month', created_on) as date)
++
++)
++
++select * from monthly
+diff --git a/models/marts/operations/fct_driver_daily.sql b/models/marts/operations/fct_driver_daily.sql
+--- a/models/marts/operations/fct_driver_daily.sql
++++ b/models/marts/operations/fct_driver_daily.sql
+@@ -12,6 +12,7 @@
+ 
+ ),
+ 
++-- One row per driver and day they scanned anything.
+ daily as (
+ 
+     select

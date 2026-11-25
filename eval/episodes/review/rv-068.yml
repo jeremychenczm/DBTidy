@@ -1,0 +1,16 @@
+id: rv-068
+track: review
+pr: rv-068.diff
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '        count(*) as shipments,'
+  with: '        count(1) as shipments,'
+- file: models/staging/stg_rate_card.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Published rates; one row per service level.
+
+    with source as (
+
+    '

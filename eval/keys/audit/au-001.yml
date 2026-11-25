@@ -1,0 +1,21 @@
+id: au-001
+track: audit
+split: dev
+provenance: generated
+family: A4
+kind: defect
+variant: audit_billing_v1_still_canonical
+scope:
+- fct_shipper_billing_v1
+- int_parcel_billing
+- fct_shipper_billing
+- stg_rate_card
+obligations:
+- asset: fct_shipper_billing_v1
+  aliases:
+  - fct_shipper_billing
+  issues:
+  - lifecycle_drift
+  cite:
+  - ref: meta:canonical
+    text: 'True'

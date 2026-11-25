@@ -1,0 +1,19 @@
+id: au-039
+track: audit
+split: heldout
+provenance: generated
+family: A3
+kind: defect
+variant: audit_first_attempt_no_owner
+scope:
+- dim_shippers
+- fct_first_attempt
+- dim_facilities
+obligations:
+- asset: fct_first_attempt
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []
+  fix:
+    owner: network-operations

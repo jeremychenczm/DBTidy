@@ -1,0 +1,44 @@
+diff --git a/models/intermediate/_intermediate.yml b/models/intermediate/_intermediate.yml
+--- a/models/intermediate/_intermediate.yml
++++ b/models/intermediate/_intermediate.yml
+@@ -43,7 +43,7 @@
+         description: "True when the parcel was delivered on its first attempt."
+ 
+   - name: int_shipments
+-    description: "One row per shipment, rolled up from its parcels. A shipment is delivered only when every parcel is delivered; it is lost if any parcel is declared lost, and returned to shipper if any parcel is returned. A shipment is on time when its last parcel is delivered on or before the promised date. Charge is the service level's base rate plus its per-pound rate times billed weight."
++    description: "One row per shipment, rolled up from its parcels. A shipment is delivered only when every parcel is delivered; it is lost if any parcel is declared lost, and returned to shipper if any parcel is returned. A shipment is on time when its last parcel is delivered on or before the promised date. Charge is the service level's base rate plus its per-pound rate times billed weight, plus an 8% fuel surcharge."
+     config:
+       meta: {owner: data-platform, grain: [shipment_id], lifecycle: active, canonical: true}
+     columns:
+@@ -78,7 +78,7 @@
+       - name: delivered_at
+         description: "When the last parcel was delivered; empty unless every parcel is delivered."
+       - name: charge_amount
+-        description: "Price of the shipment in US dollars."
++        description: "Price of the shipment in US dollars, including the 8% fuel surcharge."
+       - name: is_on_time
+         description: "True when the last parcel was delivered on or before the promised date."
+         data_tests: [not_null]
+diff --git a/models/intermediate/int_shipments.sql b/models/intermediate/int_shipments.sql
+--- a/models/intermediate/int_shipments.sql
++++ b/models/intermediate/int_shipments.sql
+@@ -62,7 +62,7 @@
+         case
+             when parcel_rollup.delivered_parcels = parcel_rollup.parcel_count then parcel_rollup.last_delivered_at
+         end as delivered_at,
+-        rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount
++        (rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb) * 1.08 as charge_amount
+     from shipments
+     left join parcel_rollup on shipments.shipment_id = parcel_rollup.shipment_id
+     left join rates on shipments.service_level = rates.service_level
+diff --git a/models/marts/operations/fct_driver_daily.sql b/models/marts/operations/fct_driver_daily.sql
+--- a/models/marts/operations/fct_driver_daily.sql
++++ b/models/marts/operations/fct_driver_daily.sql
+@@ -12,6 +12,7 @@
+ 
+ ),
+ 
++-- One row per driver and day they scanned anything.
+ daily as (
+ 
+     select

@@ -1,0 +1,22 @@
+id: rv-009
+track: review
+split: dev
+provenance: generated
+family: F3
+kind: defect
+variant: driver_daily_by_scan_code
+noise: []
+logic_changed:
+- fct_driver_daily
+obligations:
+- asset: fct_driver_daily
+  aliases: []
+  issues:
+  - grain_drift
+  - broken_claim
+  - logic_drift
+  cite:
+  - ref: claim:grain
+    text: one row per driver and work day
+  - ref: test:unique_combination_fct_driver_daily_driver_id__work_on
+    text: unique_combination_fct_driver_daily_driver_id__work_on

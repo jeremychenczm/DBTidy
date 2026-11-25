@@ -1,0 +1,33 @@
+id: rv-091
+track: review
+pr: rv-091.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: "        promised_on,\n        count(*) as delivered_shipments,"
+  with: "        promised_on,\n        service_level,\n        count(*) as delivered_shipments,"
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    group by promised_on'
+  with: '    group by promised_on, service_level'
+- file: models/staging/stg_facilities.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Hubs and stations, one row each.
+
+    with source as (
+
+    '
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: 'attempted as (
+
+    '
+  with: 'attempted_parcels as (
+
+    '
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    from attempted
+
+    '
+  with: '    from attempted_parcels
+
+    '

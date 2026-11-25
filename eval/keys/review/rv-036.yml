@@ -1,0 +1,32 @@
+id: rv-036
+track: review
+split: heldout
+provenance: independent
+family: F7
+kind: defect
+variant: delivery_service_grace_window
+noise: []
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_shipments
+obligations:
+- asset: int_shipments
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:on_time
+    text: A shipment is on time when its last parcel is delivered on or before the promised date
+  - ref: column:is_on_time
+    text: True when the last parcel was delivered on or before the promised date.
+- asset: fct_daily_on_time
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:on_time
+    text: on or before the promised date
+  - ref: column:on_time_shipments
+    text: Of those, shipments delivered on or before the promised date.

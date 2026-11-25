@@ -1,0 +1,12 @@
+id: au-001
+track: audit
+scope:
+- fct_shipper_billing_v1
+- int_parcel_billing
+- fct_shipper_billing
+- stg_rate_card
+edits:
+- file: models/marts/finance/fct_shipper_billing_v1.sql
+  create: "with shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n\nfinal as (\n\n    select\n        shipper_id,\n        cast(date_trunc('month', created_on) as date) as billing_month,\n        count(*) as shipments,\n        sum(charge_amount) as charges\n    from shipments\n    where final_status != 'lost'\n    group by 1, 2\n\n)\n\nselect * from final\n"
+- file: models/marts/finance/_fct_shipper_billing_v1.yml
+  create: "version: 2\n\nmodels:\n  - name: fct_shipper_billing_v1\n    description: \"Charges per shipper and label month, one row per shipper and month. Lost shipments are not billed.\"\n    config:\n      meta: {owner: finance-analytics, grain: [shipper_id, billing_month], lifecycle: active, canonical: true}\n    data_tests:\n      - unique_combination:\n          arguments: {columns: [shipper_id, billing_month]}\n    columns:\n      - name: shipper_id\n        description: \"Shipper being billed.\"\n      - name: billing_month\n        description: \"First day of the label month.\"\n      - name: shipments\n        description: \"Billed shipments that month.\"\n      - name: charges\n        description: \"Total charges in US dollars.\"\n"

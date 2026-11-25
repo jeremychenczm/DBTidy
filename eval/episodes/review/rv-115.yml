@@ -1,0 +1,7 @@
+id: rv-115
+track: review
+pr: rv-115.diff
+edits:
+- file: models/intermediate/int_parcel_status.sql
+  replace: coalesce(attempts.attempt_count = 1 and attempts.delivered_at is not null, false) as delivered_first_attempt
+  with: coalesce(attempts.attempt_count <= 2 and attempts.delivered_at is not null, false) as delivered_first_attempt

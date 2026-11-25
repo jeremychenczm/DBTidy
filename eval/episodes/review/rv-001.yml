@@ -1,0 +1,10 @@
+id: rv-001
+track: review
+pr: rv-001.diff
+edits:
+- file: models/intermediate/int_shipments.sql
+  replace: rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount
+  with: rates.base_rate * parcel_rollup.parcel_count + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount
+- file: models/staging/_staging.yml
+  replace: Flat charge per shipment, in US dollars.
+  with: Service-level flat rate, in US dollars.

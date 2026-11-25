@@ -1,0 +1,18 @@
+id: rv-122
+track: review
+split: heldout
+provenance: generated
+family: F5
+kind: defect
+variant: new_service_mix_undocumented
+noise: []
+logic_changed:
+- fct_service_mix
+obligations:
+- asset: fct_service_mix
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []
+  fix:
+    owner: finance-analytics

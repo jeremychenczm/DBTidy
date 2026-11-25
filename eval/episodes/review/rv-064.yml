@@ -1,0 +1,15 @@
+id: rv-064
+track: review
+pr: rv-064.diff
+edits:
+- file: models/intermediate/int_parcel_billing.sql
+  rename_to: models/intermediate/int_parcel_pricing.sql
+- file: models/intermediate/int_parcel_pricing.sql
+  replace: ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
+  with: ceil(greatest(weight_lb, dim_weight_lb, 10)) as billed_weight_lb
+- file: models/intermediate/int_shipments.sql
+  replace: ref('int_parcel_billing')
+  with: ref('int_parcel_pricing')
+- file: models/intermediate/_intermediate.yml
+  replace: "version: 2\n\nmodels:\n  - name: int_parcel_billing\n    description: \"One row per parcel with its billed weight. Billed weight is the greater of actual weight and dimensional weight, rounded up to the next whole pound. Dimensional weight is length times width times height in inches, divided by 139.\"\n    config:\n      meta: {owner: data-platform, grain: [parcel_id], lifecycle: active, canonical: true}\n    columns:\n      - name: parcel_id\n        description: \"Parcel identifier.\"\n        data_tests: [unique, not_null]\n      - name: shipment_id\n        description: \"Shipment the parcel belongs to.\"\n      - name: weight_lb\n        description: \"Actual weight in pounds.\"\n      - name: dim_weight_lb\n        description: \"Dimensional weight in pounds.\"\n      - name: billed_weight_lb\n        description: \"Weight the parcel is billed at, in whole pounds.\"\n        data_tests: [not_null]\n"
+  with: "version: 2\n\nmodels:\n  - name: int_parcel_pricing\n    description: \"One row per parcel with its billed weight. Billed weight is the greater of actual weight and dimensional weight, rounded up to the next whole pound. Dimensional weight is length times width times height in inches, divided by 139.\"\n    config:\n      meta: {owner: data-platform, grain: [parcel_id], canonical: true}\n    columns:\n      - name: parcel_id\n        description: \"Parcel identifier.\"\n        data_tests: [unique, not_null]\n      - name: shipment_id\n        description: \"Shipment the parcel belongs to.\"\n      - name: weight_lb\n        description: \"Actual weight in pounds.\"\n      - name: dim_weight_lb\n        description: \"Dimensional weight in pounds.\"\n      - name: billed_weight_lb\n        description: \"Weight the parcel is billed at, in whole pounds.\"\n        data_tests: [not_null]\n"

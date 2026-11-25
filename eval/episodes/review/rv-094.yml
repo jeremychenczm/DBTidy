@@ -1,0 +1,18 @@
+id: rv-094
+track: review
+pr: rv-094.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: 'delivered as (
+
+    '
+  with: 'delivered_only as (
+
+    '
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '    from delivered
+
+    '
+  with: '    from delivered_only
+
+    '

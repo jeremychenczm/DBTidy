@@ -1,0 +1,31 @@
+id: au-023
+track: audit
+split: heldout
+provenance: hand-written
+family: mixed
+kind: defect
+variant: delivery_status_consumer_transition
+scope:
+- dim_facilities
+- stg_scans
+- fct_first_attempt
+- fct_driver_daily
+- int_parcel_status
+- int_shipments
+- int_delivery_status
+obligations:
+- asset: int_parcel_status
+  aliases:
+  - int_delivery_status
+  issues:
+  - lifecycle_drift
+  cite:
+  - ref: meta:canonical
+    text: 'True'
+- asset: fct_first_attempt
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:filter
+    text: Counts parcels with at least one delivery attempt

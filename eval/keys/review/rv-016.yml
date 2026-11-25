@@ -1,0 +1,23 @@
+id: rv-016
+track: review
+split: heldout
+provenance: generated
+family: F7
+kind: defect
+variant: shipment_delivered_when_any_parcel
+noise:
+- first_attempt_cte_rename
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_first_attempt
+- fct_shipper_billing
+- int_shipments
+obligations:
+- asset: int_shipments
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:delivered
+    text: A shipment is delivered only when every parcel is delivered

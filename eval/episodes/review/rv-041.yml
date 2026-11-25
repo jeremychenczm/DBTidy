@@ -1,0 +1,16 @@
+id: rv-041
+track: review
+pr: rv-041.diff
+edits:
+- file: models/marts/operations/dim_facilities.sql
+  replace: count(case when employment_type = 'contractor' then 1 end) as contractor_count
+  with: count(case when employment_type != 'contractor' then 1 end) as contractor_count
+- file: models/staging/stg_rate_card.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Published rates; one row per service level.
+
+    with source as (
+
+    '

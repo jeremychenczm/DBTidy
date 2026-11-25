@@ -1,0 +1,28 @@
+diff --git a/models/staging/stg_rate_card.sql b/models/staging/stg_rate_card.sql
+--- a/models/staging/stg_rate_card.sql
++++ b/models/staging/stg_rate_card.sql
+@@ -1,3 +1,4 @@
++-- Published rates; one row per service level.
+ with source as (
+ 
+     select * from {{ ref('raw_rate_card') }}
+diff --git a/models/staging/stg_scans.sql b/models/staging/stg_scans.sql
+--- a/models/staging/stg_scans.sql
++++ b/models/staging/stg_scans.sql
+@@ -7,7 +7,7 @@
+ -- The scan feed repeats some events exactly; keep one copy of each.
+ deduplicated as (
+ 
+-    select distinct
++    select
+         scan_id,
+         parcel_id,
+         cast(scanned_at as timestamp) as scanned_at,
+diff --git a/models/staging/stg_shippers.sql b/models/staging/stg_shippers.sql
+--- a/models/staging/stg_shippers.sql
++++ b/models/staging/stg_shippers.sql
+@@ -1,3 +1,4 @@
++-- Shipper accounts from the account management system.
+ with source as (
+ 
+     select * from {{ ref('raw_shippers') }}

@@ -1,0 +1,29 @@
+id: rv-129
+track: review
+split: dev
+provenance: generated
+family: F6
+kind: defect
+variant: rename_driver_daily_pure
+noise:
+- rate_card_comment
+- facilities_comment
+logic_changed:
+- dim_facilities
+- dim_shippers
+- fct_daily_on_time
+- fct_driver_workload
+- fct_shipper_billing
+- int_shipments
+- stg_facilities
+- stg_rate_card
+obligations:
+- asset: fct_driver_workload
+  aliases:
+  - fct_driver_daily
+  issues:
+  - lifecycle_drift
+  - missing_metadata
+  cite: []
+  fix:
+    carry_over_from: fct_driver_daily

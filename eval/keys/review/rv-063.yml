@@ -1,0 +1,25 @@
+id: rv-063
+track: review
+split: heldout
+provenance: generated
+family: F7
+kind: defect
+variant: contractor_count_counts_employees
+noise:
+- shippers_comment
+- drivers_comment
+logic_changed:
+- dim_facilities
+- dim_shippers
+- stg_drivers
+- stg_shippers
+obligations:
+- asset: dim_facilities
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:contractors
+    text: how many of those drivers are contractors
+  - ref: column:contractor_count
+    text: Of those, independent contractors.

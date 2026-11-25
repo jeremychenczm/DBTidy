@@ -1,0 +1,27 @@
+id: rv-005
+track: review
+split: heldout
+provenance: generated
+family: F5
+kind: defect
+variant: new_service_mix_no_owner
+noise:
+- drivers_comment
+- rate_card_comment
+logic_changed:
+- dim_facilities
+- dim_shippers
+- fct_daily_on_time
+- fct_service_mix
+- fct_shipper_billing
+- int_shipments
+- stg_drivers
+- stg_rate_card
+obligations:
+- asset: fct_service_mix
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []
+  fix:
+    owner: finance-analytics

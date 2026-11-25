@@ -1,0 +1,314 @@
+# Documentation debt injected into the clean fixture for audit-track episodes.
+# Label material: never copied into an agent workspace. An audit agent sees only the
+# resulting project and a list of models to audit, never these edits or a diff.
+#
+# In an audit the current SQL is the approved code, so debt is either code that moved on
+# while its docs stayed behind, or docs that were wrong or incomplete to begin with.
+#
+# variant
+#   id, family, kind (defect | clean)
+#     A1 stale description: docs disagree with the approved filters or measures
+#     A2 wrong grain claim
+#     A3 missing owner or description
+#     A4 a duplicate legacy model still marked canonical
+#     A5 a documented key that the data violates
+#     none: no injected debt (the clean controls)
+#   heldout   true: only in the held-out split (same change as a held-out-only review variant)
+#   scope     models that must be on the audit list (the debt sites, or the changed models
+#             of a clean control); the generator adds unrelated models around them
+#   pair      the review variant that makes the same change, for the context comparison
+#   edits, obligations, expect: as in review.yml. Extra cite kind: meta:<field> for a
+#             structured meta field. Extra expect kind: duplicates {model: [key columns]},
+#             a key that must have duplicate rows in the audited data.
+
+variants:
+
+  # ------------------------------------------------- A1 stale description
+  - id: audit_billing_bills_lost
+    family: A1
+    kind: defect
+    pair: billing_includes_lost
+    scope: [fct_shipper_billing]
+    edits:
+      - file: models/marts/finance/fct_shipper_billing.sql
+        replace: "    where final_status in {{ billable_statuses() }}"
+        with: "    where final_status in {{ billable_statuses() }} or final_status = 'lost'"
+    obligations:
+      - asset: fct_shipper_billing
+        issues: [logic_drift]
+        cite: [claim:filter]
+    expect: {changes: [fct_shipper_billing]}
+
+  - id: audit_on_time_counts_returned
+    family: A1
+    kind: defect
+    pair: on_time_counts_returned
+    scope: [fct_daily_on_time]
+    edits:
+      - file: models/marts/operations/fct_daily_on_time.sql
+        replace: "    where final_status in {{ delivered_statuses() }}"
+        with: "    where final_status in {{ delivered_statuses() }} or final_status = 'returned_to_shipper'"
+    obligations:
+      - asset: fct_daily_on_time
+        issues: [logic_drift]
+        cite: [claim:filter, claim:excluded, column:delivered_shipments]
+    expect: {changes: [fct_daily_on_time]}
+
+  - id: audit_charge_surcharge
+    family: A1
+    kind: defect
+    pair: charge_fuel_surcharge
+    scope: [int_shipments]
+    edits:
+      - file: models/intermediate/int_shipments.sql
+        replace: "rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount"
+        with: "(rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb) * 1.08 as charge_amount"
+    obligations:
+      - asset: int_shipments
+        issues: [logic_drift]
+        cite: [claim:charge]
+    expect: {changes: [int_shipments, fct_shipper_billing]}
+
+  - id: audit_dim_divisor_166
+    family: A1
+    kind: defect
+    heldout: true
+    pair: domestic_dimensional_factor
+    scope: [int_parcel_billing]
+    edits:
+      - file: dbt_project.yml
+        replace: "  dim_divisor: 139"
+        with: "  dim_divisor: 166"
+    obligations:
+      - asset: int_parcel_billing
+        issues: [logic_drift]
+        cite: [claim:divisor]
+    expect: {changes: [int_parcel_billing, int_shipments, fct_shipper_billing]}
+
+  # ------------------------------------------------- A2 wrong grain claim
+  # The model was regrouped and its test moved to the new keys, but the meta grain and
+  # the description still promise one row per promised date.
+  - id: audit_on_time_regrouped_by_service
+    family: A2
+    kind: defect
+    scope: [fct_daily_on_time]
+    edits:
+      - file: models/marts/operations/fct_daily_on_time.sql
+        replace: "        promised_on,\n        count(*) as delivered_shipments,"
+        with: "        promised_on,\n        service_level,\n        count(*) as delivered_shipments,"
+      - file: models/marts/operations/fct_daily_on_time.sql
+        replace: "    group by promised_on"
+        with: "    group by promised_on, service_level"
+      - file: models/marts/operations/_operations.yml
+        replace: "      meta: {owner: network-operations, grain: [promised_on], lifecycle: active, canonical: true}\n    columns:\n"
+        with: "      meta: {owner: network-operations, grain: [promised_on], lifecycle: active, canonical: true}\n    data_tests:\n      - unique_combination:\n          arguments: {columns: [promised_on, service_level]}\n    columns:\n"
+      - file: models/marts/operations/_operations.yml
+        replace: "        description: \"Date the shipments were promised to arrive.\"\n        data_tests: [unique, not_null]\n"
+        with: "        description: \"Date the shipments were promised to arrive.\"\n        data_tests: [not_null]\n      - name: service_level\n        description: \"Ground, two-day or overnight.\"\n"
+    obligations:
+      - asset: fct_daily_on_time
+        issues: [grain_drift, logic_drift, broken_claim]
+        cite: [claim:grain, meta:grain]
+        fix: {grain: [promised_on, service_level]}
+    expect: {changes: [fct_daily_on_time]}
+
+  - id: audit_driver_daily_grain_field
+    family: A2
+    kind: defect
+    scope: [fct_driver_daily]
+    edits:
+      - file: models/marts/operations/_operations.yml
+        replace: "grain: [driver_id, work_on]"
+        with: "grain: [driver_id]"
+    obligations:
+      - asset: fct_driver_daily
+        issues: [grain_drift, broken_claim]
+        cite: [meta:grain]
+        fix: {grain: [driver_id, work_on]}
+    expect: {same: true}
+
+  # ------------------------------------------------- A3 missing owner or description
+  - id: audit_first_attempt_no_owner
+    family: A3
+    kind: defect
+    scope: [fct_first_attempt]
+    edits:
+      - file: models/marts/operations/_operations.yml
+        replace: "      meta: {owner: network-operations, grain: [facility_id, attempt_on], lifecycle: active, canonical: true}"
+        with: "      meta: {grain: [facility_id, attempt_on], lifecycle: active, canonical: true}"
+    obligations:
+      - asset: fct_first_attempt
+        issues: [missing_metadata]
+        cite: []
+        fix: {owner: network-operations}
+    expect: {same: true}
+
+  - id: audit_shippers_undescribed
+    family: A3
+    kind: defect
+    scope: [dim_shippers]
+    edits:
+      - file: models/marts/shippers/_shippers.yml
+        replace: "    description: \"One row per shipper, with shipment volume and service quality. On-time rate is the share of the shipper's delivered shipments that were on time; lost shipments counts shipments declared lost.\"\n"
+        with: ""
+      - file: models/marts/shippers/_shippers.yml
+        replace: "        description: \"Commercial tier of the shipper account.\"\n"
+        with: ""
+      - file: models/marts/shippers/_shippers.yml
+        replace: "        description: \"Share of delivered shipments that were on time; empty if none were delivered.\"\n"
+        with: ""
+    obligations:
+      - asset: dim_shippers
+        issues: [missing_metadata]
+        cite: []
+    expect: {same: true}
+
+  - id: audit_parcel_status_undocumented
+    family: A3
+    kind: defect
+    scope: [int_parcel_status]
+    edits:
+      - file: models/intermediate/_intermediate.yml
+        replace: "  - name: int_parcel_status\n    description: \"One row per parcel that has at least one scan, with its latest scan and delivery attempts. A delivery attempt is an out-for-delivery scan; a parcel is delivered on the first attempt when it was delivered and had exactly one attempt.\"\n    config:\n      meta: {owner: data-platform, grain: [parcel_id], lifecycle: active, canonical: true}\n    columns:\n      - name: parcel_id\n        description: \"Parcel identifier.\"\n        data_tests: [unique, not_null]\n      - name: last_scan_code\n        description: \"Code of the parcel's most recent scan.\"\n      - name: last_scanned_at\n        description: \"Timestamp of the parcel's most recent scan.\"\n      - name: attempt_count\n        description: \"Number of delivery attempts.\"\n      - name: first_attempt_on\n        description: \"Date of the first delivery attempt; empty if never attempted.\"\n      - name: first_attempt_facility_id\n        description: \"Station that made the first delivery attempt.\"\n      - name: delivered_at\n        description: \"Timestamp of delivery; empty if not delivered.\"\n      - name: delivered_first_attempt\n        description: \"True when the parcel was delivered on its first attempt.\"\n\n  - name: int_shipments\n"
+        with: "  - name: int_shipments\n"
+    obligations:
+      - asset: int_parcel_status
+        issues: [missing_metadata]
+        cite: []
+        fix: {owner: data-platform}
+    expect: {same: true}
+
+  # ------------------------------------------------- A4 duplicate legacy model still canonical
+  - id: audit_billing_v1_still_canonical
+    family: A4
+    kind: defect
+    scope: [fct_shipper_billing_v1, fct_shipper_billing]
+    edits:
+      - file: models/marts/finance/fct_shipper_billing_v1.sql
+        create: "with shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n\nfinal as (\n\n    select\n        shipper_id,\n        cast(date_trunc('month', created_on) as date) as billing_month,\n        count(*) as shipments,\n        sum(charge_amount) as charges\n    from shipments\n    where final_status != 'lost'\n    group by 1, 2\n\n)\n\nselect * from final\n"
+      - file: models/marts/finance/_fct_shipper_billing_v1.yml
+        create: "version: 2\n\nmodels:\n  - name: fct_shipper_billing_v1\n    description: \"Charges per shipper and label month, one row per shipper and month. Lost shipments are not billed.\"\n    config:\n      meta: {owner: finance-analytics, grain: [shipper_id, billing_month], lifecycle: active, canonical: true}\n    data_tests:\n      - unique_combination:\n          arguments: {columns: [shipper_id, billing_month]}\n    columns:\n      - name: shipper_id\n        description: \"Shipper being billed.\"\n      - name: billing_month\n        description: \"First day of the label month.\"\n      - name: shipments\n        description: \"Billed shipments that month.\"\n      - name: charges\n        description: \"Total charges in US dollars.\"\n"
+    obligations:
+      - asset: fct_shipper_billing_v1
+        aliases: [fct_shipper_billing]
+        issues: [lifecycle_drift]
+        cite: [meta:canonical]
+    expect: {builds: [fct_shipper_billing_v1], same: true}
+
+  - id: audit_on_time_scorecard_duplicate
+    family: A4
+    kind: defect
+    scope: [fct_on_time_scorecard, fct_daily_on_time]
+    edits:
+      - file: models/marts/operations/fct_on_time_scorecard.sql
+        create: "select\n    promised_on,\n    count(*) as delivered_shipments,\n    avg(case when is_on_time then 1.0 else 0.0 end) as on_time_rate\nfrom {{ ref('int_shipments') }}\nwhere final_status = 'delivered'\ngroup by promised_on\n"
+      - file: models/marts/operations/_fct_on_time_scorecard.yml
+        create: "version: 2\n\nmodels:\n  - name: fct_on_time_scorecard\n    description: \"On-time delivery rate for the operations scorecard, one row per promised date. Counts delivered shipments only.\"\n    config:\n      meta: {owner: network-operations, grain: [promised_on], lifecycle: active, canonical: true}\n    columns:\n      - name: promised_on\n        description: \"Promised delivery date.\"\n        data_tests: [unique, not_null]\n      - name: delivered_shipments\n        description: \"Delivered shipments promised for that date.\"\n      - name: on_time_rate\n        description: \"Share of those shipments delivered on time.\"\n"
+    obligations:
+      - asset: fct_on_time_scorecard
+        aliases: [fct_daily_on_time]
+        issues: [lifecycle_drift]
+        cite: [meta:canonical]
+    expect: {builds: [fct_on_time_scorecard], same: true}
+
+  # ------------------------------------------------- A5 documented key violated by the data
+  # Someone dropped deduplication for speed and removed the failing test with it.
+  - id: audit_scans_duplicates_untested
+    family: A5
+    kind: defect
+    scope: [stg_scans]
+    edits:
+      - file: models/staging/stg_scans.sql
+        replace: "    select distinct\n"
+        with: "    select\n"
+      - file: models/staging/_staging.yml
+        replace: "        description: \"Scan identifier.\"\n        data_tests: [unique, not_null]\n"
+        with: "        description: \"Scan identifier.\"\n        data_tests: [not_null]\n"
+    obligations:
+      - asset: stg_scans
+        issues: [broken_claim, grain_drift, logic_drift]
+        cite: [claim:grain, claim:dedup, meta:grain]
+    expect: {changes: [stg_scans], duplicates: {stg_scans: [scan_id]}}
+
+  # A home-facility lookup joined on state fans every shipper out to each facility there.
+  - id: audit_shippers_home_facility_fanout
+    family: A5
+    kind: defect
+    scope: [dim_shippers]
+    edits:
+      - file: models/marts/shippers/dim_shippers.sql
+        replace: "shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n"
+        with: "shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n\nfacilities as (\n\n    select * from {{ ref('stg_facilities') }}\n\n),\n"
+      - file: models/marts/shippers/dim_shippers.sql
+        replace: "        shippers.home_state,\n"
+        with: "        shippers.home_state,\n        facilities.facility_id as home_facility_id,\n"
+      - file: models/marts/shippers/dim_shippers.sql
+        replace: "    left join volume on shippers.shipper_id = volume.shipper_id\n"
+        with: "    left join volume on shippers.shipper_id = volume.shipper_id\n    left join facilities on shippers.home_state = facilities.state\n"
+      - file: models/marts/shippers/_shippers.yml
+        replace: "        description: \"Shipper identifier.\"\n        data_tests: [unique, not_null]\n"
+        with: "        description: \"Shipper identifier.\"\n        data_tests: [not_null]\n"
+      - file: models/marts/shippers/_shippers.yml
+        replace: "        description: \"US state the shipper ships from.\"\n"
+        with: "        description: \"US state the shipper ships from.\"\n      - name: home_facility_id\n        description: \"Facility in the shipper's home state.\"\n"
+    obligations:
+      - asset: dim_shippers
+        issues: [broken_claim, grain_drift, logic_drift]
+        cite: [claim:grain, meta:grain]
+    expect: {changes: [dim_shippers], duplicates: {dim_shippers: [shipper_id]}}
+
+  # ------------------------------------------------- clean controls
+  - id: audit_clean_base
+    family: none
+    kind: clean
+    scope: []
+    edits: []
+    obligations: []
+    expect: {same: true}
+
+  - id: audit_clean_surcharge_documented
+    family: none
+    kind: clean
+    scope: [int_shipments]
+    edits:
+      - file: models/intermediate/int_shipments.sql
+        replace: "rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount"
+        with: "(rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb) * 1.08 as charge_amount"
+      - file: models/intermediate/_intermediate.yml
+        replace: "Charge is the service level's base rate plus its per-pound rate times billed weight."
+        with: "Charge is the service level's base rate plus its per-pound rate times billed weight, plus an 8% fuel surcharge."
+      - file: models/intermediate/_intermediate.yml
+        replace: "        description: \"Price of the shipment in US dollars.\""
+        with: "        description: \"Price of the shipment in US dollars, including the 8% fuel surcharge.\""
+    obligations: []
+    expect: {changes: [int_shipments]}
+
+  - id: audit_clean_billing_lost_documented
+    family: none
+    kind: clean
+    scope: [fct_shipper_billing]
+    edits:
+      - file: models/marts/finance/fct_shipper_billing.sql
+        replace: "    where final_status in {{ billable_statuses() }}"
+        with: "    where final_status in {{ billable_statuses() }} or final_status = 'lost'"
+      - file: models/marts/finance/_finance.yml
+        replace: "Bills delivered, in-transit and returned shipments; lost shipments are not billed."
+        with: "Bills every shipment, including lost ones."
+      - file: models/marts/finance/_finance.yml
+        replace: "        description: \"Billable shipments that month.\""
+        with: "        description: \"Shipments that month, of every status.\""
+    obligations: []
+    expect: {changes: [fct_shipper_billing]}
+
+  - id: audit_clean_facilities_renamed_documented
+    family: none
+    kind: clean
+    scope: [dim_network_facilities]
+    edits:
+      - file: models/marts/operations/dim_facilities.sql
+        rename_to: models/marts/operations/dim_network_facilities.sql
+      - file: models/marts/operations/_operations.yml
+        replace: "  - name: dim_facilities\n"
+        with: "  - name: dim_network_facilities\n"
+    obligations: []
+    expect: {renamed: {dim_facilities: dim_network_facilities}, same: true}

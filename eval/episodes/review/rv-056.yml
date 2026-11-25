@@ -1,0 +1,7 @@
+id: rv-056
+track: review
+pr: rv-056.diff
+edits:
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: round(count(case when delivered_first_attempt then 1 end) / count(*), 4) as first_attempt_rate
+  with: round(count(case when delivered_first_attempt then 1 end) / sum(attempt_count), 4) as first_attempt_rate

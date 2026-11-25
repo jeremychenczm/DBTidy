@@ -1,0 +1,6 @@
+id: rv-077
+track: review
+pr: rv-077.diff
+edits:
+- file: models/marts/operations/dim_facilities.sql
+  rename_to: models/marts/operations/dim_network_facilities.sql

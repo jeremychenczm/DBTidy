@@ -1,0 +1,7 @@
+id: rv-156
+track: review
+pr: rv-156.diff
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '    where final_status in {{ billable_statuses() }}'
+  with: '    where final_status != ''lost'''

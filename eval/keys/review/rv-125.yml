@@ -1,0 +1,27 @@
+id: rv-125
+track: review
+split: heldout
+provenance: generated
+family: F3
+kind: defect
+variant: billing_by_service_level
+noise:
+- drivers_comment
+- shipper_dim_cte_rename
+logic_changed:
+- dim_facilities
+- dim_shippers
+- fct_shipper_billing
+- stg_drivers
+obligations:
+- asset: fct_shipper_billing
+  aliases: []
+  issues:
+  - grain_drift
+  - broken_claim
+  - logic_drift
+  cite:
+  - ref: claim:grain
+    text: one row per shipper and label month
+  - ref: test:unique_combination_fct_shipper_billing_shipper_id__billing_month
+    text: unique_combination_fct_shipper_billing_shipper_id__billing_month

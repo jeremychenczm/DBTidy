@@ -1,0 +1,25 @@
+id: rv-133
+track: review
+pr: rv-133.diff
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '        round(sum(charge_amount), 2) as charges'
+  with: '        round(sum(charge_amount), 0) as charges'
+- file: models/staging/stg_drivers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Driver roster from the workforce system.
+
+    with source as (
+
+    '
+- file: models/staging/stg_rate_card.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Published rates; one row per service level.
+
+    with source as (
+
+    '

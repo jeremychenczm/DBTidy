@@ -1,0 +1,29 @@
+id: rv-018
+track: review
+pr: rv-018.diff
+edits:
+- file: models/staging/stg_parcels.sql
+  replace: '        weight_lb,
+
+    '
+  with: '        round(weight_lb * 0.4536, 2) as weight_lb,
+
+    '
+- file: models/staging/stg_drivers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Driver roster from the workforce system.
+
+    with source as (
+
+    '
+- file: models/staging/stg_rate_card.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Published rates; one row per service level.
+
+    with source as (
+
+    '

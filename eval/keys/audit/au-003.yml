@@ -1,0 +1,12 @@
+id: au-003
+track: audit
+split: heldout
+provenance: generated
+family: none
+kind: clean
+variant: audit_clean_base
+scope:
+- fct_daily_on_time
+- int_shipments
+- int_parcel_status
+obligations: []

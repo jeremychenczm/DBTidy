@@ -1,0 +1,12 @@
+diff --git a/models/marts/operations/fct_first_attempt.sql b/models/marts/operations/fct_first_attempt.sql
+--- a/models/marts/operations/fct_first_attempt.sql
++++ b/models/marts/operations/fct_first_attempt.sql
+@@ -19,7 +19,7 @@
+         first_attempt_on as attempt_on,
+         count(*) as parcels_attempted,
+         count(case when delivered_first_attempt then 1 end) as delivered_first_attempt,
+-        round(count(case when delivered_first_attempt then 1 end) / count(*), 4) as first_attempt_rate
++        round(count(case when delivered_first_attempt then 1 end) / count(*), 3) as first_attempt_rate
+     from attempted
+     group by first_attempt_facility_id, first_attempt_on
+ 

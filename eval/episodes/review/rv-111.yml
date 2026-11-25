@@ -1,0 +1,31 @@
+id: rv-111
+track: review
+pr: rv-111.diff
+edits:
+- file: dbt_project.yml
+  replace: '  dim_divisor: 139'
+  with: '  dim_divisor: 166'
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: 'attempted as (
+
+    '
+  with: 'attempted_parcels as (
+
+    '
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    from attempted
+
+    '
+  with: '    from attempted_parcels
+
+    '
+- file: models/marts/shippers/dim_shippers.sql
+  replace: 'volume as (
+
+    '
+  with: 'shipment_volume as (
+
+    '
+- file: models/marts/shippers/dim_shippers.sql
+  replace: '    left join volume on shippers.shipper_id = volume.shipper_id'
+  with: '    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id'

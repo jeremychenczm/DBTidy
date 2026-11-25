@@ -1,0 +1,22 @@
+id: rv-053
+track: review
+split: heldout
+provenance: generated
+family: F2
+kind: defect
+variant: billed_weight_ignores_dim
+noise: []
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+obligations:
+- asset: int_parcel_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:billed
+    text: Billed weight is the greater of actual weight and dimensional weight

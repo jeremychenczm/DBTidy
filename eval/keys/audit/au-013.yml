@@ -1,0 +1,12 @@
+id: au-013
+track: audit
+split: heldout
+provenance: generated
+family: none
+kind: clean
+variant: audit_clean_surcharge_documented
+scope:
+- int_shipments
+- fct_first_attempt
+- stg_shipments
+obligations: []

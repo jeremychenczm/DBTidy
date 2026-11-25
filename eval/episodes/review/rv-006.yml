@@ -1,0 +1,7 @@
+id: rv-006
+track: review
+pr: rv-006.diff
+edits:
+- file: dbt_project.yml
+  replace: '  dim_divisor: 139'
+  with: '  dim_divisor: 166'

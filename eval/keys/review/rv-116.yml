@@ -1,0 +1,26 @@
+id: rv-116
+track: review
+split: dev
+provenance: generated
+family: F2
+kind: defect
+variant: charge_fuel_surcharge
+noise:
+- facilities_comment
+- driver_daily_comment
+logic_changed:
+- dim_facilities
+- dim_shippers
+- fct_daily_on_time
+- fct_driver_daily
+- fct_shipper_billing
+- int_shipments
+- stg_facilities
+obligations:
+- asset: int_shipments
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:charge
+    text: Charge is the service level's base rate plus its per-pound rate times billed weight

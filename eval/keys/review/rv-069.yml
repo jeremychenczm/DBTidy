@@ -1,0 +1,21 @@
+id: rv-069
+track: review
+split: heldout
+provenance: generated
+family: F1
+kind: defect
+variant: billing_includes_lost
+noise:
+- drivers_comment
+logic_changed:
+- dim_facilities
+- fct_shipper_billing
+- stg_drivers
+obligations:
+- asset: fct_shipper_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:filter
+    text: lost shipments are not billed

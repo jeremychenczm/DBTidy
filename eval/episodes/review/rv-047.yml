@@ -1,0 +1,13 @@
+id: rv-047
+track: review
+pr: rv-047.diff
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '    where final_status in {{ billable_statuses() }}'
+  with: '    where final_status in (''delivered'', ''in_transit'', ''returned_to_shipper'', ''lost'')'
+- file: models/marts/finance/_finance.yml
+  replace: Bills delivered, in-transit and returned shipments; lost shipments are not billed.
+  with: Bills every shipment, including lost ones.
+- file: models/marts/finance/_finance.yml
+  replace: '        description: "Billable shipments that month."'
+  with: '        description: "Shipments that month, of every status."'

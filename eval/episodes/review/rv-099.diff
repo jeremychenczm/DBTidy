@@ -1,0 +1,40 @@
+diff --git a/models/marts/operations/_fct_lost_parcels.yml b/models/marts/operations/_fct_lost_parcels.yml
+new file mode 100644
+--- /dev/null
++++ b/models/marts/operations/_fct_lost_parcels.yml
+@@ -0,0 +1,13 @@
++version: 2
++
++models:
++  - name: fct_lost_parcels
++    description: "One row per parcel declared lost, with when it was declared lost."
++    config:
++      meta: {grain: [parcel_id], lifecycle: active, canonical: true}
++    columns:
++      - name: parcel_id
++        description: "Parcel identifier."
++        data_tests: [unique, not_null]
++      - name: declared_lost_at
++        description: "Timestamp of the declared-lost scan."
+diff --git a/models/marts/operations/fct_lost_parcels.sql b/models/marts/operations/fct_lost_parcels.sql
+new file mode 100644
+--- /dev/null
++++ b/models/marts/operations/fct_lost_parcels.sql
+@@ -0,0 +1,17 @@
++with parcel_status as (
++
++    select * from {{ ref('int_parcel_status') }}
++
++),
++
++lost as (
++
++    select
++        parcel_id,
++        last_scanned_at as declared_lost_at
++    from parcel_status
++    where last_scan_code = 'declared_lost'
++
++)
++
++select * from lost

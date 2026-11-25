@@ -1,0 +1,19 @@
+id: rv-012
+track: review
+split: dev
+provenance: generated
+family: F2
+kind: clean
+variant: shipper_on_time_three_decimals
+noise:
+- billing_weight_cte_rename
+- drivers_comment
+logic_changed:
+- dim_facilities
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+- stg_drivers
+obligations: []

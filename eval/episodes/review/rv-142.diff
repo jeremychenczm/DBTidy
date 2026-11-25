@@ -1,0 +1,24 @@
+diff --git a/models/marts/operations/_operations.yml b/models/marts/operations/_operations.yml
+--- a/models/marts/operations/_operations.yml
++++ b/models/marts/operations/_operations.yml
+@@ -59,7 +59,7 @@
+       - name: exceptions
+         description: "Delivery-exception scans that day."
+ 
+-  - name: dim_facilities
++  - name: dim_network_facilities
+     description: "One row per facility, with its driver headcount and how many of those drivers are contractors."
+     config:
+       meta: {owner: network-operations, grain: [facility_id], lifecycle: active, canonical: true}
+diff --git a/models/marts/operations/dim_facilities.sql b/models/marts/operations/dim_network_facilities.sql
+similarity index 100%
+rename from models/marts/operations/dim_facilities.sql
+rename to models/marts/operations/dim_network_facilities.sql
+diff --git a/models/staging/stg_facilities.sql b/models/staging/stg_facilities.sql
+--- a/models/staging/stg_facilities.sql
++++ b/models/staging/stg_facilities.sql
+@@ -1,3 +1,4 @@
++-- Hubs and stations, one row each.
+ with source as (
+ 
+     select * from {{ ref('raw_facilities') }}

@@ -1,0 +1,12 @@
+id: au-019
+track: audit
+scope:
+- fct_daily_on_time
+- fct_on_time_scorecard
+- stg_parcels
+- stg_facilities
+edits:
+- file: models/marts/operations/fct_on_time_scorecard.sql
+  create: "select\n    promised_on,\n    count(*) as delivered_shipments,\n    avg(case when is_on_time then 1.0 else 0.0 end) as on_time_rate\nfrom {{ ref('int_shipments') }}\nwhere final_status = 'delivered'\ngroup by promised_on\n"
+- file: models/marts/operations/_fct_on_time_scorecard.yml
+  create: "version: 2\n\nmodels:\n  - name: fct_on_time_scorecard\n    description: \"On-time delivery rate for the operations scorecard, one row per promised date. Counts delivered shipments only.\"\n    config:\n      meta: {owner: network-operations, grain: [promised_on], lifecycle: active, canonical: true}\n    columns:\n      - name: promised_on\n        description: \"Promised delivery date.\"\n        data_tests: [unique, not_null]\n      - name: delivered_shipments\n        description: \"Delivered shipments promised for that date.\"\n      - name: on_time_rate\n        description: \"Share of those shipments delivered on time.\"\n"

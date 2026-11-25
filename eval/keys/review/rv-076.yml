@@ -1,0 +1,33 @@
+id: rv-076
+track: review
+split: heldout
+provenance: generated
+family: F7
+kind: defect
+variant: parcel_weight_in_kilograms
+noise:
+- billing_weight_cte_rename
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_parcel_billing
+- int_shipments
+- stg_parcels
+obligations:
+- asset: stg_parcels
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: column:weight_lb
+    text: Actual weight in pounds.
+- asset: int_parcel_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: column:weight_lb
+    text: Actual weight in pounds.
+  - ref: claim:billed
+    text: Billed weight is the greater of actual weight and dimensional weight

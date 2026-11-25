@@ -1,0 +1,7 @@
+id: rv-042
+track: review
+pr: rv-042.diff
+edits:
+- file: models/marts/operations/fct_daily_on_time.sql
+  replace: '        round(count(case when is_on_time then 1 end) / count(*), 4) as on_time_rate'
+  with: '        round(count(case when is_on_time then 1 end) / count(*), 2) as on_time_rate'

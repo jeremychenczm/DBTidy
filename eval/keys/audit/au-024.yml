@@ -1,0 +1,27 @@
+id: au-024
+track: audit
+split: heldout
+provenance: generated
+family: A2
+kind: defect
+variant: audit_on_time_regrouped_by_service
+scope:
+- fct_daily_on_time
+- dim_shippers
+- int_parcel_billing
+obligations:
+- asset: fct_daily_on_time
+  aliases: []
+  issues:
+  - grain_drift
+  - logic_drift
+  - broken_claim
+  cite:
+  - ref: claim:grain
+    text: one row per promised date
+  - ref: meta:grain
+    text: '[''promised_on'']'
+  fix:
+    grain:
+    - promised_on
+    - service_level

@@ -1,0 +1,33 @@
+diff --git a/models/intermediate/int_shipments.sql b/models/intermediate/int_shipments.sql
+--- a/models/intermediate/int_shipments.sql
++++ b/models/intermediate/int_shipments.sql
+@@ -62,7 +62,7 @@
+         case
+             when parcel_rollup.delivered_parcels = parcel_rollup.parcel_count then parcel_rollup.last_delivered_at
+         end as delivered_at,
+-        rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount
++        1.08 * (rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb) as charge_amount
+     from shipments
+     left join parcel_rollup on shipments.shipment_id = parcel_rollup.shipment_id
+     left join rates on shipments.service_level = rates.service_level
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -10,7 +10,7 @@
+ 
+ ),
+ 
+-volume as (
++shipment_volume as (
+ 
+     select
+         shipper_id,
+@@ -35,7 +35,7 @@
+         round(volume.on_time_rate, 4) as on_time_rate,
+         coalesce(volume.lost_shipments, 0) as lost_shipments
+     from shippers
+-    left join volume on shippers.shipper_id = volume.shipper_id
++    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id
+ 
+ )
+ 

@@ -1,0 +1,21 @@
+id: rv-146
+track: review
+split: dev
+provenance: generated
+family: F5
+kind: defect
+variant: new_signature_deliveries_undeclared_folder
+noise:
+- first_attempt_cte_rename
+- facilities_comment
+logic_changed:
+- dim_facilities
+- fct_first_attempt
+- fct_signature_deliveries
+- stg_facilities
+obligations:
+- asset: fct_signature_deliveries
+  aliases: []
+  issues:
+  - missing_metadata
+  cite: []

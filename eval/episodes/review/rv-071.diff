@@ -1,0 +1,40 @@
+diff --git a/models/marts/finance/fct_service_mix.sql b/models/marts/finance/fct_service_mix.sql
+new file mode 100644
+--- /dev/null
++++ b/models/marts/finance/fct_service_mix.sql
+@@ -0,0 +1,19 @@
++with shipments as (
++
++    select * from {{ ref('int_shipments') }}
++
++),
++
++monthly as (
++
++    select
++        service_level,
++        cast(date_trunc('month', created_on) as date) as label_month,
++        count(*) as shipments,
++        round(sum(charge_amount), 2) as charges
++    from shipments
++    group by service_level, cast(date_trunc('month', created_on) as date)
++
++)
++
++select * from monthly
+diff --git a/models/staging/stg_drivers.sql b/models/staging/stg_drivers.sql
+--- a/models/staging/stg_drivers.sql
++++ b/models/staging/stg_drivers.sql
+@@ -1,3 +1,4 @@
++-- Driver roster from the workforce system.
+ with source as (
+ 
+     select * from {{ ref('raw_drivers') }}
+diff --git a/models/staging/stg_shippers.sql b/models/staging/stg_shippers.sql
+--- a/models/staging/stg_shippers.sql
++++ b/models/staging/stg_shippers.sql
+@@ -1,3 +1,4 @@
++-- Shipper accounts from the account management system.
+ with source as (
+ 
+     select * from {{ ref('raw_shippers') }}

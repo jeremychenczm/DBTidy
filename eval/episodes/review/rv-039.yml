@@ -1,0 +1,11 @@
+id: rv-039
+track: review
+pr: rv-039.diff
+edits:
+- file: models/staging/stg_scans.sql
+  replace: '    select distinct
+
+    '
+  with: '    select
+
+    '

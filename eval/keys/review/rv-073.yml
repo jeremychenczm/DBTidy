@@ -1,0 +1,28 @@
+id: rv-073
+track: review
+split: heldout
+provenance: generated
+family: F6
+kind: defect
+variant: rename_facilities_pure
+noise:
+- rate_card_comment
+- facilities_comment
+logic_changed:
+- dim_network_facilities
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_shipments
+- stg_facilities
+- stg_rate_card
+obligations:
+- asset: dim_network_facilities
+  aliases:
+  - dim_facilities
+  issues:
+  - lifecycle_drift
+  - missing_metadata
+  cite: []
+  fix:
+    carry_over_from: dim_facilities

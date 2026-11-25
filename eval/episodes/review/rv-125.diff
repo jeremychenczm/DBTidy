@@ -1,0 +1,46 @@
+diff --git a/models/marts/finance/fct_shipper_billing.sql b/models/marts/finance/fct_shipper_billing.sql
+--- a/models/marts/finance/fct_shipper_billing.sql
++++ b/models/marts/finance/fct_shipper_billing.sql
+@@ -17,11 +17,12 @@
+     select
+         shipper_id,
+         cast(date_trunc('month', created_on) as date) as billing_month,
++        service_level,
+         count(*) as shipments,
+         sum(billed_weight_lb) as billed_weight_lb,
+         round(sum(charge_amount), 2) as charges
+     from billable
+-    group by shipper_id, cast(date_trunc('month', created_on) as date)
++    group by shipper_id, cast(date_trunc('month', created_on) as date), service_level
+ 
+ )
+ 
+diff --git a/models/marts/shippers/dim_shippers.sql b/models/marts/shippers/dim_shippers.sql
+--- a/models/marts/shippers/dim_shippers.sql
++++ b/models/marts/shippers/dim_shippers.sql
+@@ -10,7 +10,7 @@
+ 
+ ),
+ 
+-volume as (
++shipment_volume as (
+ 
+     select
+         shipper_id,
+@@ -35,7 +35,7 @@
+         round(volume.on_time_rate, 4) as on_time_rate,
+         coalesce(volume.lost_shipments, 0) as lost_shipments
+     from shippers
+-    left join volume on shippers.shipper_id = volume.shipper_id
++    left join shipment_volume as volume on shippers.shipper_id = volume.shipper_id
+ 
+ )
+ 
+diff --git a/models/staging/stg_drivers.sql b/models/staging/stg_drivers.sql
+--- a/models/staging/stg_drivers.sql
++++ b/models/staging/stg_drivers.sql
+@@ -1,3 +1,4 @@
++-- Driver roster from the workforce system.
+ with source as (
+ 
+     select * from {{ ref('raw_drivers') }}

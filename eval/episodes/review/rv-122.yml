@@ -1,0 +1,6 @@
+id: rv-122
+track: review
+pr: rv-122.diff
+edits:
+- file: models/marts/finance/fct_service_mix.sql
+  create: "with shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n\nmonthly as (\n\n    select\n        service_level,\n        cast(date_trunc('month', created_on) as date) as label_month,\n        count(*) as shipments,\n        round(sum(charge_amount), 2) as charges\n    from shipments\n    group by service_level, cast(date_trunc('month', created_on) as date)\n\n)\n\nselect * from monthly\n"

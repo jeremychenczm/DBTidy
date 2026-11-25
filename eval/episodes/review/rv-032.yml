@@ -1,0 +1,7 @@
+id: rv-032
+track: review
+pr: rv-032.diff
+edits:
+- file: models/marts/operations/fct_first_attempt.sql
+  replace: '    group by first_attempt_facility_id, first_attempt_on'
+  with: '    group by first_attempt_facility_id, first_attempt_on, last_scan_code'

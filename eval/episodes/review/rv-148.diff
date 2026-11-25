@@ -1,0 +1,12 @@
+diff --git a/models/intermediate/int_parcel_billing.sql b/models/intermediate/int_parcel_billing.sql
+--- a/models/intermediate/int_parcel_billing.sql
++++ b/models/intermediate/int_parcel_billing.sql
+@@ -22,7 +22,7 @@
+         shipment_id,
+         weight_lb,
+         dim_weight_lb,
+-        ceil(greatest(weight_lb, dim_weight_lb)) as billed_weight_lb
++        round(greatest(weight_lb, dim_weight_lb), 1) as billed_weight_lb
+     from weighed
+ 
+ )

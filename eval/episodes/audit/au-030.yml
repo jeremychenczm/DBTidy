@@ -1,0 +1,24 @@
+id: au-030
+track: audit
+scope:
+- int_shipments
+- fct_first_attempt
+- fct_driver_daily
+- dim_shippers
+- stg_drivers
+- dim_facilities
+edits:
+- file: models/marts/operations/fct_driver_daily.sql
+  replace: count(case when scan_code = 'out_for_delivery' then 1 end) as stops
+  with: count(case when scan_code in ('picked_up', 'out_for_delivery') then 1 end) as stops
+- file: models/marts/operations/_operations.yml
+  replace: Stops are out-for-delivery scans;
+  with: Stops are pickup or out-for-delivery scans;
+- file: models/marts/operations/_operations.yml
+  replace: "  - name: dim_facilities\n    description: \"One row per facility, with its driver headcount and how many of those drivers are contractors.\"\n    config:\n      meta: {owner: network-operations, grain: [facility_id], lifecycle: active, canonical: true}\n    columns:\n      - name: facility_id\n        description: \"Facility identifier.\"\n        data_tests: [unique, not_null]\n      - name: facility_name\n        description: \"Display name of the facility.\"\n      - name: facility_type\n        description: \"Hub or station.\"\n      - name: state\n        description: \"US state of the facility.\"\n      - name: zip_code\n        description: \"ZIP code of the facility.\"\n      - name: driver_count\n        description: \"Drivers assigned to the facility.\"\n      - name: contractor_count\n        description: \"Of those, independent contractors.\"\n"
+  with: "  - name: dim_facilities\n    description: \"One row per facility, with its driver headcount and how many of those drivers are contractors.\"\n    config:\n      meta: {grain: [facility_id], lifecycle: active, canonical: true}\n    columns:\n      - name: facility_id\n        description: \"Facility identifier.\"\n        data_tests: [unique, not_null]\n      - name: facility_name\n        description: \"Display name of the facility.\"\n      - name: facility_type\n        description: \"Hub or station.\"\n      - name: state\n        description: \"US state of the facility.\"\n      - name: zip_code\n        description: \"ZIP code of the facility.\"\n      - name: driver_count\n        description: \"Drivers assigned to the facility.\"\n      - name: contractor_count\n        description: \"Of those, independent contractors.\"\n"
+- file: models/marts/operations/_operations.yml
+  replace: "  - name: fct_first_attempt\n    description: \"First-attempt delivery rate for each delivery station and day, one row per station and day of the first attempt. Counts parcels with at least one delivery attempt.\"\n    config:\n      meta: {owner: network-operations, grain: [facility_id, attempt_on], lifecycle: active, canonical: true}\n    data_tests:\n      - unique_combination:\n          arguments: {columns: [facility_id, attempt_on]}\n    columns:\n      - name: facility_id\n        description: \"Station that made the first attempt.\"\n        data_tests: [not_null]\n      - name: attempt_on\n        description: \"Date of the first attempt.\"\n        data_tests: [not_null]\n      - name: parcels_attempted\n        description: \"Parcels whose first attempt was that day.\"\n      - name: delivered_first_attempt\n        description: \"Of those, parcels delivered on the first attempt.\"\n      - name: first_attempt_rate\n        description: \"Parcels delivered on the first\
+    \ attempt divided by parcels attempted.\"\n"
+  with: "  - name: fct_first_attempt\n    description: \"First-attempt delivery rate for each delivery station and day, one row per station and day of the first attempt. Counts parcels with at least one delivery attempt.\"\n    config:\n      meta: {owner: network-operations, grain: [attempt_on], lifecycle: active, canonical: true}\n    data_tests:\n      - unique_combination:\n          arguments: {columns: [facility_id, attempt_on]}\n    columns:\n      - name: facility_id\n        description: \"Station that made the first attempt.\"\n        data_tests: [not_null]\n      - name: attempt_on\n        description: \"Date of the first attempt.\"\n        data_tests: [not_null]\n      - name: parcels_attempted\n        description: \"Parcels whose first attempt was that day.\"\n      - name: delivered_first_attempt\n        description: \"Of those, parcels delivered on the first attempt.\"\n      - name: first_attempt_rate\n        description: \"Parcels delivered on the first attempt divided\
+    \ by parcels attempted.\"\n"

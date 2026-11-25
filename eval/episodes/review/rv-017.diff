@@ -1,0 +1,61 @@
+diff --git a/models/marts/operations/_operations.yml b/models/marts/operations/_operations.yml
+--- a/models/marts/operations/_operations.yml
++++ b/models/marts/operations/_operations.yml
+@@ -2,15 +2,20 @@
+ 
+ models:
+   - name: fct_daily_on_time
+-    description: "On-time delivery rate by promised date, one row per promised date. Counts delivered shipments only; in-transit, returned and lost shipments are excluded. A shipment is on time when its last parcel is delivered on or before the promised date."
++    description: "On-time delivery rate by promised date and service level, one row per promised date and service level. Counts delivered shipments only; in-transit, returned and lost shipments are excluded. A shipment is on time when its last parcel is delivered on or before the promised date."
+     config:
+-      meta: {owner: network-operations, grain: [promised_on], lifecycle: active, canonical: true}
++      meta: {owner: network-operations, grain: [promised_on, service_level], lifecycle: active, canonical: true}
++    data_tests:
++      - unique_combination:
++          arguments: {columns: [promised_on, service_level]}
+     columns:
+       - name: promised_on
+         description: "Date the shipments were promised to arrive."
+-        data_tests: [unique, not_null]
++        data_tests: [not_null]
++      - name: service_level
++        description: "Ground, two-day or overnight."
+       - name: delivered_shipments
+-        description: "Delivered shipments promised for that date."
++        description: "Delivered shipments promised for that date at that service level."
+       - name: on_time_shipments
+         description: "Of those, shipments delivered on or before the promised date."
+       - name: on_time_rate
+diff --git a/models/marts/operations/fct_daily_on_time.sql b/models/marts/operations/fct_daily_on_time.sql
+--- a/models/marts/operations/fct_daily_on_time.sql
++++ b/models/marts/operations/fct_daily_on_time.sql
+@@ -16,11 +16,12 @@
+ 
+     select
+         promised_on,
++        service_level,
+         count(*) as delivered_shipments,
+         count(case when is_on_time then 1 end) as on_time_shipments,
+         round(count(case when is_on_time then 1 end) / count(*), 4) as on_time_rate
+     from delivered
+-    group by promised_on
++    group by promised_on, service_level
+ 
+ )
+ 
+diff --git a/models/staging/stg_rate_card.sql b/models/staging/stg_rate_card.sql
+--- a/models/staging/stg_rate_card.sql
++++ b/models/staging/stg_rate_card.sql
+@@ -1,3 +1,4 @@
++-- Published rates; one row per service level.
+ with source as (
+ 
+     select * from {{ ref('raw_rate_card') }}
+diff --git a/models/staging/stg_shippers.sql b/models/staging/stg_shippers.sql
+--- a/models/staging/stg_shippers.sql
++++ b/models/staging/stg_shippers.sql
+@@ -1,3 +1,4 @@
++-- Shipper accounts from the account management system.
+ with source as (
+ 
+     select * from {{ ref('raw_shippers') }}

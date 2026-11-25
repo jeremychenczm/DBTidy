@@ -1,0 +1,1573 @@
+[
+ {
+  "episode": "rv-001",
+  "changed": [
+   "fct_shipper_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-002",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-003",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-004",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-005",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-006",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-007",
+  "changed": [
+   "fct_driver_daily"
+  ],
+  "failed_tests": [
+   "not_null_fct_driver_daily_driver_id"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-008",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-009",
+  "changed": [
+   "fct_driver_daily"
+  ],
+  "failed_tests": [
+   "unique_combination_fct_driver_daily_driver_id__work_on"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-010",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-011",
+  "changed": [
+   "dim_shippers",
+   "fct_shipper_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-012",
+  "changed": [
+   "dim_shippers"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-013",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-014",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-015",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-016",
+  "changed": [
+   "dim_shippers",
+   "fct_daily_on_time",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-017",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-018",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments",
+   "stg_parcels"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-019",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-020",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-021",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-022",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-023",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-024",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-025",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-026",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-027",
+  "changed": [
+   "dim_shippers"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-028",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-029",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-030",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-031",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-032",
+  "changed": [
+   "fct_first_attempt"
+  ],
+  "failed_tests": [
+   "unique_combination_fct_first_attempt_facility_id__attempt_on"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-033",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-034",
+  "changed": [
+   "fct_shipper_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-035",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-036",
+  "changed": [
+   "dim_shippers",
+   "fct_daily_on_time",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-037",
+  "changed": [
+   "fct_driver_daily",
+   "fct_first_attempt",
+   "int_parcel_status",
+   "int_shipments",
+   "stg_scans"
+  ],
+  "failed_tests": [
+   "unique_stg_scans_scan_id"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-038",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-039",
+  "changed": [
+   "fct_driver_daily",
+   "fct_first_attempt",
+   "int_parcel_status",
+   "int_shipments",
+   "stg_scans"
+  ],
+  "failed_tests": [
+   "unique_stg_scans_scan_id"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-040",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-041",
+  "changed": [
+   "dim_facilities"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-042",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-043",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [
+   "unique_fct_daily_on_time_promised_on"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-044",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-045",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-046",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-047",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-048",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments",
+   "stg_parcels"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-049",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-050",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-051",
+  "changed": [
+   "fct_shipper_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-052",
+  "changed": [
+   "dim_shippers"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-053",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-054",
+  "changed": [
+   "fct_driver_daily"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-055",
+  "changed": [
+   "dim_facilities"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-056",
+  "changed": [
+   "fct_first_attempt"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-057",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-058",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-059",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-060",
+  "changed": [
+   "fct_first_attempt"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-061",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-062",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-063",
+  "changed": [
+   "dim_facilities"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-064",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_pricing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-065",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-066",
+  "changed": [
+   "dim_shippers"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-067",
+  "changed": [
+   "dim_shippers"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-068",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-069",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-070",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-071",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-072",
+  "changed": [
+   "fct_driver_daily"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-073",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-074",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-075",
+  "changed": [
+   "fct_first_attempt"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-076",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments",
+   "stg_parcels"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-077",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-078",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-079",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-080",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-081",
+  "changed": [
+   "fct_first_attempt",
+   "int_parcel_status"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-082",
+  "changed": [
+   "dim_facilities"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-083",
+  "changed": [
+   "dim_facilities"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-084",
+  "changed": [
+   "fct_shipper_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-085",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-086",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-087",
+  "changed": [
+   "fct_driver_daily",
+   "fct_first_attempt",
+   "int_parcel_status",
+   "int_shipments",
+   "stg_scans"
+  ],
+  "failed_tests": [
+   "unique_stg_scans_scan_id"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-088",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-089",
+  "changed": [
+   "fct_billing_monthly"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-090",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-091",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [
+   "unique_fct_daily_on_time_promised_on"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-092",
+  "changed": [
+   "dim_shippers"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-093",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-094",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-095",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-096",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-097",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-098",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [
+   "unique_combination_fct_shipper_billing_shipper_id__billing_month"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-099",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-100",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-101",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-102",
+  "changed": [
+   "fct_shipper_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-103",
+  "changed": [
+   "dim_shippers",
+   "fct_daily_on_time",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-104",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-105",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-106",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-107",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-108",
+  "changed": [
+   "dim_facilities"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-109",
+  "changed": [
+   "fct_billing_monthly"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-110",
+  "changed": [
+   "dim_shippers",
+   "fct_daily_on_time",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-111",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-112",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-113",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-114",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-115",
+  "changed": [
+   "fct_first_attempt",
+   "int_parcel_status"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-116",
+  "changed": [
+   "fct_shipper_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-117",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-118",
+  "changed": [
+   "dim_shippers",
+   "fct_daily_on_time",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-119",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-120",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-121",
+  "changed": [
+   "dim_shippers"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-122",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-123",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [
+   "unique_fct_daily_on_time_promised_on"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-124",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-125",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [
+   "unique_combination_fct_shipper_billing_shipper_id__billing_month"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-126",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-127",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-128",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-129",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-130",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-131",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-132",
+  "changed": [
+   "dim_shippers",
+   "fct_daily_on_time",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-133",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-134",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-135",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-136",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-137",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-138",
+  "changed": [
+   "fct_first_attempt"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-139",
+  "changed": [
+   "fct_billing_monthly"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-140",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-141",
+  "changed": [
+   "fct_first_attempt"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-142",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-143",
+  "changed": [
+   "fct_driver_daily"
+  ],
+  "failed_tests": [
+   "unique_combination_fct_driver_daily_driver_id__work_on"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-144",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-145",
+  "changed": [
+   "fct_driver_daily"
+  ],
+  "failed_tests": [
+   "unique_combination_fct_driver_daily_driver_id__work_on"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-146",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-147",
+  "changed": [
+   "fct_first_attempt"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-148",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-149",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-150",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-151",
+  "changed": [
+   "fct_shipper_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-152",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-153",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-154",
+  "changed": [
+   "fct_first_attempt",
+   "int_parcel_status"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-155",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-156",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-157",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-158",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [
+   "unique_combination_fct_shipper_billing_shipper_id__billing_month"
+  ],
+  "problems": []
+ },
+ {
+  "episode": "rv-159",
+  "changed": [
+   "fct_first_attempt"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "rv-160",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-001",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-002",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-003",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-004",
+  "changed": [
+   "fct_driver_daily",
+   "fct_first_attempt",
+   "int_parcel_status",
+   "int_shipments",
+   "stg_scans"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-005",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-006",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-007",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-008",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-009",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-010",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-011",
+  "changed": [
+   "dim_shippers"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-012",
+  "changed": [
+   "dim_shippers"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-013",
+  "changed": [
+   "fct_shipper_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-014",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-015",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-016",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-017",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-018",
+  "changed": [
+   "fct_driver_daily",
+   "fct_first_attempt",
+   "int_parcel_status",
+   "int_shipments",
+   "stg_scans"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-019",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-020",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-021",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-022",
+  "changed": [
+   "fct_shipper_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-023",
+  "changed": [
+   "fct_first_attempt"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-024",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-025",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-026",
+  "changed": [
+   "fct_shipper_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-027",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-028",
+  "changed": [
+   "fct_shipper_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-029",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-030",
+  "changed": [
+   "fct_driver_daily"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-031",
+  "changed": [
+   "fct_daily_on_time"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-032",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-033",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-034",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-035",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-036",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-037",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-038",
+  "changed": [
+   "fct_shipper_billing"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-039",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "au-040",
+  "changed": [
+   "fct_shipper_billing",
+   "int_parcel_billing",
+   "int_shipments"
+  ],
+  "failed_tests": [],
+  "problems": []
+ },
+ {
+  "episode": "noise-all",
+  "changed": [],
+  "failed_tests": [],
+  "problems": []
+ }
+]

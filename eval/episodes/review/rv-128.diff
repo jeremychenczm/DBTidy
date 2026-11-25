@@ -1,0 +1,12 @@
+diff --git a/models/marts/operations/fct_driver_daily.sql b/models/marts/operations/fct_driver_daily.sql
+--- a/models/marts/operations/fct_driver_daily.sql
++++ b/models/marts/operations/fct_driver_daily.sql
+@@ -21,7 +21,7 @@
+         count(case when scan_code = 'delivered' then 1 end) as deliveries,
+         count(case when scan_code = 'delivery_exception' then 1 end) as exceptions
+     from driver_scans
+-    group by driver_id, cast(scanned_at as date)
++    group by 1, 2
+ 
+ )
+ 

@@ -1,0 +1,21 @@
+id: rv-001
+track: review
+split: heldout
+provenance: hand-written
+family: F2
+kind: defect
+variant: parcel_handling_base_charge
+noise: []
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- fct_shipper_billing
+- int_shipments
+obligations:
+- asset: int_shipments
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:charge
+    text: Charge is the service level's base rate plus its per-pound rate times billed weight

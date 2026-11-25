@@ -1,0 +1,16 @@
+id: rv-038
+track: review
+split: dev
+provenance: generated
+family: F6
+kind: clean
+variant: rename_facilities_with_docs
+noise:
+- driver_daily_comment
+- shippers_comment
+logic_changed:
+- dim_network_facilities
+- dim_shippers
+- fct_driver_daily
+- stg_shippers
+obligations: []

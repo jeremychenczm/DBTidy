@@ -1,0 +1,18 @@
+id: rv-021
+track: review
+split: heldout
+provenance: independent
+family: F7
+kind: defect
+variant: return_invoice_policy
+noise: []
+logic_changed:
+- fct_shipper_billing
+obligations:
+- asset: fct_shipper_billing
+  aliases: []
+  issues:
+  - logic_drift
+  cite:
+  - ref: claim:billed
+    text: Bills delivered, in-transit and returned shipments

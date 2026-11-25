@@ -1,0 +1,13 @@
+id: rv-034
+track: review
+pr: rv-034.diff
+edits:
+- file: models/intermediate/int_shipments.sql
+  replace: rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb as charge_amount
+  with: (rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb) * 1.08 as charge_amount
+- file: models/intermediate/_intermediate.yml
+  replace: Charge is the service level's base rate plus its per-pound rate times billed weight.
+  with: Charge is the service level's base rate plus its per-pound rate times billed weight, plus an 8% fuel surcharge.
+- file: models/intermediate/_intermediate.yml
+  replace: '        description: "Price of the shipment in US dollars."'
+  with: '        description: "Price of the shipment in US dollars, including the 8% fuel surcharge."'

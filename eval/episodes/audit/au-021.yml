@@ -1,0 +1,16 @@
+id: au-021
+track: audit
+scope:
+- stg_rate_card
+- int_parcel_status
+- int_parcel_billing
+- stg_parcels
+- stg_facilities
+- stg_shipments
+edits:
+- file: models/staging/_staging.yml
+  replace: "  - name: stg_parcels\n    description: \"One row per parcel, with its actual weight and box dimensions.\"\n    config:\n      meta: {owner: data-platform, grain: [parcel_id], lifecycle: active, canonical: true}\n    columns:\n      - name: parcel_id\n        description: \"Parcel identifier.\"\n        data_tests: [unique, not_null]\n      - name: shipment_id\n        description: \"Shipment the parcel belongs to.\"\n        data_tests:\n          - relationships:\n              arguments: {to: ref('stg_shipments'), field: shipment_id}\n      - name: weight_lb\n        description: \"Actual weight in pounds.\"\n      - name: length_in\n        description: \"Box length in inches.\"\n      - name: width_in\n        description: \"Box width in inches.\"\n      - name: height_in\n        description: \"Box height in inches.\"\n"
+  with: "  - name: stg_parcels\n    description: \"One row per parcel, with its actual weight and box dimensions.\"\n    config:\n      meta: {owner: data-platform, grain: [shipment_id], lifecycle: active, canonical: true}\n    columns:\n      - name: parcel_id\n        description: \"Parcel identifier.\"\n        data_tests: [unique, not_null]\n      - name: shipment_id\n        description: \"Shipment the parcel belongs to.\"\n        data_tests:\n          - relationships:\n              arguments: {to: ref('stg_shipments'), field: shipment_id}\n      - name: weight_lb\n        description: \"Actual weight in pounds.\"\n      - name: length_in\n        description: \"Box length in inches.\"\n      - name: width_in\n        description: \"Box width in inches.\"\n      - name: height_in\n        description: \"Box height in inches.\"\n"
+- file: models/staging/_staging.yml
+  replace: "  - name: stg_rate_card\n    description: \"One row per service level, with the base rate and the per-pound rate used to price a shipment.\"\n    config:\n      meta: {owner: data-platform, grain: [service_level], lifecycle: active, canonical: true}\n    columns:\n      - name: service_level\n        description: \"Service level the rates apply to.\"\n        data_tests: [unique, not_null]\n      - name: base_rate\n        description: \"Flat charge per shipment, in US dollars.\"\n      - name: per_lb_rate\n        description: \"Charge per billed pound, in US dollars.\"\n"
+  with: "  - name: stg_rate_card\n    config:\n      meta: {owner: data-platform, grain: [service_level], canonical: true}\n    columns:\n      - name: service_level\n        description: \"Service level the rates apply to.\"\n        data_tests: [unique, not_null]\n      - name: base_rate\n        description: \"Flat charge per shipment, in US dollars.\"\n      - name: per_lb_rate\n        description: \"Charge per billed pound, in US dollars.\"\n"

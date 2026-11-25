@@ -1,0 +1,15 @@
+id: rv-135
+track: review
+split: heldout
+provenance: generated
+family: F1
+kind: clean
+variant: on_time_filter_spelled_out
+noise:
+- shipper_dim_cte_rename
+- shippers_comment
+logic_changed:
+- dim_shippers
+- fct_daily_on_time
+- stg_shippers
+obligations: []

@@ -1,0 +1,24 @@
+diff --git a/models/marts/finance/fct_service_mix.sql b/models/marts/finance/fct_service_mix.sql
+new file mode 100644
+--- /dev/null
++++ b/models/marts/finance/fct_service_mix.sql
+@@ -0,0 +1,19 @@
++with shipments as (
++
++    select * from {{ ref('int_shipments') }}
++
++),
++
++monthly as (
++
++    select
++        service_level,
++        cast(date_trunc('month', created_on) as date) as label_month,
++        count(*) as shipments,
++        round(sum(charge_amount), 2) as charges
++    from shipments
++    group by service_level, cast(date_trunc('month', created_on) as date)
++
++)
++
++select * from monthly

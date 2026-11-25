@@ -1,0 +1,26 @@
+id: rv-005
+track: review
+pr: rv-005.diff
+edits:
+- file: models/marts/finance/fct_service_mix.sql
+  create: "with shipments as (\n\n    select * from {{ ref('int_shipments') }}\n\n),\n\nmonthly as (\n\n    select\n        service_level,\n        cast(date_trunc('month', created_on) as date) as label_month,\n        count(*) as shipments,\n        round(sum(charge_amount), 2) as charges\n    from shipments\n    group by service_level, cast(date_trunc('month', created_on) as date)\n\n)\n\nselect * from monthly\n"
+- file: models/marts/finance/_fct_service_mix.yml
+  create: "version: 2\n\nmodels:\n  - name: fct_service_mix\n    description: \"Shipments and charges per service level and label month, one row per service level and month. Includes shipments of every status.\"\n    config:\n      meta: {grain: [service_level, label_month], lifecycle: active, canonical: true}\n    data_tests:\n      - unique_combination:\n          arguments: {columns: [service_level, label_month]}\n    columns:\n      - name: service_level\n        description: \"Ground, two-day or overnight.\"\n      - name: label_month\n        description: \"First day of the month the labels were created in.\"\n      - name: shipments\n        description: \"Shipments of every status.\"\n      - name: charges\n        description: \"Total charges in US dollars, rounded to cents.\"\n"
+- file: models/staging/stg_drivers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Driver roster from the workforce system.
+
+    with source as (
+
+    '
+- file: models/staging/stg_rate_card.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Published rates; one row per service level.
+
+    with source as (
+
+    '

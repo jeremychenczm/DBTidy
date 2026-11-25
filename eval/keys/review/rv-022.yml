@@ -1,0 +1,23 @@
+id: rv-022
+track: review
+split: heldout
+provenance: hand-written
+family: F3
+kind: defect
+variant: weekly_promise_reporting
+noise: []
+logic_changed:
+- fct_daily_on_time
+obligations:
+- asset: fct_daily_on_time
+  aliases: []
+  issues:
+  - grain_drift
+  - logic_drift
+  cite:
+  - ref: claim:grain
+    text: one row per promised date
+  - ref: column:promised_on
+    text: Date the shipments were promised to arrive.
+  - ref: column:delivered_shipments
+    text: Delivered shipments promised for that date.

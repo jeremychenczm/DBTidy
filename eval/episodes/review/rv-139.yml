@@ -1,0 +1,18 @@
+id: rv-139
+track: review
+pr: rv-139.diff
+edits:
+- file: models/marts/finance/fct_shipper_billing.sql
+  replace: '    where final_status in {{ billable_statuses() }}'
+  with: '    where final_status in (''delivered'', ''in_transit'', ''returned_to_shipper'', ''lost'')'
+- file: models/marts/finance/fct_shipper_billing.sql
+  rename_to: models/marts/finance/fct_billing_monthly.sql
+- file: models/staging/stg_shippers.sql
+  replace: 'with source as (
+
+    '
+  with: '-- Shipper accounts from the account management system.
+
+    with source as (
+
+    '

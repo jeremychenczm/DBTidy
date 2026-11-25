@@ -1,0 +1,7 @@
+id: rv-052
+track: review
+pr: rv-052.diff
+edits:
+- file: models/marts/shippers/dim_shippers.sql
+  replace: '        round(volume.on_time_rate, 4) as on_time_rate,'
+  with: '        round(volume.on_time_rate, 3) as on_time_rate,'
