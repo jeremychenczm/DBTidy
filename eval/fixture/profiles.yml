@@ -1,0 +1,7 @@
+parcels:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBTIDY_DB', 'parcels.duckdb') }}"
+      threads: 4

@@ -1,0 +1,1 @@
+In dbt Labs' jaffle_shop example project, what values does the `status` column of the `orders` model accept? Reply with only a JSON list of strings.

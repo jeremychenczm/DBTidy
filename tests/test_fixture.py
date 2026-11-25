@@ -1,0 +1,91 @@
+"""The parcel-network fixture is clean: it builds, and its docs, registry, SQL and tables agree."""
+
+import random
+from pathlib import Path
+
+import duckdb
+import pytest
+import yaml
+
+from dbtidy.facts import filters
+from eval import workspace
+
+ROOT = Path(__file__).parent.parent
+FIXTURE = workspace.FIXTURE
+REGISTRY = yaml.safe_load((ROOT / "eval" / "registry" / "claims.yml").read_text(encoding="utf-8"))["models"]
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    tmp = tmp_path_factory.mktemp("fixture")
+    result = workspace.build_base(tmp)
+    return result, workspace.manifest(tmp / "project"), tmp / workspace.DB
+
+
+def models(manifest):
+    return {n["name"]: n for n in manifest["nodes"].values() if n["resource_type"] == "model"}
+
+
+def folder_owner(path):
+    owners = yaml.safe_load((FIXTURE / "dbt_project.yml").read_text(encoding="utf-8"))["vars"]["folder_owners"]
+    folder = str(Path(path).parent.relative_to("models").as_posix())
+    match = max((f for f in owners if folder == f or folder.startswith(f + "/")), key=len)
+    return owners[match]
+
+
+def test_build_passes(built):
+    result, _, _ = built
+    assert result.returncode == 0, result.stdout[-3000:]
+    assert "WARN=0" in result.stdout
+
+
+def test_registry_covers_every_model(built):
+    assert set(models(built[1])) == set(REGISTRY)
+
+
+def test_meta_matches_registry_and_folder_owner(built):
+    for name, node in models(built[1]).items():
+        meta, claims = node["config"]["meta"], REGISTRY[name]
+        for key in ("owner", "grain", "lifecycle", "canonical"):
+            assert meta[key] == claims[key], (name, key)
+        assert meta["owner"] == folder_owner(node["original_file_path"]), name
+
+
+def test_filters_match_compiled_sql(built):
+    for name, node in models(built[1]).items():
+        assert filters(node["compiled_code"]) == REGISTRY[name]["filters"], name
+
+
+def test_claim_phrases_appear_in_descriptions(built):
+    for name, node in models(built[1]).items():
+        for claim, phrase in REGISTRY[name]["claims"].items():
+            assert phrase in node["description"], (name, claim)
+
+
+def test_every_grain_has_a_uniqueness_test(built):
+    _, manifest, _ = built
+    covered = set()
+    for node in manifest["nodes"].values():
+        meta = node.get("test_metadata") or {}
+        if meta.get("name") == "unique":
+            covered.add((node["attached_node"], (node["column_name"],)))
+        elif meta.get("name") == "unique_combination":
+            covered.add((node["attached_node"], tuple(meta["kwargs"]["columns"])))
+    for name, node in models(manifest).items():
+        assert (node["unique_id"], tuple(REGISTRY[name]["grain"])) in covered, name
+
+
+def test_every_output_column_is_documented(built):
+    _, manifest, db = built
+    with duckdb.connect(str(db), read_only=True) as con:
+        for name, node in models(manifest).items():
+            actual = {row[0] for row in con.execute(f"describe {name}").fetchall()}
+            documented = {c for c, spec in node["columns"].items() if spec.get("description")}
+            assert actual == documented, name
+
+
+def test_generator_is_deterministic():
+    generator = workspace.load_generator()
+    first = generator.generate(random.Random(generator.SEED))
+    second = generator.generate(random.Random(generator.SEED))
+    assert first == second

@@ -1,0 +1,1 @@
+In dbt Labs' jaffle_shop example project, which payment methods does `models/orders.sql` pivot into separate `<method>_amount` columns? Reply with only a JSON list of strings, in the order they appear in the file.

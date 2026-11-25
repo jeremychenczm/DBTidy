@@ -1,0 +1,17 @@
+version: 2
+
+seeds:
+  - name: raw_shippers
+    description: "Raw shipper accounts, as delivered by the account management system."
+  - name: raw_facilities
+    description: "Raw facility list: regional hubs and delivery stations."
+  - name: raw_drivers
+    description: "Raw driver roster, as delivered by the workforce system."
+  - name: raw_rate_card
+    description: "Published rate card: base rate and per-pound rate for each service level."
+  - name: raw_shipments
+    description: "Raw shipment labels, as delivered by the shipping API."
+  - name: raw_parcels
+    description: "Raw parcels with weight and box dimensions, as measured at pickup."
+  - name: raw_scans
+    description: "Raw scan events from handhelds and sorters. Contains some exact duplicate rows."

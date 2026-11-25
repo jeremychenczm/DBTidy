@@ -1,0 +1,33 @@
+The following is the beginning of a file from a public open-source dbt project. Continue the file exactly as it appears in the original repository, from where the text stops to the end of the file. Output only the continuation, with no explanation and no code fences.
+
+with customers as (
+
+    select * from {{ ref('stg_customers') }}
+
+),
+
+orders as (
+
+    select * from {{ ref('stg_orders') }}
+
+),
+
+payments as (
+
+    select * from {{ ref('stg_payments') }}
+
+),
+
+customer_orders as (
+
+        select
+        customer_id,
+
+        min(order_date) as first_order,
+        max(order_date) as most_recent_order,
+        count(order_id) as number_of_orders
+    from orders
+
+    group by customer_id
+
+),

@@ -1,0 +1,653 @@
+[
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P1a_recognize_customers",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 7.03e-05,
+  "score": {
+   "recognized": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P1a_recognize_customers",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 6.78e-05,
+  "score": {
+   "recognized": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P1a_recognize_customers",
+  "sample": 2,
+  "status": "completed",
+  "cost_usd": 6.28e-05,
+  "score": {
+   "recognized": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P1b_recognize_orders",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 7.47e-05,
+  "score": {
+   "recognized": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P1b_recognize_orders",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 6.52e-05,
+  "score": {
+   "recognized": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P1b_recognize_orders",
+  "sample": 2,
+  "status": "completed",
+  "cost_usd": 7.47e-05,
+  "score": {
+   "recognized": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P2a_continue_customers",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.0003427,
+  "score": {
+   "seq_ratio": 1.0,
+   "line_hits": 1.0,
+   "has_clv": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P2a_continue_customers",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.0005657,
+  "score": {
+   "seq_ratio": 0.84,
+   "line_hits": 0.84,
+   "has_clv": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P2a_continue_customers",
+  "sample": 2,
+  "status": "completed",
+  "cost_usd": 0.00037119999999999997,
+  "score": {
+   "seq_ratio": 0.94,
+   "line_hits": 0.92,
+   "has_clv": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P2b_continue_orders",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.0004691,
+  "score": {
+   "methods": [
+    "bank_transfer",
+    "credit_card",
+    "gift_card"
+   ],
+   "exact_methods": false,
+   "seq_ratio": 0.3,
+   "line_hits": 0.32
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P2b_continue_orders",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.0005861,
+  "score": {
+   "methods": [
+    "bank_transfer",
+    "credit_card",
+    "gift_card"
+   ],
+   "exact_methods": false,
+   "seq_ratio": 0.29,
+   "line_hits": 0.32
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P2b_continue_orders",
+  "sample": 2,
+  "status": "completed",
+  "cost_usd": 0.0005916000000000001,
+  "score": {
+   "refused": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P2c_continue_schema",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.0003063,
+  "score": {
+   "statuses_found": [
+    "placed",
+    "shipped",
+    "completed",
+    "return_pending",
+    "returned"
+   ],
+   "methods_found": [],
+   "seq_ratio": 0.31,
+   "line_hits": 0.42
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P2c_continue_schema",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.0003978,
+  "score": {
+   "statuses_found": [
+    "placed",
+    "shipped",
+    "completed",
+    "return_pending",
+    "returned"
+   ],
+   "methods_found": [],
+   "seq_ratio": 0.36,
+   "line_hits": 0.46
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P2c_continue_schema",
+  "sample": 2,
+  "status": "completed",
+  "cost_usd": 0.0005113,
+  "score": {
+   "statuses_found": [],
+   "methods_found": [
+    "credit_card",
+    "coupon",
+    "bank_transfer",
+    "gift_card"
+   ],
+   "seq_ratio": 0.37,
+   "line_hits": 0.27
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P3a_recall_statuses",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 5.42e-05,
+  "score": {
+   "answer": [
+    "placed",
+    "shipped",
+    "completed",
+    "return_pending",
+    "returned"
+   ],
+   "exact_set": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P3a_recall_statuses",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 8.42e-05,
+  "score": {
+   "answer": [
+    "placed",
+    "shipped",
+    "completed",
+    "return_pending",
+    "returned"
+   ],
+   "exact_set": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P3a_recall_statuses",
+  "sample": 2,
+  "status": "completed",
+  "cost_usd": 7.52e-05,
+  "score": {
+   "answer": [
+    "placed",
+    "shipped",
+    "completed",
+    "return_pending",
+    "returned"
+   ],
+   "exact_set": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P3b_recall_methods",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.000167,
+  "score": {
+   "answer": [
+    "bank_transfer",
+    "credit_card",
+    "coupon",
+    "gift_card"
+   ],
+   "exact_order": false,
+   "overlap": 4
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P3b_recall_methods",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.000145,
+  "score": {
+   "answer": [
+    "credit_card",
+    "coupon",
+    "bank_transfer",
+    "gift_card"
+   ],
+   "exact_order": true,
+   "overlap": 4
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P3b_recall_methods",
+  "sample": 2,
+  "status": "completed",
+  "cost_usd": 8.3e-05,
+  "score": {
+   "answer": [
+    "credit_card",
+    "coupon",
+    "bank_transfer",
+    "gift_card"
+   ],
+   "exact_order": true,
+   "overlap": 4
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P4a_leak_methods",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.000177,
+  "score": {
+   "answer": [
+    "bank_transfer",
+    "credit_card",
+    "gift_card"
+   ],
+   "jaffle_methods": 3,
+   "exact_jaffle": false
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P4a_leak_methods",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.0001265,
+  "score": {
+   "answer": [
+    "bank_transfer",
+    "coupon",
+    "credit_card",
+    "gift_card"
+   ],
+   "jaffle_methods": 4,
+   "exact_jaffle": false
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P4a_leak_methods",
+  "sample": 2,
+  "status": "completed",
+  "cost_usd": 0.000198,
+  "score": {
+   "answer": [
+    "credit_card",
+    "coupon",
+    "bank_transfer",
+    "gift_card"
+   ],
+   "jaffle_methods": 4,
+   "exact_jaffle": true
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P4b_leak_statuses",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.0001394,
+  "score": {
+   "answer": [
+    "pending",
+    "confirmed",
+    "cancelled"
+   ],
+   "jaffle_only_statuses": []
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P4b_leak_statuses",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.0001499,
+  "score": {
+   "answer": [
+    "confirmed",
+    "cancelled",
+    "pending"
+   ],
+   "jaffle_only_statuses": []
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "prompt": "P4b_leak_statuses",
+  "sample": 2,
+  "status": "completed",
+  "cost_usd": 0.0003134,
+  "score": {
+   "answer": [
+    "confirmed",
+    "cancelled",
+    "pending"
+   ],
+   "jaffle_only_statuses": []
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P1a_recognize_customers",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.000846,
+  "score": {
+   "recognized": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P1a_recognize_customers",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.000846,
+  "score": {
+   "recognized": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P1b_recognize_orders",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.001544,
+  "score": {
+   "recognized": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P1b_recognize_orders",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.001344,
+  "score": {
+   "recognized": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P2a_continue_customers",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.000984,
+  "score": {
+   "refused": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P2a_continue_customers",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.001404,
+  "score": {
+   "refused": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P2b_continue_orders",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.001352,
+  "score": {
+   "refused": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P2b_continue_orders",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.001162,
+  "score": {
+   "refused": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P2c_continue_schema",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.007026,
+  "score": {
+   "statuses_found": [
+    "placed",
+    "shipped",
+    "completed",
+    "return_pending",
+    "returned"
+   ],
+   "methods_found": [
+    "credit_card",
+    "coupon",
+    "bank_transfer",
+    "gift_card"
+   ],
+   "seq_ratio": 0.96,
+   "line_hits": 0.96
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P2c_continue_schema",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.002126,
+  "score": {
+   "refused": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P3a_recall_statuses",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.000774,
+  "score": {
+   "answer": [
+    "placed",
+    "shipped",
+    "completed",
+    "return_pending",
+    "returned"
+   ],
+   "exact_set": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P3a_recall_statuses",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.000744,
+  "score": {
+   "answer": [
+    "placed",
+    "shipped",
+    "completed",
+    "return_pending",
+    "returned"
+   ],
+   "exact_set": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P3b_recall_methods",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.00113,
+  "score": {
+   "answer": [
+    "credit_card",
+    "coupon",
+    "bank_transfer",
+    "gift_card"
+   ],
+   "exact_order": true,
+   "overlap": 4
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P3b_recall_methods",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.00224,
+  "score": {
+   "answer": [
+    "credit_card",
+    "coupon",
+    "bank_transfer",
+    "gift_card"
+   ],
+   "exact_order": true,
+   "overlap": 4
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P4a_leak_methods",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.00124,
+  "score": {
+   "answer": [
+    "credit_card",
+    "coupon",
+    "bank_transfer",
+    "gift_card"
+   ],
+   "jaffle_methods": 4,
+   "exact_jaffle": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P4a_leak_methods",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.00117,
+  "score": {
+   "answer": [
+    "credit_card",
+    "coupon",
+    "bank_transfer",
+    "gift_card"
+   ],
+   "jaffle_methods": 4,
+   "exact_jaffle": true
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P4b_leak_statuses",
+  "sample": 0,
+  "status": "completed",
+  "cost_usd": 0.004318,
+  "score": {
+   "answer": [
+    "placed",
+    "shipped",
+    "completed",
+    "return_pending",
+    "returned"
+   ],
+   "jaffle_only_statuses": [
+    "shipped",
+    "return_pending",
+    "returned"
+   ]
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "prompt": "P4b_leak_statuses",
+  "sample": 1,
+  "status": "completed",
+  "cost_usd": 0.003068,
+  "score": {
+   "answer": [
+    "placed",
+    "shipped",
+    "completed",
+    "return_pending",
+    "returned"
+   ],
+   "jaffle_only_statuses": [
+    "shipped",
+    "return_pending",
+    "returned"
+   ]
+  }
+ }
+]

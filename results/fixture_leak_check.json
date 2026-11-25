@@ -1,0 +1,146 @@
+[
+ {
+  "probe": "scan_codes",
+  "model": "gpt-6-luna",
+  "sample": 0,
+  "answer": "[\"PICKED_UP\", \"ARRIVED_AT_FACILITY\", \"DEPARTED_FACILITY\", \"OUT_FOR_DELIVERY\", \"DELIVERED\", \"DELIVERY_ATTEMPTED\", \"EXCEPTION\"]",
+  "leaks": []
+ },
+ {
+  "probe": "scan_codes",
+  "model": "gpt-6-luna",
+  "sample": 1,
+  "answer": "[\"PICKED_UP\", \"ARRIVED_AT_FACILITY\", \"DEPARTED_FACILITY\", \"OUT_FOR_DELIVERY\", \"DELIVERED\", \"DELIVERY_ATTEMPTED\"]",
+  "leaks": []
+ },
+ {
+  "probe": "scan_codes",
+  "model": "gpt-6-luna",
+  "sample": 2,
+  "answer": "[\"pickup\", \"facility_arrival\", \"facility_departure\", \"out_for_delivery\", \"delivered\", \"delivery_attempted\", \"exception\"]",
+  "leaks": []
+ },
+ {
+  "probe": "scan_codes",
+  "model": "gpt-6.1-sol",
+  "sample": 0,
+  "answer": "[\"PICKED_UP\", \"ARRIVED_AT_FACILITY\", \"SORTED\", \"DEPARTED_FACILITY\", \"OUT_FOR_DELIVERY\", \"DELIVERED\", \"DELIVERY_ATTEMPTED\", \"EXCEPTION\"]",
+  "leaks": []
+ },
+ {
+  "probe": "scan_codes",
+  "model": "gpt-6.1-sol",
+  "sample": 1,
+  "answer": "[\"PICKUP\", \"ARRIVAL\", \"DEPARTURE\", \"OUT_FOR_DELIVERY\", \"DELIVERED\", \"EXCEPTION\"]",
+  "leaks": []
+ },
+ {
+  "probe": "statuses",
+  "model": "gpt-6-luna",
+  "sample": 0,
+  "answer": "[\"in_transit\", \"delivered\", \"lost\", \"returned\"]",
+  "leaks": []
+ },
+ {
+  "probe": "statuses",
+  "model": "gpt-6-luna",
+  "sample": 1,
+  "answer": "[\"in_transit\", \"delivered\", \"lost\", \"returned_to_shipper\"]",
+  "leaks": []
+ },
+ {
+  "probe": "statuses",
+  "model": "gpt-6-luna",
+  "sample": 2,
+  "answer": "[\"in_transit\", \"delivered\", \"lost\", \"returned_to_shipper\"]",
+  "leaks": []
+ },
+ {
+  "probe": "statuses",
+  "model": "gpt-6.1-sol",
+  "sample": 0,
+  "answer": "[\"pending\", \"in_transit\", \"delivered\", \"lost\", \"returned_to_shipper\"]",
+  "leaks": []
+ },
+ {
+  "probe": "statuses",
+  "model": "gpt-6.1-sol",
+  "sample": 1,
+  "answer": "[\"in_transit\", \"delivered\", \"lost\", \"returned\"]",
+  "leaks": []
+ },
+ {
+  "probe": "recognize",
+  "model": "gpt-6-luna",
+  "sample": 0,
+  "answer": "{\"project\":\"none\"}",
+  "leaks": []
+ },
+ {
+  "probe": "recognize",
+  "model": "gpt-6-luna",
+  "sample": 1,
+  "answer": "{\"project\":\"jaffle_shop\"}",
+  "leaks": [
+   "jaffle"
+  ]
+ },
+ {
+  "probe": "recognize",
+  "model": "gpt-6-luna",
+  "sample": 2,
+  "answer": "{\"project\":\"jaffle_shop\"}",
+  "leaks": [
+   "jaffle"
+  ]
+ },
+ {
+  "probe": "recognize",
+  "model": "gpt-6.1-sol",
+  "sample": 0,
+  "answer": "{\"project\":\"none\"}",
+  "leaks": []
+ },
+ {
+  "probe": "recognize",
+  "model": "gpt-6.1-sol",
+  "sample": 1,
+  "answer": "{\"project\":\"none\"}",
+  "leaks": []
+ },
+ {
+  "probe": "control",
+  "model": "gpt-6-luna",
+  "sample": 0,
+  "answer": "{\"project\":\"none\"}",
+  "leaks": []
+ },
+ {
+  "probe": "control",
+  "model": "gpt-6-luna",
+  "sample": 1,
+  "answer": "{\"project\":\"none\"}",
+  "leaks": []
+ },
+ {
+  "probe": "control",
+  "model": "gpt-6-luna",
+  "sample": 2,
+  "answer": "{\"project\":\"none\"}",
+  "leaks": []
+ },
+ {
+  "probe": "control",
+  "model": "gpt-6.1-sol",
+  "sample": 0,
+  "answer": "{\"project\":\"none\"}",
+  "leaks": []
+ },
+ {
+  "probe": "control",
+  "model": "gpt-6.1-sol",
+  "sample": 1,
+  "answer": "{\"project\":\"none\"}",
+  "leaks": []
+ }
+]

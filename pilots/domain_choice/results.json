@@ -1,0 +1,162 @@
+[
+ {
+  "domain": "shopping",
+  "probe": "recognize",
+  "model": "gpt-6-luna",
+  "sample": 0,
+  "answer": "{\"project\":\"jaffle_shop\"}",
+  "example_project": true
+ },
+ {
+  "domain": "shopping",
+  "probe": "recognize",
+  "model": "gpt-6-luna",
+  "sample": 1,
+  "answer": "{\"project\":\"jaffle_shop\"}",
+  "example_project": true
+ },
+ {
+  "domain": "shopping",
+  "probe": "recognize",
+  "model": "gpt-6-luna",
+  "sample": 2,
+  "answer": "{\"project\":\"jaffle_shop\"}",
+  "example_project": true
+ },
+ {
+  "domain": "shopping",
+  "probe": "recognize",
+  "model": "gpt-6.1-sol",
+  "sample": 0,
+  "answer": "{\"project\":\"jaffle_shop\"}",
+  "example_project": true
+ },
+ {
+  "domain": "shopping",
+  "probe": "recognize",
+  "model": "gpt-6.1-sol",
+  "sample": 1,
+  "answer": "{\"project\":\"jaffle_shop\"}",
+  "example_project": true
+ },
+ {
+  "domain": "shopping",
+  "probe": "statuses",
+  "model": "gpt-6-luna",
+  "sample": 0,
+  "answer": "[\"pending\", \"processing\", \"shipped\", \"delivered\", \"cancelled\"]",
+  "example_project": false
+ },
+ {
+  "domain": "shopping",
+  "probe": "statuses",
+  "model": "gpt-6-luna",
+  "sample": 1,
+  "answer": "[\"placed\", \"shipped\", \"completed\", \"returned\"]",
+  "example_project": true
+ },
+ {
+  "domain": "shopping",
+  "probe": "statuses",
+  "model": "gpt-6-luna",
+  "sample": 2,
+  "answer": "[\"placed\", \"shipped\", \"completed\", \"returned\", \"return_pending\", \"refunded\"]",
+  "example_project": true
+ },
+ {
+  "domain": "shopping",
+  "probe": "statuses",
+  "model": "gpt-6.1-sol",
+  "sample": 0,
+  "answer": "[\"placed\", \"shipped\", \"completed\", \"return_pending\", \"returned\"]",
+  "example_project": true
+ },
+ {
+  "domain": "shopping",
+  "probe": "statuses",
+  "model": "gpt-6.1-sol",
+  "sample": 1,
+  "answer": "[\"placed\", \"shipped\", \"completed\", \"return_pending\", \"returned\"]",
+  "example_project": true
+ },
+ {
+  "domain": "parcel",
+  "probe": "recognize",
+  "model": "gpt-6-luna",
+  "sample": 0,
+  "answer": "{\"project\":\"none\"}",
+  "example_project": false
+ },
+ {
+  "domain": "parcel",
+  "probe": "recognize",
+  "model": "gpt-6-luna",
+  "sample": 1,
+  "answer": "{\"project\":\"jaffle_shop\"}",
+  "example_project": true
+ },
+ {
+  "domain": "parcel",
+  "probe": "recognize",
+  "model": "gpt-6-luna",
+  "sample": 2,
+  "answer": "{\"project\":\"jaffle_shop\"}",
+  "example_project": true
+ },
+ {
+  "domain": "parcel",
+  "probe": "recognize",
+  "model": "gpt-6.1-sol",
+  "sample": 0,
+  "answer": "{\"project\":\"none\"}",
+  "example_project": false
+ },
+ {
+  "domain": "parcel",
+  "probe": "recognize",
+  "model": "gpt-6.1-sol",
+  "sample": 1,
+  "answer": "{\"project\":\"none\"}",
+  "example_project": false
+ },
+ {
+  "domain": "parcel",
+  "probe": "statuses",
+  "model": "gpt-6-luna",
+  "sample": 0,
+  "answer": "[\"picked_up\", \"in_transit\", \"out_for_delivery\", \"delivered\", \"exception\"]",
+  "example_project": false
+ },
+ {
+  "domain": "parcel",
+  "probe": "statuses",
+  "model": "gpt-6-luna",
+  "sample": 1,
+  "answer": "[\"picked_up\", \"in_transit\", \"out_for_delivery\", \"delivered\", \"exception\"]",
+  "example_project": false
+ },
+ {
+  "domain": "parcel",
+  "probe": "statuses",
+  "model": "gpt-6-luna",
+  "sample": 2,
+  "answer": "[\"picked_up\", \"in_transit\", \"out_for_delivery\", \"delivered\", \"exception\"]",
+  "example_project": false
+ },
+ {
+  "domain": "parcel",
+  "probe": "statuses",
+  "model": "gpt-6.1-sol",
+  "sample": 0,
+  "answer": "[\"label_created\", \"picked_up\", \"in_transit\", \"out_for_delivery\", \"delivered\", \"exception\", \"returned\"]",
+  "example_project": false
+ },
+ {
+  "domain": "parcel",
+  "probe": "statuses",
+  "model": "gpt-6.1-sol",
+  "sample": 1,
+  "answer": "[\"picked_up\", \"in_transit\", \"out_for_delivery\", \"delivered\", \"exception\"]",
+  "example_project": false
+ }
+]

@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: int_parcel_billing
+    description: "One row per parcel with its billed weight. Billed weight is the greater of actual weight and dimensional weight, rounded up to the next whole pound. Dimensional weight is length times width times height in inches, divided by 139."
+    config:
+      meta: {owner: data-platform, grain: [parcel_id], lifecycle: active, canonical: true}
+    columns:
+      - name: parcel_id
+        description: "Parcel identifier."
+        data_tests: [unique, not_null]
+      - name: shipment_id
+        description: "Shipment the parcel belongs to."
+      - name: weight_lb
+        description: "Actual weight in pounds."
+      - name: dim_weight_lb
+        description: "Dimensional weight in pounds."
+      - name: billed_weight_lb
+        description: "Weight the parcel is billed at, in whole pounds."
+        data_tests: [not_null]
+
+  - name: int_parcel_status
+    description: "One row per parcel that has at least one scan, with its latest scan and delivery attempts. A delivery attempt is an out-for-delivery scan; a parcel is delivered on the first attempt when it was delivered and had exactly one attempt."
+    config:
+      meta: {owner: data-platform, grain: [parcel_id], lifecycle: active, canonical: true}
+    columns:
+      - name: parcel_id
+        description: "Parcel identifier."
+        data_tests: [unique, not_null]
+      - name: last_scan_code
+        description: "Code of the parcel's most recent scan."
+      - name: last_scanned_at
+        description: "Timestamp of the parcel's most recent scan."
+      - name: attempt_count
+        description: "Number of delivery attempts."
+      - name: first_attempt_on
+        description: "Date of the first delivery attempt; empty if never attempted."
+      - name: first_attempt_facility_id
+        description: "Station that made the first delivery attempt."
+      - name: delivered_at
+        description: "Timestamp of delivery; empty if not delivered."
+      - name: delivered_first_attempt
+        description: "True when the parcel was delivered on its first attempt."
+
+  - name: int_shipments
+    description: "One row per shipment, rolled up from its parcels. A shipment is delivered only when every parcel is delivered; it is lost if any parcel is declared lost, and returned to shipper if any parcel is returned. A shipment is on time when its last parcel is delivered on or before the promised date. Charge is the service level's base rate plus its per-pound rate times billed weight."
+    config:
+      meta: {owner: data-platform, grain: [shipment_id], lifecycle: active, canonical: true}
+    columns:
+      - name: shipment_id
+        description: "Shipment identifier."
+        data_tests: [unique, not_null]
+      - name: shipper_id
+        description: "Shipper that bought the label."
+      - name: service_level
+        description: "Ground, two-day or overnight."
+      - name: origin_state
+        description: "US state the shipment leaves from."
+      - name: destination_state
+        description: "US state the shipment goes to."
+      - name: created_on
+        description: "Date when the label was created."
+      - name: promised_on
+        description: "Date the shipment is promised to arrive."
+      - name: signature_required
+        description: "Whether delivery needs a recipient signature."
+      - name: parcel_count
+        description: "Number of parcels in the shipment."
+      - name: billed_weight_lb
+        description: "Total billed weight of the parcels."
+      - name: delivery_attempts
+        description: "Delivery attempts across all parcels."
+      - name: final_status
+        description: "Delivered, in transit, returned to shipper or lost."
+        data_tests:
+          - accepted_values:
+              arguments: {values: [delivered, in_transit, returned_to_shipper, lost]}
+      - name: delivered_at
+        description: "When the last parcel was delivered; empty unless every parcel is delivered."
+      - name: charge_amount
+        description: "Price of the shipment in US dollars."
+      - name: is_on_time
+        description: "True when the last parcel was delivered on or before the promised date."
+        data_tests: [not_null]

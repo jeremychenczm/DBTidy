@@ -1,0 +1,39 @@
+name: parcels
+version: "1.0"
+profile: parcels
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  # Days after the promised date that still count as on time.
+  on_time_grace_days: 0
+  # Divisor for dimensional weight (cubic inches per pound), the US domestic standard.
+  dim_divisor: 139
+  # Who owns each folder. A model's documented owner must match its folder.
+  folder_owners:
+    staging: data-platform
+    intermediate: data-platform
+    marts/operations: network-operations
+    marts/finance: finance-analytics
+    marts/shippers: shipper-success
+
+seeds:
+  parcels:
+    raw_shipments:
+      +column_types: {origin_zip: varchar, destination_zip: varchar}
+    raw_facilities:
+      +column_types: {zip: varchar}
+
+models:
+  parcels:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

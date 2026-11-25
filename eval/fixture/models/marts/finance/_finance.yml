@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: fct_shipper_billing
+    description: "Monthly billing per shipper, one row per shipper and label month. Bills delivered, in-transit and returned shipments; lost shipments are not billed. Charges are rounded to cents."
+    config:
+      meta: {owner: finance-analytics, grain: [shipper_id, billing_month], lifecycle: active, canonical: true}
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [shipper_id, billing_month]}
+    columns:
+      - name: shipper_id
+        description: "Shipper being billed."
+        data_tests: [not_null]
+      - name: billing_month
+        description: "First day of the month the labels were created in."
+        data_tests: [not_null]
+      - name: shipments
+        description: "Billable shipments that month."
+      - name: billed_weight_lb
+        description: "Total billed weight of those shipments."
+      - name: charges
+        description: "Total charges in US dollars."

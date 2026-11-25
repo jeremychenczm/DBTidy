@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: dim_shippers
+    description: "One row per shipper, with shipment volume and service quality. On-time rate is the share of the shipper's delivered shipments that were on time; lost shipments counts shipments declared lost."
+    config:
+      meta: {owner: shipper-success, grain: [shipper_id], lifecycle: active, canonical: true}
+    columns:
+      - name: shipper_id
+        description: "Shipper identifier."
+        data_tests: [unique, not_null]
+      - name: shipper_name
+        description: "Display name of the shipper."
+      - name: account_tier
+        description: "Commercial tier of the shipper account."
+      - name: home_state
+        description: "US state the shipper ships from."
+      - name: shipments
+        description: "Shipments of any status."
+      - name: delivered_shipments
+        description: "Delivered shipments."
+      - name: on_time_rate
+        description: "Share of delivered shipments that were on time; empty if none were delivered."
+      - name: lost_shipments
+        description: "Shipments declared lost."

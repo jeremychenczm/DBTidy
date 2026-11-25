@@ -1,0 +1,179 @@
+# Claim registry: every documented claim in the parcel-network fixture.
+# This is label material. It is never copied into an agent workspace.
+#
+# For each model: owner, grain, lifecycle and canonical flag (also in the YAML meta),
+# the WHERE filters per query scope (as extracted from compiled SQL), and the exact
+# description phrases that state each claim. Operators use this file to decide
+# whether a change contradicts a documented claim.
+
+models:
+  stg_shippers:
+    owner: data-platform
+    grain: [shipper_id]
+    lifecycle: active
+    canonical: true
+    filters: {}
+    claims:
+      grain: "One row per shipper account"
+
+  stg_facilities:
+    owner: data-platform
+    grain: [facility_id]
+    lifecycle: active
+    canonical: true
+    filters: {}
+    claims:
+      grain: "One row per facility"
+
+  stg_drivers:
+    owner: data-platform
+    grain: [driver_id]
+    lifecycle: active
+    canonical: true
+    filters: {}
+    claims:
+      grain: "One row per delivery driver"
+
+  stg_rate_card:
+    owner: data-platform
+    grain: [service_level]
+    lifecycle: active
+    canonical: true
+    filters: {}
+    claims:
+      grain: "One row per service level"
+
+  stg_shipments:
+    owner: data-platform
+    grain: [shipment_id]
+    lifecycle: active
+    canonical: true
+    filters: {}
+    claims:
+      grain: "One row per shipment"
+      promise: "skipping weekends and US federal holidays"
+
+  stg_parcels:
+    owner: data-platform
+    grain: [parcel_id]
+    lifecycle: active
+    canonical: true
+    filters: {}
+    claims:
+      grain: "One row per parcel"
+
+  stg_scans:
+    owner: data-platform
+    grain: [scan_id]
+    lifecycle: active
+    canonical: true
+    filters: {}
+    claims:
+      grain: "One row per scan event"
+      dedup: "keeps one copy of each"
+
+  int_parcel_billing:
+    owner: data-platform
+    grain: [parcel_id]
+    lifecycle: active
+    canonical: true
+    filters: {}
+    claims:
+      grain: "One row per parcel with its billed weight"
+      billed: "Billed weight is the greater of actual weight and dimensional weight"
+      rounding: "rounded up to the next whole pound"
+      divisor: "divided by 139"
+
+  int_parcel_status:
+    owner: data-platform
+    grain: [parcel_id]
+    lifecycle: active
+    canonical: true
+    filters:
+      latest: ["recency = 1"]
+    claims:
+      grain: "One row per parcel that has at least one scan"
+      attempt: "A delivery attempt is an out-for-delivery scan"
+      first_attempt: "delivered on the first attempt when it was delivered and had exactly one attempt"
+
+  int_shipments:
+    owner: data-platform
+    grain: [shipment_id]
+    lifecycle: active
+    canonical: true
+    filters: {}
+    claims:
+      grain: "One row per shipment"
+      delivered: "A shipment is delivered only when every parcel is delivered"
+      lost: "it is lost if any parcel is declared lost"
+      on_time: "A shipment is on time when its last parcel is delivered on or before the promised date"
+      charge: "Charge is the service level's base rate plus its per-pound rate times billed weight"
+
+  fct_daily_on_time:
+    owner: network-operations
+    grain: [promised_on]
+    lifecycle: active
+    canonical: true
+    filters:
+      delivered: ["final_status IN ('delivered')"]
+    claims:
+      grain: "one row per promised date"
+      filter: "Counts delivered shipments only"
+      excluded: "in-transit, returned and lost shipments are excluded"
+      on_time: "on or before the promised date"
+
+  fct_first_attempt:
+    owner: network-operations
+    grain: [facility_id, attempt_on]
+    lifecycle: active
+    canonical: true
+    filters:
+      attempted: ["attempt_count > 0"]
+    claims:
+      grain: "one row per station and day of the first attempt"
+      filter: "Counts parcels with at least one delivery attempt"
+
+  fct_driver_daily:
+    owner: network-operations
+    grain: [driver_id, work_on]
+    lifecycle: active
+    canonical: true
+    filters:
+      driver_scans: ["NOT driver_id IS NULL"]
+    claims:
+      scope: "Daily workload per driver"
+      grain: "one row per driver and work day"
+      stops: "Stops are out-for-delivery scans"
+
+  dim_facilities:
+    owner: network-operations
+    grain: [facility_id]
+    lifecycle: active
+    canonical: true
+    filters: {}
+    claims:
+      grain: "One row per facility"
+      contractors: "how many of those drivers are contractors"
+
+  fct_shipper_billing:
+    owner: finance-analytics
+    grain: [shipper_id, billing_month]
+    lifecycle: active
+    canonical: true
+    filters:
+      billable: ["final_status IN ('delivered', 'in_transit', 'returned_to_shipper')"]
+    claims:
+      grain: "one row per shipper and label month"
+      billed: "Bills delivered, in-transit and returned shipments"
+      filter: "lost shipments are not billed"
+      rounding: "Charges are rounded to cents"
+
+  dim_shippers:
+    owner: shipper-success
+    grain: [shipper_id]
+    lifecycle: active
+    canonical: true
+    filters: {}
+    claims:
+      grain: "One row per shipper"
+      on_time: "On-time rate is the share of the shipper's delivered shipments that were on time"

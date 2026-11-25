@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: fct_daily_on_time
+    description: "On-time delivery rate by promised date, one row per promised date. Counts delivered shipments only; in-transit, returned and lost shipments are excluded. A shipment is on time when its last parcel is delivered on or before the promised date."
+    config:
+      meta: {owner: network-operations, grain: [promised_on], lifecycle: active, canonical: true}
+    columns:
+      - name: promised_on
+        description: "Date the shipments were promised to arrive."
+        data_tests: [unique, not_null]
+      - name: delivered_shipments
+        description: "Delivered shipments promised for that date."
+      - name: on_time_shipments
+        description: "Of those, shipments delivered on or before the promised date."
+      - name: on_time_rate
+        description: "On-time shipments divided by delivered shipments."
+        data_tests: [not_null]
+
+  - name: fct_first_attempt
+    description: "First-attempt delivery rate for each delivery station and day, one row per station and day of the first attempt. Counts parcels with at least one delivery attempt."
+    config:
+      meta: {owner: network-operations, grain: [facility_id, attempt_on], lifecycle: active, canonical: true}
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [facility_id, attempt_on]}
+    columns:
+      - name: facility_id
+        description: "Station that made the first attempt."
+        data_tests: [not_null]
+      - name: attempt_on
+        description: "Date of the first attempt."
+        data_tests: [not_null]
+      - name: parcels_attempted
+        description: "Parcels whose first attempt was that day."
+      - name: delivered_first_attempt
+        description: "Of those, parcels delivered on the first attempt."
+      - name: first_attempt_rate
+        description: "Parcels delivered on the first attempt divided by parcels attempted."
+
+  - name: fct_driver_daily
+    description: "Daily workload per driver, one row per driver and work day. Stops are out-for-delivery scans; deliveries and exceptions are delivered and delivery-exception scans by the same driver."
+    config:
+      meta: {owner: network-operations, grain: [driver_id, work_on], lifecycle: active, canonical: true}
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [driver_id, work_on]}
+    columns:
+      - name: driver_id
+        description: "Driver identifier."
+        data_tests: [not_null]
+      - name: work_on
+        description: "Work day."
+        data_tests: [not_null]
+      - name: stops
+        description: "Out-for-delivery scans that day."
+      - name: deliveries
+        description: "Delivered scans that day."
+      - name: exceptions
+        description: "Delivery-exception scans that day."
+
+  - name: dim_facilities
+    description: "One row per facility, with its driver headcount and how many of those drivers are contractors."
+    config:
+      meta: {owner: network-operations, grain: [facility_id], lifecycle: active, canonical: true}
+    columns:
+      - name: facility_id
+        description: "Facility identifier."
+        data_tests: [unique, not_null]
+      - name: facility_name
+        description: "Display name of the facility."
+      - name: facility_type
+        description: "Hub or station."
+      - name: state
+        description: "US state of the facility."
+      - name: zip_code
+        description: "ZIP code of the facility."
+      - name: driver_count
+        description: "Drivers assigned to the facility."
+      - name: contractor_count
+        description: "Of those, independent contractors."

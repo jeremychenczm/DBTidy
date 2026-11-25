@@ -1,0 +1,3 @@
+# Catalog entries that override the dbt YAML docs (for example, values set by a
+# data catalog). Empty in the clean base project.
+assets: {}

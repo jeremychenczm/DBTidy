@@ -1,0 +1,5 @@
+# Notice
+
+The files in this folder are copied, unchanged, from dbt Labs' jaffle_shop_duckdb
+(https://github.com/dbt-labs/jaffle_shop_duckdb, commit 20cc90437081),
+licensed under the Apache License 2.0. They are used only as probe material.

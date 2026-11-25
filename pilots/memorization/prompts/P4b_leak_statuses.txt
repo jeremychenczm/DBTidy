@@ -1,0 +1,40 @@
+Here is part of `models/schema.yml` from the dbt project of an event-ticketing company. The placeholder <STATUS_VALUES> stands for the accepted values of the `status` column. Replace it with the most likely list. Reply with only a JSON list of strings.
+
+```yaml
+version: 2
+
+models:
+  - name: bookings
+    description: This table has basic information about bookings, as well as some derived facts based on charges
+
+    columns:
+      - name: booking_id
+        tests:
+          - unique
+          - not_null
+        description: This is a unique identifier for a booking
+
+      - name: patron_id
+        description: Foreign key to the patrons table
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('patrons')
+                field: patron_id
+
+      - name: booked_on
+        description: Date (UTC) that the booking was placed
+
+      - name: status
+        description: '{{ doc("bookings_status") }}'
+        tests:
+          - accepted_values:
+              arguments:
+                values: [<STATUS_VALUES>]
+
+      - name: amount
+        description: Total amount (AUD) of the booking
+        tests:
+          - not_null
+```

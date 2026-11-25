@@ -1,0 +1,159 @@
+version: 2
+
+models:
+  - name: stg_shippers
+    description: "One row per shipper account, cleaned from the raw shipper feed."
+    config:
+      meta: {owner: data-platform, grain: [shipper_id], lifecycle: active, canonical: true}
+    columns:
+      - name: shipper_id
+        description: "Shipper identifier."
+        data_tests: [unique, not_null]
+      - name: shipper_name
+        description: "Display name of the shipper."
+      - name: account_tier
+        description: "Commercial tier of the shipper account."
+        data_tests:
+          - accepted_values:
+              arguments: {values: [standard, preferred, enterprise]}
+      - name: home_state
+        description: "US state the shipper ships from."
+
+  - name: stg_facilities
+    description: "One row per facility in the network: regional hubs and delivery stations."
+    config:
+      meta: {owner: data-platform, grain: [facility_id], lifecycle: active, canonical: true}
+    columns:
+      - name: facility_id
+        description: "Facility identifier."
+        data_tests: [unique, not_null]
+      - name: facility_name
+        description: "Display name of the facility."
+      - name: facility_type
+        description: "Hub (sorts linehaul freight) or station (dispatches local deliveries)."
+        data_tests:
+          - accepted_values:
+              arguments: {values: [hub, station]}
+      - name: state
+        description: "US state of the facility."
+      - name: zip_code
+        description: "Five-digit ZIP code of the facility."
+
+  - name: stg_drivers
+    description: "One row per delivery driver, assigned to one delivery station."
+    config:
+      meta: {owner: data-platform, grain: [driver_id], lifecycle: active, canonical: true}
+    columns:
+      - name: driver_id
+        description: "Driver identifier."
+        data_tests: [unique, not_null]
+      - name: facility_id
+        description: "Station the driver works from."
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_facilities'), field: facility_id}
+      - name: hired_on
+        description: "Date the driver started."
+      - name: employment_type
+        description: "Employee or independent contractor."
+        data_tests:
+          - accepted_values:
+              arguments: {values: [employee, contractor]}
+
+  - name: stg_rate_card
+    description: "One row per service level, with the base rate and the per-pound rate used to price a shipment."
+    config:
+      meta: {owner: data-platform, grain: [service_level], lifecycle: active, canonical: true}
+    columns:
+      - name: service_level
+        description: "Service level the rates apply to."
+        data_tests: [unique, not_null]
+      - name: base_rate
+        description: "Flat charge per shipment, in US dollars."
+      - name: per_lb_rate
+        description: "Charge per billed pound, in US dollars."
+
+  - name: stg_shipments
+    description: "One row per shipment. A shipment is one label purchased by a shipper and can contain several parcels. The promised date is set from the service level in business days, skipping weekends and US federal holidays."
+    config:
+      meta: {owner: data-platform, grain: [shipment_id], lifecycle: active, canonical: true}
+    columns:
+      - name: shipment_id
+        description: "Shipment identifier."
+        data_tests: [unique, not_null]
+      - name: shipper_id
+        description: "Shipper that bought the label."
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_shippers'), field: shipper_id}
+      - name: service_level
+        description: "Ground, two-day or overnight."
+        data_tests:
+          - accepted_values:
+              arguments: {values: [ground, two_day, overnight]}
+      - name: origin_zip
+        description: "ZIP code the shipment leaves from."
+      - name: origin_state
+        description: "US state the shipment leaves from."
+      - name: destination_zip
+        description: "ZIP code the shipment goes to."
+      - name: destination_state
+        description: "US state the shipment goes to."
+      - name: created_at
+        description: "Timestamp when the label was created."
+      - name: created_on
+        description: "Date when the label was created."
+      - name: promised_on
+        description: "Date the shipment is promised to arrive."
+        data_tests: [not_null]
+      - name: signature_required
+        description: "Whether delivery needs a recipient signature."
+
+  - name: stg_parcels
+    description: "One row per parcel, with its actual weight and box dimensions."
+    config:
+      meta: {owner: data-platform, grain: [parcel_id], lifecycle: active, canonical: true}
+    columns:
+      - name: parcel_id
+        description: "Parcel identifier."
+        data_tests: [unique, not_null]
+      - name: shipment_id
+        description: "Shipment the parcel belongs to."
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_shipments'), field: shipment_id}
+      - name: weight_lb
+        description: "Actual weight in pounds."
+      - name: length_in
+        description: "Box length in inches."
+      - name: width_in
+        description: "Box width in inches."
+      - name: height_in
+        description: "Box height in inches."
+
+  - name: stg_scans
+    description: "One row per scan event. The raw feed repeats some scans exactly; this model keeps one copy of each."
+    config:
+      meta: {owner: data-platform, grain: [scan_id], lifecycle: active, canonical: true}
+    columns:
+      - name: scan_id
+        description: "Scan identifier."
+        data_tests: [unique, not_null]
+      - name: parcel_id
+        description: "Parcel that was scanned."
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_parcels'), field: parcel_id}
+      - name: scanned_at
+        description: "Timestamp of the scan."
+      - name: scan_code
+        description: "What the scan records."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [label_created, picked_up, arrived_at_hub, departed_hub, out_for_delivery,
+                         delivered, delivery_exception, returned_to_shipper, declared_lost]
+      - name: facility_id
+        description: "Facility where the scan happened; empty for scans made outside a facility."
+      - name: driver_id
+        description: "Driver who made the scan; empty for sorter and facility scans."

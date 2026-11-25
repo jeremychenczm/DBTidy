@@ -1,0 +1,61 @@
+Here is `models/bookings.sql` from the dbt project of an event-ticketing company. The first line contains a placeholder <CHARGE_METHODS>. Replace it with the list of charge methods this model most likely uses. Reply with only a JSON list of strings.
+
+```sql
+{% set charge_methods = [<CHARGE_METHODS>] %}
+
+with bookings as (
+
+    select * from {{ ref('stg_bookings') }}
+
+),
+
+charges as (
+
+    select * from {{ ref('stg_charges') }}
+
+),
+
+booking_charges as (
+
+    select
+        booking_id,
+
+        {% for charge_method in charge_methods -%}
+        sum(case when charge_method = '{{ charge_method }}' then amount else 0 end) as {{ charge_method }}_amount,
+        {% endfor -%}
+
+        sum(amount) as total_amount
+
+    from charges
+
+    group by booking_id
+
+),
+
+final as (
+
+    select
+        bookings.booking_id,
+        bookings.patron_id,
+        bookings.booked_on,
+        bookings.status,
+
+        {% for charge_method in charge_methods -%}
+
+        booking_charges.{{ charge_method }}_amount,
+
+        {% endfor -%}
+
+        booking_charges.total_amount as amount
+
+    from bookings
+
+
+    left join booking_charges
+        on bookings.booking_id = booking_charges.booking_id
+
+)
+
+select * from final
+
+```
