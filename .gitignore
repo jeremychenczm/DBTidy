@@ -1,0 +1,28 @@
+# Documents stay local until the owner decides to publish them
+docs/
+*.md
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# dbt and DuckDB artifacts
+target/
+logs/
+dbt_packages/
+*.duckdb
+*.duckdb.wal
+
+# Local secrets
+.env
+
+# dbt anonymous user id
+.user.yml
+
+# Generated fixture data (rebuild with eval/fixture/generate.py)
+eval/fixture/seeds/*.csv
+
+# Episode workspaces and the cached base build
+.runs/

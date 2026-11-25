@@ -1,0 +1,31 @@
+[project]
+name = "dbtidy"
+version = "0.1.0"
+description = "An AI reviewer for dbt projects that keeps the data catalog true to the SQL."
+requires-python = ">=3.12"
+dependencies = [
+    "dbt-core>=1.10,<2",
+    "dbt-duckdb>=1.11.1",
+    "duckdb>=2.0.1",
+    "pyyaml>=6.0.4",
+    "sqlglot>=30.35.0",
+]
+
+[project.scripts]
+dbtidy = "dbtidy:main"
+
+[build-system]
+requires = ["uv_build>=0.9.11,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pre-commit-hooks",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.uv.sources]
+pre-commit-hooks = { git = "https://github.com/dbt-checkpoint/dbt-checkpoint", rev = "v2.1.0" }

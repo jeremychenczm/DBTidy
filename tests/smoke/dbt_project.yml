@@ -1,0 +1,7 @@
+name: smoke
+version: "1.0"
+profile: smoke
+model-paths: ["models"]
+seed-paths: ["seeds"]
+flags:
+  send_anonymous_usage_stats: false
