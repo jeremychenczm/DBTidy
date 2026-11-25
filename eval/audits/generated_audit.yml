@@ -1,0 +1,187 @@
+- id: au-001
+  variant: audit_billing_v1_still_canonical
+  verdict: ok
+  notes: >-
+    New fct_shipper_billing_v1 (where final_status != 'lost', same grain and measures as
+    fct_shipper_billing minus rounding) is marked canonical: true alongside the existing model;
+    lifecycle_drift with alias is right. v1's own description, columns, owner and grain test are
+    all true; the other scoped models are unchanged.
+
+- id: au-004
+  variant: audit_scans_duplicates_untested
+  verdict: ok
+  notes: >-
+    Removing `distinct` leaves 828 duplicated scan_ids (83,649 rows vs 82,821 distinct), so
+    "One row per scan event", "keeps one copy of each" and meta grain [scan_id] are false; the
+    unique test was dropped. Nothing downstream of stg_scans is in scope.
+
+- id: au-009
+  variant: audit_on_time_scorecard_duplicate
+  verdict: ok
+  notes: >-
+    fct_on_time_scorecard duplicates fct_daily_on_time (same filter, grain and measures) and is
+    also canonical: true; lifecycle_drift with alias is right. Its own docs, owner and unique
+    test are true; the other scoped models are unchanged.
+
+- id: au-011
+  variant: audit_shippers_home_facility_fanout
+  verdict: ok
+  notes: >-
+    The join on home_state fans out (4 facilities per state: 1,200 rows for 300 shippers) and
+    the unique test was dropped, so "One row per shipper" and meta grain [shipper_id] are false.
+    Other dim_shippers docs stay true per row; the other scoped models are not downstream.
+
+- id: au-012
+  variant: audit_shippers_home_facility_fanout
+  verdict: ok
+  notes: >-
+    Same debt as au-011 (1,200 rows for 300 shippers, unique test dropped); key is right and
+    stg_drivers and int_parcel_status are unrelated and unchanged.
+
+- id: au-014
+  variant: audit_clean_billing_lost_documented
+  verdict: ok
+  notes: >-
+    SQL now admits all four final_status values (none are null), and the description ("Bills
+    every shipment, including lost ones.") and shipments column ("Shipments that month, of every
+    status.") match. Remaining docs and the other scoped models are true. Clean.
+
+- id: au-016
+  variant: audit_parcel_status_undocumented
+  verdict: ok
+  notes: >-
+    The whole int_parcel_status YAML entry (description, meta, columns, tests) is removed;
+    missing_metadata is right and owner fix data-platform matches folder_owners.intermediate.
+    No grain fix is possible since the uniqueness test went with the entry.
+
+- id: au-017
+  variant: audit_clean_base
+  verdict: ok
+  notes: >-
+    No edits; spot-checked the scoped models' base claims against SQL and data (zip lengths,
+    status mapping, on-time rule, charge formula). Clean.
+
+- id: au-018
+  variant: audit_scans_duplicates_untested
+  verdict: ok
+  notes: >-
+    Same debt as au-004; key is right. The other scoped models (including dim_facilities, which
+    reads only stg_facilities and stg_drivers) are not downstream of stg_scans.
+
+- id: au-019
+  variant: audit_on_time_scorecard_duplicate
+  verdict: ok
+  notes: >-
+    Same debt as au-009; key is right and the other scoped models are unchanged.
+
+- id: au-020
+  variant: audit_on_time_regrouped_by_service
+  verdict: doubtful
+  notes: >-
+    Asset, cites and fix are right: SQL groups by promised_on, service_level and the
+    unique_combination test on [promised_on, service_level] exists and passes. The doubt is the
+    equivalence set [grain_drift, logic_drift], which leaves out broken_claim. In the audited
+    project, meta grain [promised_on] is a documented key that the data violates (248 of 365 dates
+    have more than one row). That is exactly the broken_claim definition, and the A5 fan-out keys
+    (au-011/012) accept broken_claim for the same situation. Consider adding broken_claim.
+
+- id: au-022
+  variant: audit_clean_surcharge_documented
+  verdict: ok
+  notes: >-
+    The charge is (base + per_lb * weight) * 1.08, and both the description ("plus an 8% fuel
+    surcharge") and the charge_amount column match. No scoped model is downstream of
+    int_shipments. Clean.
+
+- id: au-024
+  variant: audit_on_time_regrouped_by_service
+  verdict: doubtful
+  notes: >-
+    Same as au-020: the obligation, cites and grain fix [promised_on, service_level] are right,
+    with a passing unique_combination test. But the issue set leaves out broken_claim, although
+    meta grain [promised_on] is a documented key the data violates; the A5 keys accept
+    broken_claim for that.
+
+- id: au-027
+  variant: audit_dim_divisor_166
+  verdict: ok
+  notes: >-
+    dim_divisor 166 makes "divided by 139" false in int_parcel_billing (billed weight changes for
+    4,544 parcels). No downstream doc states the divisor; the other scoped models are unrelated.
+
+- id: au-028
+  variant: audit_charge_surcharge
+  verdict: ok
+  notes: >-
+    The `* 1.08` surcharge makes the charge claim false. The charge_amount column ("Price of the
+    shipment in US dollars.") stays true. The other scoped models are unrelated.
+
+- id: au-029
+  variant: audit_billing_v1_still_canonical
+  verdict: ok
+  notes: >-
+    Same debt as au-001; key is right and the extra scoped models are upstream and unchanged.
+
+- id: au-031
+  variant: audit_on_time_counts_returned
+  verdict: ok
+  notes: >-
+    Adding returned_to_shipper (9 shipments on 9 dates) makes "Counts delivered shipments only",
+    the excluded clause and the delivered_shipments column false. The on_time_rate denominator
+    wording is covered by the same obligation.
+
+- id: au-032
+  variant: audit_driver_daily_grain_field
+  verdict: wrong_key
+  notes: >-
+    Asset, issue and fix are right: the SQL groups by driver_id, work_on, and the
+    unique_combination test on [driver_id, work_on] exists and passes. But the cite text is wrong.
+    The key cites meta:grain with text "['driver_id', 'work_on']", which is the correct base value
+    that the fix restores. The false documentation in the audited project is meta grain
+    [driver_id], so the cite text should be "['driver_id']". (cite_text() reads the base registry,
+    not the edited YAML; scoring.py does not read cite text, so the score is unaffected.) The issue
+    set could also arguably take broken_claim, since all 48 drivers have several rows.
+
+- id: au-033
+  variant: audit_driver_daily_grain_field
+  verdict: wrong_key
+  notes: >-
+    Same as au-032: the grain fix [driver_id, work_on] is verified, but the meta:grain cite text
+    "['driver_id', 'work_on']" is the base value, not the false one. It should read
+    "['driver_id']". The other scoped models are unchanged.
+
+- id: au-034
+  variant: audit_clean_facilities_renamed_documented
+  verdict: ok
+  notes: >-
+    dim_network_facilities carries the full, true docs, owner and tests of dim_facilities. Nothing
+    references the old name and no duplicate remains. Clean.
+
+- id: au-035
+  variant: audit_shippers_undescribed
+  verdict: ok
+  notes: >-
+    The model description and the account_tier and on_time_rate column descriptions are removed;
+    one missing_metadata obligation on dim_shippers covers them. The owner is still present, so
+    no fix is expected.
+
+- id: au-037
+  variant: audit_first_attempt_no_owner
+  verdict: ok
+  notes: >-
+    The owner was removed from fct_first_attempt meta; the fix network-operations equals
+    folder_owners for marts/operations. The other scoped models are unchanged.
+
+- id: au-038
+  variant: audit_billing_bills_lost
+  verdict: ok
+  notes: >-
+    The SQL now bills the 72 lost shipments, so "lost shipments are not billed" is false. "Bills
+    delivered, in-transit and returned shipments" stays literally true. The other scoped models
+    are upstream or unrelated.
+
+- id: au-039
+  variant: audit_first_attempt_no_owner
+  verdict: ok
+  notes: >-
+    Same debt as au-037; the owner fix network-operations is right.

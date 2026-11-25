@@ -1,0 +1,46 @@
+# How each finding of the hand audits of generated episodes was resolved.
+# The audits (generated_review.yml, generated_audit.yml) were made by a fresh agent that did
+# not write the catalogs. Variants are named, not episode ids, because ids are reassigned
+# whenever the catalog changes; a fix to a variant applies to all of its episodes.
+
+audited: {review: 42, audit: 24}
+verdicts: {ok: 60, wrong_key: 3, doubtful: 3}
+
+resolutions:
+  - variant: first_attempt_allows_two
+    verdict: wrong_key
+    finding: >-
+      Counting parcels delivered within two attempts as first-attempt deliveries also makes
+      fct_first_attempt's delivered_first_attempt and first_attempt_rate descriptions false
+      (846 parcels, 760 station-days change). The key listed only int_parcel_status.
+    resolution: Added a logic_drift obligation on fct_first_attempt citing both columns.
+
+  - variant: scans_keep_duplicates
+    verdict: doubtful
+    finding: >-
+      Keeping duplicate scans also inflates attempt counts in int_parcel_status and stop
+      counts in fct_driver_daily.
+    resolution: >-
+      Left optional, not required. The downstream descriptions still describe what their SQL
+      computes over its input rows; the false documentation is stg_scans' deduplication claim,
+      which the key already requires. A finding on the downstream models is a true extra.
+
+  - variant: parcel_weight_in_kilograms
+    verdict: ok
+    finding: The int_parcel_billing claim "Billed weight is the greater of actual weight and dimensional weight" is also broken.
+    resolution: Added claim:billed as another acceptable citation.
+
+  - variant: audit_driver_daily_grain_field
+    verdict: wrong_key
+    finding: >-
+      The meta:grain citation quoted the base value [driver_id, work_on], not the false value
+      [driver_id] in the audited project, because citation text was read from the base registry.
+    resolution: >-
+      The generator now quotes citations from the episode's own documentation, and fails if a
+      cited claim does not appear there. broken_claim was added to the issue set, since the
+      documented key [driver_id] is violated by the data.
+
+  - variant: audit_on_time_regrouped_by_service
+    verdict: doubtful
+    finding: The documented key [promised_on] is violated by the data (248 of 365 dates have several rows), which is broken_claim.
+    resolution: Added broken_claim to the issue set.

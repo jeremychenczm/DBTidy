@@ -1,0 +1,3 @@
+# dbt-checkpoint settings for the B-shelf baseline (passed with --config).
+version: 1
+disable-tracking: true

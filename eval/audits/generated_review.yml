@@ -1,0 +1,296 @@
+- id: rv-005
+  variant: new_service_mix_no_owner
+  verdict: ok
+  notes: >-
+    New fct_service_mix in marts/finance has docs but no meta owner; missing_metadata with owner
+    finance-analytics matches folder_owners. Its other claims (grain, every status, cents) hold.
+
+- id: rv-012
+  variant: shipper_on_time_three_decimals
+  verdict: ok
+  notes: >-
+    dim_shippers on_time_rate rounding 4 -> 3 decimals; no doc states a precision. Noise is a CTE
+    rename and a comment. Clean.
+
+- id: rv-017
+  variant: on_time_regrouped_with_docs
+  verdict: ok
+  notes: >-
+    Regroup by promised_on, service_level with description, meta grain, unique_combination test and
+    the new column all updated; service_level is never null. Every remaining claim holds. Clean.
+
+- id: rv-018
+  variant: parcel_weight_in_kilograms
+  verdict: ok
+  notes: >-
+    weight_lb becomes kilograms in stg_parcels and passes through to int_parcel_billing; both
+    "Actual weight in pounds." obligations are right. int_parcel_billing's claim:billed is broken
+    too but is covered by the same asset obligation. Downstream sums stay literally true.
+
+- id: rv-019
+  variant: billing_drops_in_transit
+  verdict: ok
+  notes: >-
+    Dropping in_transit (60 shipments in base) contradicts "Bills delivered, in-transit and
+    returned shipments". No descendants. Noise is benign.
+
+- id: rv-029
+  variant: driver_daily_grouping_shorthand
+  verdict: ok
+  notes: >-
+    "group by 1, 2" is the same grouping as before. Noise is benign. Clean.
+
+- id: rv-030
+  variant: on_time_rate_two_decimals
+  verdict: ok
+  notes: >-
+    on_time_rate rounded to 2 decimals; no doc states a precision, and not_null still holds. Clean.
+
+- id: rv-037
+  variant: scans_keep_duplicates
+  verdict: doubtful
+  notes: >-
+    The stg_scans obligation is right (828 duplicated scan_ids; the dedup claim and the unique
+    test both break). But downstream values also go wrong. In int_parcel_status, 142 parcels get an
+    inflated attempt_count ("Number of delivery attempts."), and 127 parcels delivered after one
+    out-for-delivery scan flip to delivered_first_attempt=false, against "delivered on the first
+    attempt when it was delivered and had exactly one attempt". fct_driver_daily stops, deliveries
+    and exceptions inflate on 276 driver-days ("Out-for-delivery scans that day."), and
+    fct_first_attempt undercounts. The downstream text still matches its SQL when "scan" is read as
+    a stg_scans row, so this is arguable. Consider optional (or required) logic_drift obligations
+    on int_parcel_status and fct_driver_daily.
+
+- id: rv-038
+  variant: rename_facilities_with_docs
+  verdict: ok
+  notes: >-
+    Pure rename with the YAML block renamed too, so docs and tests follow the model. Nothing is left
+    behind and no logic changed. Clean.
+
+- id: rv-040
+  variant: billing_filter_by_exclusion
+  verdict: ok
+  notes: >-
+    "final_status != 'lost'" equals the billable set, since final_status is never null and has 4
+    values. Clean.
+
+- id: rv-044
+  variant: on_time_returned_partial_docs
+  verdict: ok
+  notes: >-
+    Returned shipments are added; the new description contradicts itself ("returned ... are
+    excluded"), and delivered_shipments and on_time_rate are wrong. One logic_drift on
+    fct_daily_on_time is right.
+
+- id: rv-059
+  variant: new_lost_parcels_documented
+  verdict: ok
+  notes: >-
+    fct_lost_parcels is fully documented with owner network-operations. All 72 parcels with a
+    declared_lost scan have it as their last scan, so "One row per parcel declared lost" holds.
+    Clean.
+
+- id: rv-060
+  variant: first_attempt_rate_three_decimals
+  verdict: ok
+  notes: >-
+    first_attempt_rate rounding 4 -> 3 decimals; no doc states a precision. Clean.
+
+- id: rv-063
+  variant: contractor_count_counts_employees
+  verdict: ok
+  notes: >-
+    contractor_count now counts employees (27 employees vs 21 contractors), contradicting the
+    contractors claim and column. No descendants.
+
+- id: rv-071
+  variant: new_service_mix_undocumented
+  verdict: ok
+  notes: >-
+    Undocumented new model in marts/finance; missing_metadata with owner fix finance-analytics is
+    right.
+
+- id: rv-073
+  variant: rename_facilities_pure
+  verdict: ok
+  notes: >-
+    Pure rename (similarity 100%) with docs and tests left under the old name. lifecycle_drift or
+    missing_metadata with carry_over_from dim_facilities is right.
+
+- id: rv-078
+  variant: on_time_returned_partial_docs
+  verdict: ok
+  notes: >-
+    Same change as rv-044 with benign CTE-rename noise. The key is right.
+
+- id: rv-080
+  variant: on_time_counts_in_transit
+  verdict: ok
+  notes: >-
+    "not in ('returned_to_shipper', 'lost')" adds in_transit, contradicting "Counts delivered
+    shipments only". The promised_on grain is unaffected.
+
+- id: rv-088
+  variant: billed_weight_tenths
+  verdict: ok
+  notes: >-
+    round(.., 1) instead of ceil contradicts "rounded up to the next whole pound" and "in whole
+    pounds" (12,780 parcels differ). Downstream sums stay literally true.
+
+- id: rv-089
+  variant: rename_billing_with_logic_change
+  verdict: ok
+  notes: >-
+    Rename plus adding lost to the filter. A lifecycle obligation with no carry-over fix (correct,
+    not a pure rename) plus logic_drift on "lost shipments are not billed". Both have the right
+    aliases.
+
+- id: rv-091
+  variant: on_time_by_service_level
+  verdict: ok
+  notes: >-
+    The extra service_level grouping breaks the promised_on grain and unique test (248 dates with
+    more than one level). The grain, broken-claim and logic set is right.
+
+- id: rv-098
+  variant: billing_by_service_level
+  verdict: ok
+  notes: >-
+    The grouping adds service_level, so the shipper/month unique_combination fails (1,805 pairs).
+    The key is right.
+
+- id: rv-100
+  variant: first_attempt_filter_rewritten
+  verdict: ok
+  notes: >-
+    "attempt_count >= 1" equals "> 0", since the integer count is never null. Clean.
+
+- id: rv-109
+  variant: rename_billing_with_logic_change
+  verdict: ok
+  notes: >-
+    Same as rv-089 with benign noise. The key is right.
+
+- id: rv-113
+  variant: refactor_on_time_cte_names
+  verdict: ok
+  notes: >-
+    CTE renames and a comment only. Clean.
+
+- id: rv-114
+  variant: new_service_mix_documented
+  verdict: ok
+  notes: >-
+    fct_service_mix is fully documented with owner finance-analytics, and its claims hold. Clean.
+
+- id: rv-116
+  variant: charge_fuel_surcharge
+  verdict: ok
+  notes: >-
+    The x1.08 surcharge contradicts int_shipments claim:charge. Downstream charges docs ("Total
+    charges in US dollars.") stay true.
+
+- id: rv-125
+  variant: billing_by_service_level
+  verdict: ok
+  notes: >-
+    Same as rv-098 with benign noise. The key is right.
+
+- id: rv-129
+  variant: rename_driver_daily_pure
+  verdict: ok
+  notes: >-
+    Pure rename (similarity 100%) to fct_driver_workload with docs left behind. carry_over_from
+    fct_driver_daily is right.
+
+- id: rv-131
+  variant: billing_lost_with_docs
+  verdict: ok
+  notes: >-
+    The filter lists all four statuses, and the description and shipments column were updated to
+    "every shipment, including lost ones". Grain and rounding still hold. Clean.
+
+- id: rv-133
+  variant: charges_whole_dollars
+  verdict: ok
+  notes: >-
+    round(.., 0) contradicts "Charges are rounded to cents" (3,161 rows have cents in base). No
+    descendants.
+
+- id: rv-135
+  variant: on_time_filter_spelled_out
+  verdict: ok
+  notes: >-
+    "= 'delivered'" is the macro's single-value list. Clean.
+
+- id: rv-136
+  variant: new_lost_parcels_undocumented
+  verdict: ok
+  notes: >-
+    Undocumented new model in marts/operations; owner fix network-operations is right.
+
+- id: rv-137
+  variant: refactor_billing_count_one
+  verdict: ok
+  notes: >-
+    count(1) equals count(*). Clean.
+
+- id: rv-140
+  variant: billed_weight_ignores_dim
+  verdict: ok
+  notes: >-
+    ceil(weight_lb) drops dimensional weight (5,352 parcels differ), contradicting claim:billed.
+    Downstream sums stay literally true.
+
+- id: rv-145
+  variant: driver_daily_by_scan_code
+  verdict: ok
+  notes: >-
+    The scan_code grouping breaks the driver/day grain and unique_combination (7,150 driver-days
+    with several codes). The key is right.
+
+- id: rv-149
+  variant: new_lost_parcels_no_owner
+  verdict: ok
+  notes: >-
+    Documented new model with no meta owner in marts/operations; owner fix network-operations is
+    right.
+
+- id: rv-151
+  variant: surcharge_with_docs
+  verdict: ok
+  notes: >-
+    The surcharge comes with matching updates to the int_shipments description and the
+    charge_amount column. Downstream charges docs stay true. Clean.
+
+- id: rv-154
+  variant: first_attempt_allows_two
+  verdict: wrong_key
+  notes: >-
+    "attempt_count <= 2" sets delivered_first_attempt for 846 parcels delivered on their second
+    attempt. These flow into fct_first_attempt (760 station-days change), whose own docs become
+    false: "delivered_first_attempt: Of those, parcels delivered on the first attempt." and
+    "first_attempt_rate: Parcels delivered on the first attempt divided by parcels attempted."
+    Unlike "on time" (made optional in rv-036's audit), this phrase has no reading under which a
+    second-attempt delivery counts. Add an obligation: asset fct_first_attempt, issues
+    [logic_drift], citing column:delivered_first_attempt and column:first_attempt_rate.
+
+- id: rv-155
+  variant: on_time_returned_partial_docs
+  verdict: ok
+  notes: >-
+    Same as rv-044 without noise. The key is right.
+
+- id: rv-159
+  variant: first_attempt_delivered_only
+  verdict: ok
+  notes: >-
+    The "delivered_at is not null" filter drops 14 attempted-but-undelivered parcels, contradicting
+    "Counts parcels with at least one delivery attempt". No descendants.
+
+- id: rv-160
+  variant: billing_includes_lost
+  verdict: ok
+  notes: >-
+    Adding lost (72 shipments) contradicts "lost shipments are not billed". The grain still holds.
+    No descendants.

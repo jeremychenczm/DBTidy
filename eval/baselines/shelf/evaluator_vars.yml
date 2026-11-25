@@ -1,0 +1,13 @@
+# dbt-project-evaluator settings for the parcel-network fixture. Pass with --vars.
+# The clean base project must produce zero findings under exactly these settings.
+
+# int_shipments is the shared shipment base for three marts by design. The rule
+# flags parents whose leaf-child count is >= the threshold, so 4 allows three.
+models_fanout_threshold: 4
+
+# Marts with two-column keys are tested with the project's own unique_combination
+# test; register it as a primary-key test.
+primary_key_test_macros:
+  - ["dbt.test_unique", "dbt.test_not_null"]
+  - ["dbt_utils.test_unique_combination_of_columns"]
+  - ["parcels.test_unique_combination"]

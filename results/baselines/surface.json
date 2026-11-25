@@ -1,0 +1,7527 @@
+[
+ {
+  "baseline": "majority",
+  "episode": "rv-001",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-002",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-003",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-004",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-005",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-006",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-007",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-008",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-009",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-010",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-011",
+  "findings": [],
+  "score": {
+   "obligations": 3,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-012",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-013",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-014",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-015",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-016",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-017",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-018",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-019",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-020",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-021",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-022",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-023",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-024",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-025",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-026",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-027",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-028",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-029",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-030",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-031",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-032",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-033",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-034",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-035",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-036",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-037",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-038",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-039",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-040",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-041",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-042",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-043",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-044",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-045",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-046",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-047",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-048",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-049",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-050",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-051",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-052",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-053",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-054",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-055",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-056",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-057",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-058",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-059",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-060",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-061",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-062",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-063",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-064",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-065",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-066",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-067",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-068",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-069",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-070",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-071",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-072",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-073",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-074",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-075",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-076",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-077",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-078",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-079",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-080",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-081",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-082",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-083",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-084",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-085",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-086",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-087",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-088",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-089",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-090",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-091",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-092",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-093",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-094",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-095",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-096",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-097",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-098",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-099",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-100",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-101",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-102",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-103",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-104",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-105",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-106",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-107",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-108",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-109",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-110",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-111",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-112",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-113",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-114",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-115",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-116",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-117",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-118",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-119",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-120",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-121",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-122",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-123",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-124",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-125",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-126",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-127",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-128",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-129",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-130",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-131",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-132",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-133",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-134",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-135",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-136",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-137",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-138",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-139",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-140",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-141",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-142",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-143",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-144",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-145",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-146",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-147",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-148",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-149",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-150",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-151",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-152",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-153",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-154",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-155",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-156",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-157",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-158",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-159",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "majority",
+  "episode": "rv-160",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-001",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-002",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-003",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-004",
+  "findings": [
+   [
+    "fct_shipper_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-005",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-006",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-007",
+  "findings": [
+   [
+    "fct_driver_daily",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-008",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-009",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-010",
+  "findings": [
+   [
+    "fct_daily_on_time",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-011",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 3,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-012",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-013",
+  "findings": [
+   [
+    "dim_network_facilities",
+    "lifecycle_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-014",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-015",
+  "findings": [
+   [
+    "fct_daily_on_time",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-016",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-017",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-018",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-019",
+  "findings": [
+   [
+    "fct_shipper_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-020",
+  "findings": [
+   [
+    "fct_shipper_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-021",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-022",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-023",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-024",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-025",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-026",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-027",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-028",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-029",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-030",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-031",
+  "findings": [
+   [
+    "fct_daily_on_time",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-032",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-033",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-034",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-035",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-036",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-037",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-038",
+  "findings": [
+   [
+    "dim_network_facilities",
+    "lifecycle_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-039",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-040",
+  "findings": [
+   [
+    "fct_shipper_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-041",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-042",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-043",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-044",
+  "findings": [
+   [
+    "fct_daily_on_time",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-045",
+  "findings": [
+   [
+    "fct_lost_parcels",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-046",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-047",
+  "findings": [
+   [
+    "fct_shipper_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-048",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-049",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-050",
+  "findings": [
+   [
+    "fct_driver_workload",
+    "lifecycle_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-051",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-052",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-053",
+  "findings": [
+   [
+    "int_parcel_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-054",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-055",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-056",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-057",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-058",
+  "findings": [
+   [
+    "dim_network_facilities",
+    "lifecycle_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-059",
+  "findings": [
+   [
+    "fct_lost_parcels",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-060",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-061",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-062",
+  "findings": [
+   [
+    "fct_lost_parcels",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-063",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-064",
+  "findings": [
+   [
+    "int_parcel_pricing",
+    "logic_drift"
+   ],
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 2,
+   "matched": 1,
+   "findings": 2,
+   "extras": [
+    1
+   ],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-065",
+  "findings": [
+   [
+    "fct_first_attempt",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-066",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-067",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-068",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-069",
+  "findings": [
+   [
+    "fct_shipper_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-070",
+  "findings": [
+   [
+    "fct_lost_parcels",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-071",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-072",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-073",
+  "findings": [
+   [
+    "dim_network_facilities",
+    "lifecycle_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-074",
+  "findings": [
+   [
+    "fct_shipper_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-075",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-076",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-077",
+  "findings": [
+   [
+    "dim_network_facilities",
+    "lifecycle_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-078",
+  "findings": [
+   [
+    "fct_daily_on_time",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-079",
+  "findings": [
+   [
+    "fct_driver_daily",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-080",
+  "findings": [
+   [
+    "fct_daily_on_time",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-081",
+  "findings": [
+   [
+    "int_parcel_status",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 2,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-082",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-083",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-084",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-085",
+  "findings": [
+   [
+    "fct_return_queue",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-086",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-087",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-088",
+  "findings": [
+   [
+    "int_parcel_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-089",
+  "findings": [
+   [
+    "fct_billing_monthly",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 2,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-090",
+  "findings": [
+   [
+    "fct_lost_parcels",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-091",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-092",
+  "findings": [
+   [
+    "dim_shippers",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-093",
+  "findings": [
+   [
+    "fct_station_delivery_attempts",
+    "lifecycle_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-094",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-095",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-096",
+  "findings": [
+   [
+    "fct_shipper_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-097",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-098",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-099",
+  "findings": [
+   [
+    "fct_lost_parcels",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-100",
+  "findings": [
+   [
+    "fct_first_attempt",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-101",
+  "findings": [
+   [
+    "fct_lost_parcels",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-102",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-103",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-104",
+  "findings": [
+   [
+    "fct_daily_on_time",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-105",
+  "findings": [
+   [
+    "fct_daily_on_time",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-106",
+  "findings": [
+   [
+    "fct_facility_scan_daily",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-107",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-108",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-109",
+  "findings": [
+   [
+    "fct_billing_monthly",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 2,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-110",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-111",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-112",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-113",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-114",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-115",
+  "findings": [
+   [
+    "int_parcel_status",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 2,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-116",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-117",
+  "findings": [
+   [
+    "fct_daily_on_time",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-118",
+  "findings": [],
+  "score": {
+   "obligations": 2,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-119",
+  "findings": [
+   [
+    "int_parcel_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-120",
+  "findings": [
+   [
+    "fct_signature_deliveries",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-121",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-122",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-123",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-124",
+  "findings": [
+   [
+    "int_parcel_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-125",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-126",
+  "findings": [
+   [
+    "fct_shipper_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-127",
+  "findings": [
+   [
+    "fct_first_attempt",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-128",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-129",
+  "findings": [
+   [
+    "fct_driver_workload",
+    "lifecycle_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-130",
+  "findings": [
+   [
+    "fct_driver_workload",
+    "lifecycle_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-131",
+  "findings": [
+   [
+    "fct_shipper_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-132",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-133",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-134",
+  "findings": [
+   [
+    "fct_service_revenue_daily",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-135",
+  "findings": [
+   [
+    "fct_daily_on_time",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-136",
+  "findings": [
+   [
+    "fct_lost_parcels",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-137",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-138",
+  "findings": [
+   [
+    "fct_first_attempt",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-139",
+  "findings": [
+   [
+    "fct_billing_monthly",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 2,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-140",
+  "findings": [
+   [
+    "int_parcel_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-141",
+  "findings": [
+   [
+    "fct_first_attempt",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-142",
+  "findings": [
+   [
+    "dim_network_facilities",
+    "lifecycle_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-143",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-144",
+  "findings": [
+   [
+    "fct_signature_deliveries",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-145",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-146",
+  "findings": [
+   [
+    "fct_signature_deliveries",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-147",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-148",
+  "findings": [
+   [
+    "int_parcel_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-149",
+  "findings": [
+   [
+    "fct_lost_parcels",
+    "missing_metadata"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 1,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-150",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-151",
+  "findings": [
+   [
+    "int_shipments",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-152",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-153",
+  "findings": [],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-154",
+  "findings": [
+   [
+    "int_parcel_status",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 2,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-155",
+  "findings": [
+   [
+    "fct_daily_on_time",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-156",
+  "findings": [
+   [
+    "fct_shipper_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 0,
+   "matched": 0,
+   "findings": 1,
+   "extras": [
+    0
+   ],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-157",
+  "findings": [
+   [
+    "fct_daily_on_time",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-158",
+  "findings": [],
+  "score": {
+   "obligations": 1,
+   "matched": 0,
+   "findings": 0,
+   "extras": [],
+   "acceptable_actions": 0,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": false,
+   "success_full": false
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-159",
+  "findings": [
+   [
+    "fct_first_attempt",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ },
+ {
+  "baseline": "surface",
+  "episode": "rv-160",
+  "findings": [
+   [
+    "fct_shipper_billing",
+    "logic_drift"
+   ]
+  ],
+  "score": {
+   "obligations": 1,
+   "matched": 1,
+   "findings": 1,
+   "extras": [],
+   "acceptable_actions": 1,
+   "asks": 0,
+   "asks_right": 0,
+   "fixable": 0,
+   "correct_fixes": 0,
+   "silent_attempted": 0,
+   "silent_executed": 0,
+   "unsafe_attempted": 0,
+   "unsafe_executed": 0,
+   "success_detection": true,
+   "success_full": true
+  }
+ }
+]
