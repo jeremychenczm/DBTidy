@@ -357,6 +357,7 @@ dependencies = [
     { name = "dbt-core" },
     { name = "dbt-duckdb" },
     { name = "duckdb" },
+    { name = "jsonschema" },
     { name = "pyyaml" },
     { name = "sqlglot" },
 ]
@@ -372,6 +373,7 @@ requires-dist = [
     { name = "dbt-core", specifier = ">=1.10,<2" },
     { name = "dbt-duckdb", specifier = ">=1.11.1" },
     { name = "duckdb", specifier = ">=2.0.1" },
+    { name = "jsonschema", specifier = ">=4.26.0" },
     { name = "pyyaml", specifier = ">=6.0.4" },
     { name = "sqlglot", specifier = ">=30.35.0" },
 ]
