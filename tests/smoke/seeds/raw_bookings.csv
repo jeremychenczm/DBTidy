@@ -1,8 +1,0 @@
-booking_id,booked_on,status,amount
-1,2026-03-01,confirmed,40
-2,2026-03-01,attended,60
-3,2026-03-01,cancelled,40
-4,2026-03-02,refund_pending,55
-5,2026-03-02,confirmed,25
-6,2026-03-03,refunded,30
-7,2026-03-03,attended,80

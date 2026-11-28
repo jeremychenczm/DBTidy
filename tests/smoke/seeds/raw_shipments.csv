@@ -1,0 +1,8 @@
+shipment_id,shipped_on,status,charge
+1,2026-03-01,delivered,40
+2,2026-03-01,returned,60
+3,2026-03-01,cancelled,40
+4,2026-03-02,in_transit,55
+5,2026-03-02,delivered,25
+6,2026-03-03,lost,30
+7,2026-03-03,returned,80

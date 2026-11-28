@@ -35,11 +35,11 @@ def test_dbt_build_and_filter_extraction(tmp_path):
     assert result.returncode == 0, result.stdout[-2000:]
 
     with duckdb.connect(str(db), read_only=True) as con:
-        rows = con.execute("select booked_on::varchar, revenue from daily_sales order by 1").fetchall()
+        rows = con.execute("select shipped_on::varchar, charges from daily_charges order by 1").fetchall()
     assert rows == [("2026-03-01", 100), ("2026-03-02", 25), ("2026-03-03", 80)]
 
-    compiled = next(target.glob("compiled/**/daily_sales.sql")).read_text(encoding="utf-8")
-    assert filters(compiled) == {"valid": ["status IN ('confirmed', 'attended')"]}
+    compiled = next(target.glob("compiled/**/daily_charges.sql")).read_text(encoding="utf-8")
+    assert filters(compiled) == {"billable": ["status IN ('delivered', 'returned')"]}
 
 
 def test_filters_without_ctes():
