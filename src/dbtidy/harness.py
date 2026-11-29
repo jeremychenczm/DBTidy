@@ -1,5 +1,6 @@
 """The agent loop: send the conversation to the model, run the tool it calls, and repeat until it
-returns a valid review or the run reaches its turn limit.
+returns a valid review or the run reaches a limit: the turn limit, three rejected replies in a
+row, or a second invalid review after its one repair.
 
 The model is any callable that takes the message list and returns the reply text, so a scripted
 fake stands in for a real client in tests. Messages are {"role": ..., "content": ...} dicts; the
@@ -12,14 +13,17 @@ from dataclasses import dataclass
 from dbtidy import protocol, review
 
 MAX_TURNS = 16
+MAX_ERRORS = 3  # rejected replies in a row that end a run
 
 
 @dataclass
 class Run:
     messages: list
-    status: str = "running"  # then done or turn_limit
+    status: str = "running"  # then done, turn_limit, protocol_error or invalid_review
     review: dict | None = None
     turns: int = 0
+    errors: int = 0  # replies the protocol rejected
+    repairs: int = 0  # invalid reviews sent back to be fixed; only one is allowed
 
     def end(self, status, review=None):
         self.status, self.review = status, review
@@ -31,14 +35,20 @@ def user(content):
 
 
 def run(model, system, task, registry, max_turns=MAX_TURNS):
-    """Run the loop to its end and return the record: status, review, turns and transcript."""
+    """Run the loop to its end and return the record: status, review, counts and transcript."""
     result = Run([{"role": "system", "content": system}, user(task)])
+    streak = 0
     while result.turns < max_turns:
         result.turns += 1
         reply = model(result.messages)
         result.messages.append({"role": "assistant", "content": reply})
-        match protocol.parse(reply, registry):
+        parsed = protocol.parse(reply, registry)
+        streak = streak + 1 if isinstance(parsed, protocol.Rejection) else 0
+        match parsed:
             case protocol.Rejection() as rejection:
+                result.errors += 1
+                if streak == MAX_ERRORS:
+                    return result.end("protocol_error")
                 answer = rejection.message()
             case protocol.ToolCall(name, args):
                 ok, content = registry.call(name, args)
@@ -46,6 +56,9 @@ def run(model, system, task, registry, max_turns=MAX_TURNS):
             case protocol.Final(found):
                 if not (problems := review.errors(found)):
                     return result.end("done", found)
+                if result.repairs:
+                    return result.end("invalid_review")
+                result.repairs += 1
                 answer = protocol.Rejection(f"a review that fails validation: {'; '.join(problems)}",
                                             "the final review again, with every problem fixed").message()
         result.messages.append(user(answer))

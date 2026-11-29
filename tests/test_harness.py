@@ -64,14 +64,29 @@ def test_a_malformed_reply_gets_an_error_and_the_run_goes_on():
     result, _ = go("I will read the docs first.", FINAL)
     error = answers(result)[0]
     assert error["type"] == "error" and error["received"] == "text with no JSON object"
-    assert result.status == "done"
+    assert (result.status, result.errors) == ("done", 1)
 
 
-def test_an_invalid_review_is_sent_back_with_its_problems():
+def test_three_rejected_replies_in_a_row_end_the_run():
+    result, _ = go("Let me think.", "[]", '{"type": "answer"}')
+    assert (result.status, result.review, result.turns, result.errors) == ("protocol_error", None, 3, 3)
+
+
+def test_rejections_apart_do_not_end_the_run():
+    result, _ = go("Let me think.", CALL, "[]", CALL, '{"type": "answer"}', FINAL)
+    assert (result.status, result.errors) == ("done", 3)
+
+
+def test_an_invalid_review_is_sent_back_once_with_its_problems():
     result, _ = go(BAD_FINAL, FINAL)
     error = answers(result)[0]
     assert error["type"] == "error" and "review: 'findings' is a required property" in error["received"]
-    assert (result.status, result.review) == ("done", REVIEW)
+    assert (result.status, result.review, result.repairs) == ("done", REVIEW, 1)
+
+
+def test_a_second_invalid_review_ends_the_run():
+    result, _ = go(BAD_FINAL, CALL, BAD_FINAL)
+    assert (result.status, result.review, result.turns, result.repairs) == ("invalid_review", None, 3, 1)
 
 
 def test_the_run_stops_at_the_turn_limit():
