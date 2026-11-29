@@ -1,6 +1,8 @@
 """Tools an agent can call. Each has a name, a description, a JSON Schema for its arguments
-object, and a function that returns text. The registry renders the specs for the prompt,
-checks arguments before anything runs, and turns a tool's exception into a failed result."""
+object, and a function that returns text. A tool whose results are evidence also says, from the
+same arguments, what a result is: the kind, asset and path the evidence log records. The
+registry renders the specs for the prompt, checks arguments before anything runs, and turns a
+tool's exception into a failed result."""
 
 import json
 from dataclasses import dataclass
@@ -15,6 +17,7 @@ class Tool:
     description: str
     args: dict
     run: Callable[..., str]
+    evidence: Callable[..., dict] | None = None  # {"kind", "asset"?, "path"?} of a result
 
 
 class Registry:

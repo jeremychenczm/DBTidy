@@ -2,6 +2,7 @@
 and every other reply gets an error the model can act on."""
 
 import json
+from pathlib import Path
 
 from dbtidy import harness
 from dbtidy.tools import Registry, Tool
@@ -10,10 +11,13 @@ DOCS_TEXT = {"fct_shipper_billing": "Bills delivered and returned shipments."}
 DOCS = Tool("docs", "Documentation of a model.",
             {"type": "object", "additionalProperties": False, "required": ["asset"],
              "properties": {"asset": {"type": "string"}}},
-            lambda asset: DOCS_TEXT[asset])
+            lambda asset: DOCS_TEXT[asset], lambda asset: {"kind": "docs", "asset": asset})
 LOG = Tool("log", "The build log.", {"type": "object", "additionalProperties": False, "properties": {}},
            lambda: "line\n" * 2000)
-TOOLS = Registry([DOCS, LOG])
+WORKSPACE = Path.cwd() / ".runs" / "run-1"
+WHERE = Tool("where", "Where the build wrote.", {"type": "object", "additionalProperties": False, "properties": {}},
+             lambda: f"wrote {WORKSPACE / 'project' / 'target'}")
+TOOLS = Registry([DOCS, LOG, WHERE])
 
 CALL = '{"type": "tool", "name": "docs", "args": {"asset": "fct_shipper_billing"}}'
 REVIEW = {"summary": "No obligations.", "findings": []}
@@ -35,7 +39,7 @@ class Scripted:
 
 def go(*replies):
     model = Scripted(*replies)
-    return harness.run(model, "SYSTEM", "TASK", TOOLS), model
+    return harness.run(model, "SYSTEM", "TASK", TOOLS, WORKSPACE), model
 
 
 def answers(result):
@@ -46,8 +50,27 @@ def answers(result):
 def test_a_tool_call_gets_its_result_and_a_valid_review_ends_the_run():
     result, _ = go(CALL, FINAL)
     assert (result.status, result.review, result.turns) == ("done", REVIEW, 2)
-    assert answers(result) == [{"type": "result", "name": "docs", "ok": True,
+    [evidence_id] = result.evidence
+    assert answers(result) == [{"type": "result", "name": "docs", "ok": True, "evidence_id": evidence_id,
                                 "content": "Bills delivered and returned shipments."}]
+
+
+def test_an_evidence_result_is_recorded_under_the_id_the_model_sees():
+    result, _ = go(CALL, FINAL)
+    evidence_id = answers(result)[0]["evidence_id"]
+    assert evidence_id.startswith("docs:")
+    assert result.evidence == {evidence_id: {"kind": "docs", "asset": "fct_shipper_billing", "path": None}}
+
+
+def test_a_result_that_is_not_evidence_has_no_id():
+    result, _ = go('{"type": "tool", "name": "log", "args": {}}', FINAL)
+    assert answers(result)[0]["evidence_id"] is None and result.evidence == {}
+
+
+def test_the_model_never_sees_the_workspace_path():
+    result, _ = go('{"type": "tool", "name": "where", "args": {}}', FINAL)
+    content = answers(result)[0]["content"]
+    assert content.startswith("wrote /workspace") and str(WORKSPACE) not in content
 
 
 def test_the_model_sees_the_system_prompt_the_task_and_every_prior_turn():
@@ -58,8 +81,9 @@ def test_the_model_sees_the_system_prompt_the_task_and_every_prior_turn():
 
 def test_a_failing_tool_is_reported_and_the_run_goes_on():
     result, _ = go('{"type": "tool", "name": "docs", "args": {"asset": "fct_missing"}}', FINAL)
-    assert answers(result)[0] == {"type": "result", "name": "docs", "ok": False, "content": "KeyError: 'fct_missing'"}
-    assert result.status == "done"
+    assert answers(result)[0] == {"type": "result", "name": "docs", "ok": False, "evidence_id": None,
+                                  "content": "KeyError: 'fct_missing'"}
+    assert result.status == "done" and result.evidence == {}
 
 
 def test_a_malformed_reply_gets_an_error_and_the_run_goes_on():

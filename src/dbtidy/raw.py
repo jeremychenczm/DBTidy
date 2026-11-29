@@ -6,6 +6,7 @@ measures the interface itself.
 Each run gets its own copy of the project and its database. The file tools show the project as
 its source files: dbt's build output under target/ and logs/ is hidden. SQL runs on a read-only
 connection that cannot touch the file system, and dbt only parses, compiles, lists and tests.
+A finding cites the files it read, and the diff, by path.
 """
 
 import csv
@@ -19,6 +20,7 @@ import duckdb
 from dbtidy.tools import Registry, Tool
 
 HIDDEN = {"target", "logs", ".user.yml"}  # dbt's build output and its anonymous user id
+DIFF = "pr.diff"  # the path the diff is cited by
 MAX_ROWS = 200
 COMMANDS = ["parse", "compile", "ls", "test"]
 
@@ -36,8 +38,11 @@ def tools(project, db, diff=None):
     def files():
         return [p for p in project.rglob("*") if p.is_file() and not HIDDEN & set(p.relative_to(project).parts)]
 
+    def relative(path):
+        return (project / path).resolve().relative_to(project).as_posix()
+
     def list_files():
-        return "\n".join(sorted(p.relative_to(project).as_posix() for p in files()))
+        return "\n".join(sorted(relative(p) for p in files()))
 
     def read_file(path):
         target = (project / path).resolve()
@@ -64,7 +69,7 @@ def tools(project, db, diff=None):
     found = [
         Tool("list_files", "Every file in the dbt project, one path per line.", schema(), list_files),
         Tool("read_file", "A text file of the project, by its path from list_files.",
-             schema(path={"type": "string"}), read_file),
+             schema(path={"type": "string"}), read_file, lambda path: {"kind": "file", "path": relative(path)}),
         Tool("query", f"Run read-only DuckDB SQL on the project's built tables. Returns CSV with a header "
                       f"row, at most {MAX_ROWS} rows.", schema(sql={"type": "string"}), query),
         Tool("dbt", "Run dbt on the project and return its output: parse, compile, ls, or test (the declared "
@@ -73,6 +78,6 @@ def tools(project, db, diff=None):
               "properties": {"command": {"enum": COMMANDS}, "select": {"type": "string"}}}, dbt),
     ]
     if diff is not None:
-        found.append(Tool("read_diff", "The pull request's diff against the base project.", schema(),
-                          lambda: diff))
+        found.append(Tool("read_diff", f"The pull request's diff against the base project. Cite it as {DIFF}.",
+                          schema(), lambda: diff, lambda: {"kind": "file", "path": DIFF}))
     return Registry(found)

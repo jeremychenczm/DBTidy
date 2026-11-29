@@ -81,3 +81,10 @@ def test_dbt_lists_the_project(project, db):
 @pytest.mark.parametrize("command", ["run", "build", "seed", "run-operation"])
 def test_dbt_refuses_commands_that_write(project, db, command):
     assert raw.tools(project, db).check("dbt", {"command": command}) != []
+
+
+def test_a_file_read_and_the_diff_are_cited_by_path(project, db):
+    tools = raw.tools(project, db, diff="diff --git a/x b/x").tools
+    assert tools["read_file"].evidence(path="./models/../dbt_project.yml") == {"kind": "file", "path": "dbt_project.yml"}
+    assert tools["read_diff"].evidence() == {"kind": "file", "path": "pr.diff"}
+    assert tools["query"].evidence is None and tools["dbt"].evidence is None

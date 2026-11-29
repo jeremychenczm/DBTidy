@@ -5,12 +5,15 @@ row, or a second invalid review after its one repair.
 The model is any callable that takes the message list and returns the reply text, so a scripted
 fake stands in for a real client in tests. Messages are {"role": ..., "content": ...} dicts; the
 harness answers every reply with one user message holding a JSON result or error.
+
+Every tool output passes through the run's evidence log: its absolute paths are redacted, and a
+successful result of an evidence tool is recorded, with its evidence ID sent to the model.
 """
 
 import json
 from dataclasses import dataclass, field
 
-from dbtidy import protocol, review
+from dbtidy import evidence, protocol, review
 
 MAX_TURNS = 16
 MAX_ERRORS = 3  # rejected replies in a row that end a run
@@ -26,6 +29,7 @@ class Run:
     errors: int = 0  # replies the protocol rejected
     repairs: int = 0  # invalid reviews sent back to be fixed; only one is allowed
     context: list = field(default_factory=list)  # characters sent to the model, per turn
+    evidence: dict = field(default_factory=dict)  # citation -> {"kind", "asset", "path"}, from the log
 
     def end(self, status, review=None):
         self.status, self.review = status, review
@@ -43,9 +47,11 @@ def cap(text):
     return f"{text[:MAX_OUTPUT]}\n[truncated: showing {MAX_OUTPUT} of {len(text)} characters]"
 
 
-def run(model, system, task, registry, max_turns=MAX_TURNS):
-    """Run the loop to its end and return the record: status, review, counts and transcript."""
-    result = Run([{"role": "system", "content": system}, user(task)])
+def run(model, system, task, registry, workspace, max_turns=MAX_TURNS):
+    """Run the loop to its end and return the record: status, review, counts, transcript and the
+    evidence observed. workspace is the run's directory, whose absolute path the model never sees."""
+    log = evidence.Log(workspace)
+    result = Run([{"role": "system", "content": system}, user(task)], evidence=log.items)
     streak, limit = 0, max_turns
     while result.turns < limit:
         result.turns += 1
@@ -62,7 +68,11 @@ def run(model, system, task, registry, max_turns=MAX_TURNS):
                 answer = rejection.message()
             case protocol.ToolCall(name, args):
                 ok, content = registry.call(name, args)
-                answer = json.dumps({"type": "result", "name": name, "ok": ok, "content": cap(content)})
+                content = log.redact(content)
+                describe = registry.tools[name].evidence
+                evidence_id = log.add(content=content, **describe(**args)) if ok and describe else None
+                answer = json.dumps({"type": "result", "name": name, "ok": ok, "evidence_id": evidence_id,
+                                     "content": cap(content)})
             case protocol.Final(found):
                 if not (problems := review.errors(found)):
                     return result.end("done", found)

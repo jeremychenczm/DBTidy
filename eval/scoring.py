@@ -8,6 +8,8 @@ A review is the agent's final answer:
 Edit fields: owner, grain, description, column:<name>, lifecycle, canonical, carry_over (value:
 the old name). The evidence log maps each id the run actually produced to
 {"kind": str, "asset": str | None, "path": str | None}; ids missing from it were never observed.
+A file read with raw tools is logged under its path, with kind "file": a YAML file counts as
+documentation, a SQL file or the pull request's diff as code.
 
 Matching follows the design: a finding matches an obligation when it names the asset (or an
 alias), its issue type is in the obligation's equivalence set, and its observed evidence covers
@@ -64,7 +66,8 @@ def supports(evidence_ids, log):
     for item in (log[i] for i in evidence_ids if i in log):
         kind = item["kind"]
         if kind == "file":
-            kind = "docs" if item["path"].endswith((".yml", ".yaml")) else "sql" if item["path"].endswith(".sql") else ""
+            suffix = PurePosixPath(item["path"]).suffix
+            kind = {".yml": "docs", ".yaml": "docs", ".sql": "sql", ".diff": "diff"}.get(suffix, "")
         if kind in POLICY["evidence"]["doc"]:
             docs.add(item.get("asset"))
         facts |= kind in POLICY["evidence"]["code"] + POLICY["evidence"]["data"]

@@ -71,6 +71,19 @@ def test_drift_needs_documentation_and_a_code_or_data_fact():
                                      evidence=["docs:1", "profile:1"]))["matched"] == 1
 
 
+def test_raw_files_count_by_type():
+    log = {"models/_finance.yml": {"kind": "file", "asset": None, "path": "models/_finance.yml"},
+           "models/fct_shipper_billing.sql": {"kind": "file", "asset": None, "path": "models/fct_shipper_billing.sql"},
+           "pr.diff": {"kind": "file", "asset": None, "path": "pr.diff"}}
+
+    def matched(*evidence):
+        flag = finding("fct_shipper_billing", "logic_drift", "flag", evidence=evidence)
+        return scoring.score({"findings": [flag]}, REVIEW_DRIFT, log, OWNERS)["matched"]
+
+    assert matched("models/_finance.yml", "pr.diff") == matched("models/_finance.yml", "models/fct_shipper_billing.sql") == 1
+    assert matched("models/_finance.yml") == matched("pr.diff", "models/fct_shipper_billing.sql") == 0
+
+
 def test_documentation_evidence_must_be_about_the_asset():
     log = {"docs:a": {"kind": "docs", "asset": "dim_shippers"}, "sql:1": LOG["sql:1"]}
     result = scoring.score({"findings": [finding("fct_shipper_billing", "logic_drift", "flag",

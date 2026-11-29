@@ -30,7 +30,8 @@ The final review, which ends the run:
 {"type": "final", "review": {<the review>}}
 
 The harness answers a tool call with {"type": "result", "name": "<tool name>", "ok": true, \
-"content": "<output>"}, where ok is false if the tool failed. A reply it cannot accept gets \
+"evidence_id": "<id>", "content": "<output>"}, where ok is false if the tool failed, and evidence_id \
+is the ID to cite the result by, or null if it has none. A reply it cannot accept gets \
 {"type": "error", "received": "<what you sent>", "expected": "<what to send>"}; send a corrected \
 reply. Results come only from the harness: never write one yourself."""
 
