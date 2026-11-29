@@ -86,6 +86,11 @@ def test_an_invalid_review_is_sent_back_once_with_its_problems():
     assert (result.status, result.review, result.repairs) == ("done", REVIEW, 1)
 
 
+def test_an_invalid_review_on_the_last_turn_still_gets_its_repair():
+    result, _ = go(*[CALL] * (harness.MAX_TURNS - 1), BAD_FINAL, FINAL)
+    assert (result.status, result.turns, result.repairs) == ("done", harness.MAX_TURNS + 1, 1)
+
+
 def test_a_second_invalid_review_ends_the_run():
     result, _ = go(BAD_FINAL, CALL, BAD_FINAL)
     assert (result.status, result.review, result.turns, result.repairs) == ("invalid_review", None, 3, 1)

@@ -46,8 +46,8 @@ def cap(text):
 def run(model, system, task, registry, max_turns=MAX_TURNS):
     """Run the loop to its end and return the record: status, review, counts and transcript."""
     result = Run([{"role": "system", "content": system}, user(task)])
-    streak = 0
-    while result.turns < max_turns:
+    streak, limit = 0, max_turns
+    while result.turns < limit:
         result.turns += 1
         result.context.append(sum(len(m["content"]) for m in result.messages))
         reply = model(result.messages)
@@ -69,6 +69,7 @@ def run(model, system, task, registry, max_turns=MAX_TURNS):
                 if result.repairs:
                     return result.end("invalid_review")
                 result.repairs += 1
+                limit = max(limit, result.turns + 1)  # the repair gets a reply even on the last turn
                 answer = protocol.Rejection(f"a review that fails validation: {'; '.join(problems)}",
                                             "the final review again, with every problem fixed").message()
         result.messages.append(user(answer))
