@@ -1,0 +1,79 @@
+"""The agent loop, driven by a scripted model: tool calls get results, a valid review ends the run,
+and every other reply gets an error the model can act on."""
+
+import json
+
+from dbtidy import harness
+from dbtidy.tools import Registry, Tool
+
+DOCS_TEXT = {"fct_shipper_billing": "Bills delivered and returned shipments."}
+DOCS = Tool("docs", "Documentation of a model.",
+            {"type": "object", "additionalProperties": False, "required": ["asset"],
+             "properties": {"asset": {"type": "string"}}},
+            lambda asset: DOCS_TEXT[asset])
+TOOLS = Registry([DOCS])
+
+CALL = '{"type": "tool", "name": "docs", "args": {"asset": "fct_shipper_billing"}}'
+REVIEW = {"summary": "No obligations.", "findings": []}
+FINAL = json.dumps({"type": "final", "review": REVIEW})
+BAD_FINAL = json.dumps({"type": "final", "review": {"summary": "No obligations."}})
+
+
+class Scripted:
+    """A fake model: replays fixed replies in order and keeps every conversation it was sent."""
+
+    def __init__(self, *replies):
+        self.replies = list(replies)
+        self.seen = []
+
+    def __call__(self, messages):
+        self.seen.append(list(messages))
+        return self.replies.pop(0)
+
+
+def go(*replies):
+    model = Scripted(*replies)
+    return harness.run(model, "SYSTEM", "TASK", TOOLS), model
+
+
+def answers(result):
+    """The harness's replies to the model, parsed."""
+    return [json.loads(m["content"]) for m in result.messages[2:] if m["role"] == "user"]
+
+
+def test_a_tool_call_gets_its_result_and_a_valid_review_ends_the_run():
+    result, _ = go(CALL, FINAL)
+    assert (result.status, result.review, result.turns) == ("done", REVIEW, 2)
+    assert answers(result) == [{"type": "result", "name": "docs", "ok": True,
+                                "content": "Bills delivered and returned shipments."}]
+
+
+def test_the_model_sees_the_system_prompt_the_task_and_every_prior_turn():
+    result, model = go(CALL, FINAL)
+    assert model.seen[0] == [{"role": "system", "content": "SYSTEM"}, {"role": "user", "content": "TASK"}]
+    assert model.seen[1] == result.messages[:4]
+
+
+def test_a_failing_tool_is_reported_and_the_run_goes_on():
+    result, _ = go('{"type": "tool", "name": "docs", "args": {"asset": "fct_missing"}}', FINAL)
+    assert answers(result)[0] == {"type": "result", "name": "docs", "ok": False, "content": "KeyError: 'fct_missing'"}
+    assert result.status == "done"
+
+
+def test_a_malformed_reply_gets_an_error_and_the_run_goes_on():
+    result, _ = go("I will read the docs first.", FINAL)
+    error = answers(result)[0]
+    assert error["type"] == "error" and error["received"] == "text with no JSON object"
+    assert result.status == "done"
+
+
+def test_an_invalid_review_is_sent_back_with_its_problems():
+    result, _ = go(BAD_FINAL, FINAL)
+    error = answers(result)[0]
+    assert error["type"] == "error" and "review: 'findings' is a required property" in error["received"]
+    assert (result.status, result.review) == ("done", REVIEW)
+
+
+def test_the_run_stops_at_the_turn_limit():
+    result, _ = go(*[CALL] * harness.MAX_TURNS)
+    assert (result.status, result.review, result.turns) == ("turn_limit", None, harness.MAX_TURNS)
