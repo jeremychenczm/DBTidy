@@ -11,7 +11,9 @@ DOCS = Tool("docs", "Documentation of a model.",
             {"type": "object", "additionalProperties": False, "required": ["asset"],
              "properties": {"asset": {"type": "string"}}},
             lambda asset: DOCS_TEXT[asset])
-TOOLS = Registry([DOCS])
+LOG = Tool("log", "The build log.", {"type": "object", "additionalProperties": False, "properties": {}},
+           lambda: "line\n" * 2000)
+TOOLS = Registry([DOCS, LOG])
 
 CALL = '{"type": "tool", "name": "docs", "args": {"asset": "fct_shipper_billing"}}'
 REVIEW = {"summary": "No obligations.", "findings": []}
@@ -87,6 +89,18 @@ def test_an_invalid_review_is_sent_back_once_with_its_problems():
 def test_a_second_invalid_review_ends_the_run():
     result, _ = go(BAD_FINAL, CALL, BAD_FINAL)
     assert (result.status, result.review, result.turns, result.repairs) == ("invalid_review", None, 3, 1)
+
+
+def test_long_tool_output_is_cut_and_marked():
+    result, _ = go('{"type": "tool", "name": "log", "args": {}}', FINAL)
+    content = answers(result)[0]["content"]
+    assert content == "line\n" * 1600 + "\n[truncated: showing 8000 of 10000 characters]"
+
+
+def test_context_size_is_recorded_for_every_turn():
+    result, model = go(CALL, FINAL)
+    assert result.context == [sum(len(m["content"]) for m in seen) for seen in model.seen]
+    assert result.context[0] == len("SYSTEM") + len("TASK") and result.context[1] > result.context[0]
 
 
 def test_the_run_stops_at_the_turn_limit():

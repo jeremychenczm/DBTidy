@@ -8,12 +8,13 @@ harness answers every reply with one user message holding a JSON result or error
 """
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from dbtidy import protocol, review
 
 MAX_TURNS = 16
 MAX_ERRORS = 3  # rejected replies in a row that end a run
+MAX_OUTPUT = 8000  # characters of one tool output the model sees
 
 
 @dataclass
@@ -24,6 +25,7 @@ class Run:
     turns: int = 0
     errors: int = 0  # replies the protocol rejected
     repairs: int = 0  # invalid reviews sent back to be fixed; only one is allowed
+    context: list = field(default_factory=list)  # characters sent to the model, per turn
 
     def end(self, status, review=None):
         self.status, self.review = status, review
@@ -34,12 +36,20 @@ def user(content):
     return {"role": "user", "content": content}
 
 
+def cap(text):
+    """The text, or its first MAX_OUTPUT characters and a note saying how much was cut."""
+    if len(text) <= MAX_OUTPUT:
+        return text
+    return f"{text[:MAX_OUTPUT]}\n[truncated: showing {MAX_OUTPUT} of {len(text)} characters]"
+
+
 def run(model, system, task, registry, max_turns=MAX_TURNS):
     """Run the loop to its end and return the record: status, review, counts and transcript."""
     result = Run([{"role": "system", "content": system}, user(task)])
     streak = 0
     while result.turns < max_turns:
         result.turns += 1
+        result.context.append(sum(len(m["content"]) for m in result.messages))
         reply = model(result.messages)
         result.messages.append({"role": "assistant", "content": reply})
         parsed = protocol.parse(reply, registry)
@@ -52,7 +62,7 @@ def run(model, system, task, registry, max_turns=MAX_TURNS):
                 answer = rejection.message()
             case protocol.ToolCall(name, args):
                 ok, content = registry.call(name, args)
-                answer = json.dumps({"type": "result", "name": name, "ok": ok, "content": content})
+                answer = json.dumps({"type": "result", "name": name, "ok": ok, "content": cap(content)})
             case protocol.Final(found):
                 if not (problems := review.errors(found)):
                     return result.end("done", found)
