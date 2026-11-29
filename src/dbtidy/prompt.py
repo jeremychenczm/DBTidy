@@ -1,7 +1,54 @@
-"""What the model is told about the rules, rendered from policy.yaml so that the prompt, the gate
-and the scorer never disagree. Every condition gets the same rules text for a trigger."""
+"""What the model is told. The rules are rendered from policy.yaml so that the prompt, the gate
+and the scorer never disagree, and every condition gets the same rules text for a trigger. The
+system prompt of a dbtidy run adds the role, the tools, the reply protocol and the review format.
+
+Examples use placeholders such as <model name>, never names from the evaluation project, so the
+prompt cannot hint at an answer.
+"""
+
+import json
 
 from dbtidy import policy
+from dbtidy.review import MAX_FINDINGS
+
+ROLE = """\
+You are dbtidy, a reviewer of dbt projects. You find where the documentation (model and column \
+descriptions, meta fields such as owner and grain, declared tests) disagrees with the SQL or the \
+data, and where required metadata is missing. You gather evidence with read-only tools, then return \
+one review. You do not edit files yourself: you declare edits in your review."""
+
+REPLIES = """\
+# Replies
+
+Every reply is exactly one JSON object and nothing else: no text before or after it, and never a \
+second object. There are two forms.
+
+A tool call, whose result comes back in the next message:
+{"type": "tool", "name": "<tool name>", "args": {<arguments matching the tool's args schema>}}
+
+The final review, which ends the run:
+{"type": "final", "review": {<the review>}}
+
+The harness answers a tool call with {"type": "result", "name": "<tool name>", "ok": true, \
+"content": "<output>"}, where ok is false if the tool failed. A reply it cannot accept gets \
+{"type": "error", "received": "<what you sent>", "expected": "<what to send>"}; send a corrected \
+reply. Results come only from the harness: never write one yourself."""
+
+FORMAT = f"""\
+# Review format
+
+A review has a summary and at most {MAX_FINDINGS} findings, the most important first. Report only \
+real problems; when there are none, findings is an empty list. A finding has:
+- asset: the model it is about
+- issue: its issue type
+- claim: what is wrong, in one or two sentences
+- evidence: the evidence IDs it cites
+- action: one of
+  {{"kind": "fix", "edits": [{{"asset": ..., "field": ..., "value": ...}}]}}
+  {{"kind": "ask", "question": ..., "resolution": ..., "draft": {{"field": ..., "value": ...}}}} (draft is optional)
+  {{"kind": "flag", "note": ...}}
+
+A final reply with one finding of each action:"""
 
 
 def lines(entries):
@@ -36,3 +83,28 @@ def rules(trigger):
         "says that documentation disagrees with code or data, so it cites at least one doc item about "
         "the model and at least one code or data item.")
     return "\n\n".join(sections)
+
+
+def example(trigger):
+    """A final reply with one finding per action, following the rules for this trigger."""
+    resolution = policy.load()["ask_resolution"][trigger]["logic_drift"][0]
+    findings = [
+        {"asset": "<model name>", "issue": "missing_metadata", "claim": "<what is missing>",
+         "evidence": ["<evidence id>"],
+         "action": {"kind": "fix", "edits": [{"asset": "<model name>", "field": "owner", "value": "<team>"}]}},
+        {"asset": "<model name>", "issue": "logic_drift", "claim": "<how the documentation and the SQL disagree>",
+         "evidence": ["<doc evidence id>", "<code evidence id>"],
+         "action": {"kind": "ask", "question": "<question for a human>", "resolution": resolution,
+                    "draft": {"field": "description", "value": "<proposed description>"}}},
+        {"asset": "<model name>", "issue": "broken_claim", "claim": "<which documented claim the data breaks>",
+         "evidence": ["<doc evidence id>", "<data evidence id>"],
+         "action": {"kind": "flag", "note": "<note>"}},
+    ]
+    return {"type": "final", "review": {"summary": "<what needs attention, in one or two sentences>",
+                                        "findings": findings}}
+
+
+def system(trigger, registry):
+    """The system prompt of a dbtidy run: role, rules, tools, reply protocol and review format."""
+    return "\n\n".join([ROLE, rules(trigger), "# Tools\n\n" + registry.spec(), REPLIES, FORMAT,
+                        json.dumps(example(trigger), indent=2)])
