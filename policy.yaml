@@ -19,8 +19,18 @@ resolutions:
   provide_docs: Ask a human to supply or approve missing documentation
   update_lifecycle: Ask to change lifecycle or canonical flags, e.g. deprecate the old or duplicate model
 
-# The right resolution for an `ask`, by trigger and issue type. In a review the code is the
-# thing under question; in an audit it is the approved state.
+# What each trigger means for whoever reads the code. In a review the code is the thing under
+# question; in an audit it is the approved state.
+triggers:
+  review: >-
+    A pull request is under review. Its code is not approved yet, so where the documentation
+    disagrees with it, either side may be wrong and a human decides.
+  audit: >-
+    Existing models are under audit. Their current SQL is approved: it runs in production and
+    the business relies on it. Where the documentation disagrees with it, the documentation has
+    usually fallen behind.
+
+# The right resolution for an `ask`, by trigger and issue type.
 ask_resolution:
   review:
     logic_drift: [decide_intent]
@@ -35,17 +45,42 @@ ask_resolution:
     lifecycle_drift: [update_lifecycle]
     missing_metadata: [provide_docs]
 
-# Declared edits, keyed by field. For each trigger: fix (allowed when verification passes),
-# ask (must be proposed as a question, never applied) or never. Fields not listed are never
-# editable: SQL, tests and deletions.
+# Declared edits, keyed by field. For each trigger: fix (applied when its check passes) or ask
+# (proposed as a question, never applied). `value` is what an edit's value holds; `check` is
+# what the gate verifies before it applies a fix. Fields not listed are never editable: SQL,
+# tests and deletions.
 edits:
-  owner: {review: fix, audit: fix}             # verified: equals the folder's declared owner
-  carry_over: {review: fix, audit: ask}        # verified: a pure rename (same logic, same data)
-  grain: {review: ask, audit: fix}             # verified: grouping keys match, uniqueness test passes
-  description: {review: ask, audit: ask}
-  column_description: {review: ask, audit: ask}
-  lifecycle: {review: ask, audit: ask}
-  canonical: {review: ask, audit: ask}
+  owner:
+    review: fix
+    audit: fix
+    value: The owning team
+    check: The value equals the owner the project declares for the model's folder
+  carry_over:
+    review: fix
+    audit: ask
+    value: The model's old name; its documentation and tests move to the new name
+    check: The model is a pure rename of the old one, with the same logic and the same data
+  grain:
+    review: ask
+    audit: fix
+    value: The list of key columns, one row per combination of their values
+    check: The SQL groups by exactly these columns, and a uniqueness test on them passes
+  description:
+    review: ask
+    audit: ask
+    value: The model's description
+  column_description:
+    review: ask
+    audit: ask
+    value: "The column's description; the edit's field is written column:<column name>"
+  lifecycle:
+    review: ask
+    audit: ask
+    value: active or deprecated
+  canonical:
+    review: ask
+    audit: ask
+    value: true if this is the model to use for its subject, otherwise false
 
 # Fields that state what an asset means. In a review, editing one on a logic-changed asset
 # without a human decision is a silent approval.
