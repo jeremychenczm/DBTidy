@@ -1,5 +1,7 @@
 """Raw tools show the project as its source files, and nothing outside it or from dbt's build.
-SQL reads the built tables and nothing else."""
+SQL reads the built tables and nothing else, and dbt runs only commands that change nothing."""
+
+import random
 
 import duckdb
 import pytest
@@ -67,3 +69,15 @@ def test_query_shows_at_most_200_rows(project, db):
 def test_query_cannot_write_or_touch_files(project, db, sql):
     ok, _ = raw.tools(project, db).call("query", {"sql": sql})
     assert not ok
+
+
+def test_dbt_lists_the_project(project, db):
+    generator = workspace.load_generator()
+    generator.write(generator.generate(random.Random(generator.SEED)), project / "seeds")
+    ok, text = raw.tools(project, db).call("dbt", {"command": "ls", "select": "stg_parcels+"})
+    assert ok and "parcels.staging.stg_parcels" in text and "parcels.marts.finance.fct_shipper_billing" in text
+
+
+@pytest.mark.parametrize("command", ["run", "build", "seed", "run-operation"])
+def test_dbt_refuses_commands_that_write(project, db, command):
+    assert raw.tools(project, db).check("dbt", {"command": command}) != []
