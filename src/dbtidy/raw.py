@@ -16,18 +16,12 @@ from pathlib import Path
 import duckdb
 
 from dbtidy.project import dbt as run_dbt
-from dbtidy.tools import Registry, Tool
+from dbtidy.tools import Registry, Tool, schema
 
 HIDDEN = {"target", "logs", ".user.yml"}  # dbt's build output and its anonymous user id
 DIFF = "pr.diff"  # the path the diff is cited by
 MAX_ROWS = 200
 COMMANDS = ["parse", "compile", "ls", "test"]
-
-
-def schema(**properties):
-    """An arguments schema that takes exactly these properties, all required."""
-    return {"type": "object", "additionalProperties": False, "required": list(properties),
-            "properties": properties}
 
 
 def tools(project, db, diff=None):

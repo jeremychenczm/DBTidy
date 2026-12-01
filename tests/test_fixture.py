@@ -17,10 +17,9 @@ REGISTRY = yaml.safe_load((ROOT / "eval" / "registry" / "claims.yml").read_text(
 
 
 @pytest.fixture(scope="module")
-def built(tmp_path_factory):
-    tmp = tmp_path_factory.mktemp("fixture")
-    result = workspace.build_base(tmp)
-    return result, workspace.manifest(tmp / "project"), tmp / workspace.DB, project.columns(tmp / "project")
+def built(base):
+    dest, result = base
+    return result, workspace.manifest(dest / "project"), dest / workspace.DB, project.columns(dest / "project")
 
 
 def models(manifest):

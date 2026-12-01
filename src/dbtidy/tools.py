@@ -20,6 +20,12 @@ class Tool:
     evidence: Callable[..., dict] | None = None  # {"kind", "asset"?, "path"?} of a result
 
 
+def schema(**properties):
+    """An arguments schema that takes exactly these properties, all required."""
+    return {"type": "object", "additionalProperties": False, "required": list(properties),
+            "properties": properties}
+
+
 class Registry:
     def __init__(self, tools):
         self.tools = {t.name: t for t in tools}
