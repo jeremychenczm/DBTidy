@@ -2,9 +2,9 @@
 # This is label material. It is never copied into an agent workspace.
 #
 # For each model: owner, grain, lifecycle and canonical flag (also in the YAML meta),
-# the WHERE filters per query scope (as extracted from compiled SQL), and the exact
-# description phrases that state each claim. Operators use this file to decide
-# whether a change contradicts a documented claim.
+# the WHERE filters per query scope (as the facts extract them from qualified
+# compiled SQL), and the exact description phrases that state each claim.
+# Operators use this file to decide whether a change contradicts a documented claim.
 
 models:
   stg_shippers:
@@ -90,7 +90,7 @@ models:
     lifecycle: active
     canonical: true
     filters:
-      latest: ["recency = 1"]
+      latest: ["ranked.recency = 1"]
     claims:
       grain: "One row per parcel that has at least one scan"
       attempt: "A delivery attempt is an out-for-delivery scan"
@@ -115,7 +115,7 @@ models:
     lifecycle: active
     canonical: true
     filters:
-      delivered: ["final_status IN ('delivered')"]
+      delivered: ["shipments.final_status IN ('delivered')"]
     claims:
       grain: "one row per promised date"
       filter: "Counts delivered shipments only"
@@ -128,7 +128,7 @@ models:
     lifecycle: active
     canonical: true
     filters:
-      attempted: ["attempt_count > 0"]
+      attempted: ["parcels.attempt_count > 0"]
     claims:
       grain: "one row per station and day of the first attempt"
       filter: "Counts parcels with at least one delivery attempt"
@@ -139,7 +139,7 @@ models:
     lifecycle: active
     canonical: true
     filters:
-      driver_scans: ["NOT driver_id IS NULL"]
+      driver_scans: ["NOT scans.driver_id IS NULL"]
     claims:
       scope: "Daily workload per driver"
       grain: "one row per driver and work day"
@@ -161,7 +161,7 @@ models:
     lifecycle: active
     canonical: true
     filters:
-      billable: ["final_status IN ('delivered', 'in_transit', 'returned_to_shipper')"]
+      billable: ["shipments.final_status IN ('delivered', 'in_transit', 'returned_to_shipper')"]
     claims:
       grain: "one row per shipper and label month"
       billed: "Bills delivered, in-transit and returned shipments"

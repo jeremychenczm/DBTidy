@@ -8,7 +8,7 @@ import pytest
 import yaml
 
 from dbtidy import project
-from dbtidy.facts import filters
+from dbtidy.facts import facts
 from eval import workspace
 
 ROOT = Path(__file__).parent.parent
@@ -52,9 +52,11 @@ def test_meta_matches_registry_and_folder_owner(built):
         assert meta["owner"] == folder_owner(node["original_file_path"]), name
 
 
-def test_filters_match_compiled_sql(built):
-    for name, node in models(built[1]).items():
-        assert filters(node["compiled_code"]) == REGISTRY[name]["filters"], name
+def test_facts_find_the_registered_filters(built):
+    _, manifest, _, columns = built
+    for name, node in models(manifest).items():
+        found = facts(node["compiled_code"], columns)
+        assert {scope: f["filters"] for scope, f in found.items() if f["filters"]} == REGISTRY[name]["filters"], name
 
 
 def test_claim_phrases_appear_in_descriptions(built):

@@ -1,12 +1,11 @@
-"""Toolchain smoke test: dbt builds on DuckDB, and SQLGlot finds a filter inside a CTE."""
+"""Toolchain smoke test: dbt builds on DuckDB and compiles SQL that SQLGlot can parse."""
 
 import os
 import subprocess
 from pathlib import Path
 
 import duckdb
-
-from dbtidy.facts import filters
+import sqlglot
 
 SMOKE = Path(__file__).parent / "smoke"
 
@@ -30,7 +29,7 @@ def build(tmp_path):
     return result, db, target
 
 
-def test_dbt_build_and_filter_extraction(tmp_path):
+def test_dbt_builds_and_compiles(tmp_path):
     result, db, target = build(tmp_path)
     assert result.returncode == 0, result.stdout[-2000:]
 
@@ -39,8 +38,5 @@ def test_dbt_build_and_filter_extraction(tmp_path):
     assert rows == [("2026-03-01", 100), ("2026-03-02", 25), ("2026-03-03", 80)]
 
     compiled = next(target.glob("compiled/**/daily_charges.sql")).read_text(encoding="utf-8")
-    assert filters(compiled) == {"billable": ["status IN ('delivered', 'returned')"]}
-
-
-def test_filters_without_ctes():
-    assert filters("select * from t where a > 1") == {"main": ["a > 1"]}
+    where = sqlglot.parse_one(compiled, read="duckdb").find(sqlglot.exp.Where)
+    assert where.this.sql(dialect="duckdb") == "status IN ('delivered', 'returned')"
