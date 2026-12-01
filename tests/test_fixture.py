@@ -7,6 +7,7 @@ import duckdb
 import pytest
 import yaml
 
+from dbtidy import project
 from dbtidy.facts import filters
 from eval import workspace
 
@@ -19,7 +20,7 @@ REGISTRY = yaml.safe_load((ROOT / "eval" / "registry" / "claims.yml").read_text(
 def built(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("fixture")
     result = workspace.build_base(tmp)
-    return result, workspace.manifest(tmp / "project"), tmp / workspace.DB
+    return result, workspace.manifest(tmp / "project"), tmp / workspace.DB, project.columns(tmp / "project")
 
 
 def models(manifest):
@@ -34,7 +35,7 @@ def folder_owner(path):
 
 
 def test_build_passes(built):
-    result, _, _ = built
+    result = built[0]
     assert result.returncode == 0, result.stdout[-3000:]
     assert "WARN=0" in result.stdout
 
@@ -63,7 +64,7 @@ def test_claim_phrases_appear_in_descriptions(built):
 
 
 def test_every_grain_has_a_uniqueness_test(built):
-    _, manifest, _ = built
+    manifest = built[1]
     covered = set()
     for node in manifest["nodes"].values():
         meta = node.get("test_metadata") or {}
@@ -76,12 +77,22 @@ def test_every_grain_has_a_uniqueness_test(built):
 
 
 def test_every_output_column_is_documented(built):
-    _, manifest, db = built
+    _, manifest, db, _ = built
     with duckdb.connect(str(db), read_only=True) as con:
         for name, node in models(manifest).items():
             actual = {row[0] for row in con.execute(f"describe {name}").fetchall()}
             documented = {c for c, spec in node["columns"].items() if spec.get("description")}
             assert actual == documented, name
+
+
+def test_catalog_has_every_relation_with_its_column_types(built):
+    _, _, db, columns = built
+    with duckdb.connect(str(db), read_only=True) as con:
+        rows = con.execute("select table_name, column_name, data_type from information_schema.columns").fetchall()
+    tables = {}
+    for table, column, kind in rows:
+        tables.setdefault(table, {})[column] = kind
+    assert columns == {"parcels": {"main": tables}}
 
 
 def test_generator_is_deterministic():

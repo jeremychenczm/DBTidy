@@ -1,0 +1,44 @@
+"""A dbt project on disk: run dbt on it, and read the artifacts a build leaves under target/.
+
+dbt runs in a subprocess, because dbt run in-process keeps the DuckDB file locked, and it gets
+absolute paths, because a relative --target-path resolves against the project.
+"""
+
+import json
+import os
+import subprocess
+from pathlib import Path
+
+
+def dbt(args, project, db):
+    """Run a dbt command, such as ["test", "--select", "x"], on the project and its database."""
+    project = Path(project).resolve()
+    return subprocess.run(
+        ["dbt", "--no-use-colors", *args, "--project-dir", str(project), "--profiles-dir", str(project),
+         "--target-path", str(project / "target"), "--log-path", str(project / "logs")],
+        env={**os.environ, "DBTIDY_DB": str(db)}, capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+
+def describe(project, db):
+    """Write target/catalog.json, the columns and types of every built relation. It reads the
+    database only: --no-compile keeps the build's manifest as it is."""
+    return dbt(["docs", "generate", "--no-compile"], project, db)
+
+
+def artifact(project, name):
+    return json.loads((Path(project) / "target" / name).read_text(encoding="utf-8"))
+
+
+def manifest(project):
+    return artifact(project, "manifest.json")
+
+
+def columns(project):
+    """Each built relation's column types from catalog.json, shaped as SQLGlot's schema:
+    {database: {schema: {relation: {column: type}}}}."""
+    found, catalog = {}, artifact(project, "catalog.json")
+    for entry in [*catalog["nodes"].values(), *catalog["sources"].values()]:
+        meta = entry["metadata"]
+        found.setdefault(meta["database"], {}).setdefault(meta["schema"], {})[meta["name"]] = {
+            name: column["type"] for name, column in entry["columns"].items()}
+    return found

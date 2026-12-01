@@ -11,12 +11,11 @@ A finding cites the files it read, and the diff, by path.
 
 import csv
 import io
-import os
-import subprocess
 from pathlib import Path
 
 import duckdb
 
+from dbtidy.project import dbt as run_dbt
 from dbtidy.tools import Registry, Tool
 
 HIDDEN = {"target", "logs", ".user.yml"}  # dbt's build output and its anonymous user id
@@ -60,10 +59,7 @@ def tools(project, db, diff=None):
         return out.getvalue() + (f"[showing the first {MAX_ROWS} rows]" if len(rows) > MAX_ROWS else "")
 
     def dbt(command, select=None):
-        argv = ["dbt", "--no-use-colors", command, "--project-dir", str(project), "--profiles-dir", str(project),
-                "--target-path", str(project / "target"), "--log-path", str(project / "logs")]
-        result = subprocess.run(argv + (["--select", select] if select else []), capture_output=True, text=True,
-                                encoding="utf-8", errors="replace", env={**os.environ, "DBTIDY_DB": str(db)})
+        result = run_dbt([command, *(["--select", select] if select else [])], project, db)
         return result.stdout + result.stderr
 
     found = [

@@ -2,14 +2,13 @@
 
 import hashlib
 import importlib.util
-import json
-import os
 import random
 import shutil
-import subprocess
 from pathlib import Path
 
 import duckdb
+
+from dbtidy.project import artifact, dbt, describe, manifest
 
 ROOT = Path(__file__).parent.parent
 FIXTURE = ROOT / "eval" / "fixture"
@@ -62,21 +61,16 @@ def apply(project, edits):
             path.write_text(text.replace(edit["replace"], edit["with"]), encoding="utf-8", newline="")
 
 
-def dbt(command, project, db):
-    project = Path(project).resolve()  # dbt resolves a relative --target-path against the project
-    return subprocess.run(
-        ["dbt", *command, "--project-dir", str(project), "--profiles-dir", str(project),
-         "--target-path", str(project / "target"), "--log-path", str(project / "logs")],
-        env={**os.environ, "DBTIDY_DB": str(db)}, capture_output=True, text=True, encoding="utf-8", errors="replace")
-
-
 def build_base(dest):
-    """Copy the fixture to dest/project, generate its seeds and run dbt build into dest/parcels.duckdb."""
+    """Copy the fixture to dest/project, generate its seeds, run dbt build into dest/parcels.duckdb
+    and write catalog.json. Returns the build's result."""
     project = dest / "project"
     copy_fixture(project)
     generator = load_generator()
     generator.write(generator.generate(random.Random(generator.SEED)), project / "seeds")
-    return dbt(["build"], project, dest / DB)
+    result = dbt(["build"], project, dest / DB)
+    describe(project, dest / DB)
+    return result
 
 
 def cached_base():
@@ -92,16 +86,12 @@ def cached_base():
     return base
 
 
-def manifest(project):
-    return json.loads((project / "target" / "manifest.json").read_text(encoding="utf-8"))
-
-
 def models(project):
     return {n["name"] for n in manifest(project)["nodes"].values() if n["resource_type"] == "model"}
 
 
 def failed_tests(project):
-    results = json.loads((project / "target" / "run_results.json").read_text(encoding="utf-8"))["results"]
+    results = artifact(project, "run_results.json")["results"]
     return {r["unique_id"].split(".")[2] for r in results
             if r["unique_id"].startswith("test.") and r["status"] in ("fail", "error")}
 
@@ -110,7 +100,8 @@ def materialize(base, edits, dest):
     """Head of an episode: the base project and database copied to dest, edits applied, rebuilt.
 
     Returns the dbt run result and the set of failing tests (empty when the run failed).
-    Relations that no longer belong to the project (a renamed model's old table) are dropped.
+    Relations that no longer belong to the project (a renamed model's old table) are dropped,
+    and then catalog.json is written.
     """
     project, db = dest / "project", dest / DB
     shutil.copytree(base / "project", project, ignore=shutil.ignore_patterns("target", "logs"))
@@ -127,6 +118,7 @@ def materialize(base, edits, dest):
                 "select table_name, table_type from information_schema.tables where table_schema = 'main'").fetchall():
             if name not in keep:
                 con.execute(f'drop {"view" if kind == "VIEW" else "table"} "{name}"')
+    describe(project, db)
     return run, failed
 
 
