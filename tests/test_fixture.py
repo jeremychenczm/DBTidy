@@ -95,6 +95,15 @@ def test_catalog_has_every_relation_with_its_column_types(built):
     assert columns == {"parcels": {"main": tables}}
 
 
+def test_the_catalog_build_compiles_every_model_after_a_test_run(built):
+    """A head build runs dbt test last, which rewrites the manifest without the models' SQL."""
+    _, _, db, _ = built
+    path = db.parent / "project"
+    workspace.dbt(["test"], path, db)
+    project.describe(path, db)
+    assert all(node.get("compiled_code") for node in models(workspace.manifest(path)).values())
+
+
 def test_generator_is_deterministic():
     generator = workspace.load_generator()
     first = generator.generate(random.Random(generator.SEED))

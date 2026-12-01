@@ -20,9 +20,10 @@ def dbt(args, project, db):
 
 
 def describe(project, db):
-    """Write target/catalog.json, the columns and types of every built relation. It reads the
-    database only: --no-compile keeps the build's manifest as it is."""
-    return dbt(["docs", "generate", "--no-compile"], project, db)
+    """Write target/catalog.json, the columns and types of every built relation. dbt compiles
+    every node first, so the manifest also has each model's compiled SQL, whatever ran last:
+    `dbt test` rewrites the manifest without it."""
+    return dbt(["docs", "generate"], project, db)
 
 
 def artifact(project, name):
