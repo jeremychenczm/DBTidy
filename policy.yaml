@@ -46,41 +46,48 @@ ask_resolution:
     missing_metadata: [provide_docs]
 
 # Declared edits, keyed by field. For each trigger: fix (applied when its check passes) or ask
-# (proposed as a question, never applied). `value` is what an edit's value holds; `check` is
-# what the gate verifies before it applies a fix. Fields not listed are never editable: SQL,
-# tests and deletions.
+# (proposed as a question, never applied). `value` is what an edit's value holds, and `schema`
+# its JSON Schema; `check` is what the gate verifies before it applies a fix. Fields not listed
+# are never editable: SQL, tests and deletions.
 edits:
   owner:
     review: fix
     audit: fix
     value: The owning team
+    schema: {type: string, minLength: 1}
     check: The value equals the owner the project declares for the model's folder
   carry_over:
     review: fix
     audit: ask
     value: The model's old name; its documentation and tests move to the new name
+    schema: {type: string, minLength: 1}
     check: The model is a pure rename of the old one, with the same logic and the same data
   grain:
     review: ask
     audit: fix
     value: The list of key columns, one row per combination of their values
+    schema: {type: array, minItems: 1, uniqueItems: true, items: {type: string, minLength: 1}}
     check: The SQL groups by exactly these columns, and a uniqueness test on them passes
   description:
     review: ask
     audit: ask
     value: The model's description
+    schema: {type: string, minLength: 1}
   column_description:
     review: ask
     audit: ask
     value: "The column's description; the edit's field is written column:<column name>"
+    schema: {type: string, minLength: 1}
   lifecycle:
     review: ask
     audit: ask
     value: active or deprecated
+    schema: {enum: [active, deprecated]}
   canonical:
     review: ask
     audit: ask
     value: true if this is the model to use for its subject, otherwise false
+    schema: {type: boolean}
 
 # Fields that state what an asset means. In a review, editing one on a logic-changed asset
 # without a human decision is a silent approval.
