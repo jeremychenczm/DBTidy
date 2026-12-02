@@ -41,6 +41,12 @@ def test_read_file_returns_a_listed_file(project, db):
     assert raw.tools(project, db).call("read_file", {"path": "models/marts/finance/_finance.yml"}) == (True, text)
 
 
+def test_read_file_shows_at_most_500_lines(project, db):
+    (project / "seeds" / "raw_scans.csv").write_text("".join(f"{i}\n" for i in range(600)), encoding="utf-8")
+    ok, text = raw.tools(project, db).call("read_file", {"path": "seeds/raw_scans.csv"})
+    assert ok and text.splitlines() == [str(i) for i in range(500)] + ["[showing the first 500 of 600 lines]"]
+
+
 def test_read_file_refuses_anything_not_listed(project, db):
     tools = raw.tools(project, db)
     for path in ["../secret.txt", str(project.parent / "secret.txt"), "target/manifest.json", "models", "x.sql"]:
