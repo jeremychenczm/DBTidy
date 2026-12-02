@@ -1,5 +1,6 @@
 """Executors apply a review's declared edits to a copy of the project: fields go into the catalog
-overrides, a carry_over moves a model's YAML docs to its new name."""
+overrides, a carry_over moves a model's YAML docs to its new name. The gate writes only what
+policy permits, the citations support and its check passes, and only a pure rename carries over."""
 
 import shutil
 
@@ -8,6 +9,7 @@ import pytest
 import yaml
 
 from dbtidy import executors, interface
+from dbtidy.project import LIVE, artifact
 from eval import workspace
 
 RENAME = [{"file": "models/marts/operations/dim_facilities.sql", "rename_to": "models/marts/operations/dim_sites.sql"}]
@@ -127,3 +129,59 @@ def test_policy_and_citations_rule_edits_out_before_they_are_written(built):
     assert gate(built, finding("grain_drift", ["docs:2", "facts:1"], ("fct_driver_daily", "grain", ["driver_id"]))) == [
         "the citations for fct_driver_daily lack a doc item about it and a code or data item"]
     assert (built[0] / interface.OVERRIDES).read_text(encoding="utf-8") == before
+
+
+OPERATIONS, SHIPPERS = "models/marts/operations/", "models/marts/shippers/"
+RENAMES = [  # a pure rename, a rename that changes the SQL, and one whose upstream data changed
+    {"file": OPERATIONS + "dim_facilities.sql", "rename_to": OPERATIONS + "dim_sites.sql"},
+    {"file": OPERATIONS + "fct_driver_daily.sql", "replace": "when scan_code = 'delivered' then",
+     "with": "when scan_code in ('delivered', 'delivery_exception') then"},
+    {"file": OPERATIONS + "fct_driver_daily.sql", "rename_to": OPERATIONS + "fct_driver_days.sql"},
+    {"file": "models/staging/stg_shippers.sql", "replace": "        home_state\n",
+     "with": "        lower(home_state) as home_state\n"},
+    {"file": SHIPPERS + "dim_shippers.sql", "rename_to": SHIPPERS + "dim_accounts.sql"},
+]
+BRIEF = {"brief:1": {"kind": "brief", "asset": None, "path": None}}
+
+
+@pytest.fixture(scope="module")
+def renames(base, tmp_path_factory):
+    """The head of RENAMES, built, with the old models' YAML docs left behind."""
+    dest = tmp_path_factory.mktemp("renames")
+    run, _ = workspace.materialize(base[0], RENAMES, dest)
+    assert run.returncode == 0, run.stdout[-2000:]
+    return dest
+
+
+def carry(base, renames, tmp_path, old, new):
+    """The gate's outcome of carrying old's docs over to new, on a copy of the RENAMES head."""
+    shutil.copytree(renames / "project", tmp_path / "head", ignore=shutil.ignore_patterns("logs"))
+    plan = finding("lifecycle_drift", ["brief:1"], (new, "carry_over", old))
+    [found] = executors.gate(plan, tmp_path / "head", renames / workspace.DB, "review", BRIEF,
+                             base=base[0] / "project", base_db=base[0] / workspace.DB)
+    return found["reason"], tmp_path / "head"
+
+
+def schema_docs(root):
+    return {p.relative_to(root): p.read_text(encoding="utf-8") for p in (root / "models").rglob("*.yml")}
+
+
+def test_a_pure_rename_carries_its_docs_and_tests_over(base, renames, tmp_path):
+    reason, head = carry(base, renames, tmp_path, "dim_facilities", "dim_sites")
+    assert reason is None
+    docs = yaml.safe_load((head / OPERATIONS / "_operations.yml").read_text(encoding="utf-8"))
+    assert "dim_sites" in [m["name"] for m in docs["models"]]
+    tested = artifact(head, "run_results.json", LIVE)["results"]  # the gate's dbt test after the move
+    assert tested and all("dim_sites" in r["unique_id"] and r["status"] == "pass" for r in tested)
+
+
+@pytest.mark.parametrize("old, new, expected", [
+    ("fct_driver_daily", "fct_driver_days",
+     "the compiled SQL of fct_driver_days differs from that of fct_driver_daily"),
+    ("dim_shippers", "dim_accounts", "600 rows are in only one of dim_shippers at the base and dim_accounts"),
+    ("stg_drivers", "dim_sites", "'dim_sites' does not replace 'stg_drivers': it must be new, and 'stg_drivers' gone"),
+])
+def test_anything_but_a_pure_rename_is_asked(base, renames, tmp_path, old, new, expected):
+    reason, head = carry(base, renames, tmp_path, old, new)
+    assert reason == expected
+    assert schema_docs(head) == schema_docs(renames / "project")
