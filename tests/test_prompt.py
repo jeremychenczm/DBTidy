@@ -46,6 +46,18 @@ def test_only_a_review_forbids_changing_meaning_without_a_decision():
 
 
 @pytest.mark.parametrize("trigger", TRIGGERS)
+def test_evidence_is_cited_by_id_or_by_the_path_of_a_file_read(trigger):
+    evidence = prompt.rules(trigger).split("## Evidence", 1)[1]
+    assert "evidence IDs" in evidence and "paths of the project files you read" in evidence
+    assert "a YAML file is documentation, a SQL file is code" in evidence
+
+
+def test_the_task_names_what_is_under_review():
+    assert prompt.task("review") == "A pull request is open against this dbt project. Review it."
+    assert prompt.task("audit", ["a", "b"]) == "Audit these models of this dbt project: a, b."
+
+
+@pytest.mark.parametrize("trigger", TRIGGERS)
 def test_the_system_prompt_holds_the_rules_the_tools_and_the_example(trigger):
     text = prompt.system(trigger, TOOLS)
     assert prompt.rules(trigger) in text and TOOLS.spec() in text

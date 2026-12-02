@@ -18,6 +18,7 @@ class Tool:
     args: dict
     run: Callable[..., str]
     evidence: Callable[..., dict] | None = None  # {"kind", "asset"?, "path"?} of a result
+    limit: int | None = None  # characters of a result the model sees; None: the harness default
 
 
 def schema(**properties):

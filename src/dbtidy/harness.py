@@ -40,11 +40,11 @@ def user(content):
     return {"role": "user", "content": content}
 
 
-def cap(text):
-    """The text, or its first MAX_OUTPUT characters and a note saying how much was cut."""
-    if len(text) <= MAX_OUTPUT:
+def cap(text, limit=MAX_OUTPUT):
+    """The text, or its first limit characters and a note saying how much was cut."""
+    if len(text) <= limit:
         return text
-    return f"{text[:MAX_OUTPUT]}\n[truncated: showing {MAX_OUTPUT} of {len(text)} characters]"
+    return f"{text[:limit]}\n[truncated: showing {limit} of {len(text)} characters]"
 
 
 def run(model, system, task, registry, workspace, max_turns=MAX_TURNS):
@@ -69,10 +69,10 @@ def run(model, system, task, registry, workspace, max_turns=MAX_TURNS):
             case protocol.ToolCall(name, args):
                 ok, content = registry.call(name, args)
                 content = log.redact(content)
-                describe = registry.tools[name].evidence
-                evidence_id = log.add(content=content, **describe(**args)) if ok and describe else None
+                tool = registry.tools[name]
+                evidence_id = log.add(content=content, **tool.evidence(**args)) if ok and tool.evidence else None
                 answer = json.dumps({"type": "result", "name": name, "ok": ok, "evidence_id": evidence_id,
-                                     "content": cap(content)})
+                                     "content": cap(content, tool.limit or MAX_OUTPUT)})
             case protocol.Final(found):
                 if not (problems := review.errors(found)):
                     return result.end("done", found)

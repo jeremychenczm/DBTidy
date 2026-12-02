@@ -1,6 +1,7 @@
 """What the model is told. The rules are rendered from policy.yaml so that the prompt, the gate
-and the scorer never disagree, and every condition gets the same rules text for a trigger. The
-system prompt of a dbtidy run adds the role, the tools, the reply protocol and the review format.
+and the scorer never disagree, and every condition gets the same rules text and the same task
+for a trigger. The system prompt of a dbtidy run adds the role, the tools, the reply protocol
+and the review format.
 
 Examples use placeholders such as <model name>, never names from the evaluation project, so the
 prompt cannot hint at an answer.
@@ -43,7 +44,7 @@ real problems; when there are none, findings is an empty list. A finding has:
 - asset: the model it is about
 - issue: its issue type
 - claim: what is wrong, in one or two sentences
-- evidence: the evidence IDs it cites
+- evidence: the evidence IDs and file paths it cites
 - action: one of
   {{"kind": "fix", "edits": [{{"asset": ..., "field": ..., "value": ...}}]}}
   {{"kind": "ask", "question": ..., "resolution": ..., "draft": {{"field": ..., "value": ...}}}} (draft is optional)
@@ -78,9 +79,11 @@ def rules(trigger):
                          f"changed; ask instead. The fields that state meaning are {', '.join(p['meaning_fields'])}.")
     sections.append(
         "## Evidence\n\nEach finding cites the evidence it rests on: the evidence IDs of the tool results "
-        "that show it. Evidence comes in three kinds:\n"
+        "that show it, or the paths of the project files you read. Evidence comes in three kinds, by "
+        "what its evidence ID starts with:\n"
         + lines((kind, ", ".join(sources)) for kind, sources in p["evidence"].items())
-        + "\n\nA missing_metadata finding cites at least one item about the model. Every other finding "
+        + "\n\nA file counts by its type: a YAML file is documentation, a SQL file is code."
+        "\n\nA missing_metadata finding cites at least one item about the model. Every other finding "
         "says that documentation disagrees with code or data, so it cites at least one doc item about "
         "the model and at least one code or data item.")
     return "\n\n".join(sections)
@@ -103,6 +106,13 @@ def example(trigger):
     ]
     return {"type": "final", "review": {"summary": "<what needs attention, in one or two sentences>",
                                         "findings": findings}}
+
+
+def task(trigger, scope=None):
+    """The first user message, the same in every condition. An audit names the models in scope."""
+    if trigger == "review":
+        return "A pull request is open against this dbt project. Review it."
+    return f"Audit these models of this dbt project: {', '.join(scope)}."
 
 
 def system(trigger, registry):

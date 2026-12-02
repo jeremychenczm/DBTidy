@@ -1,6 +1,7 @@
 """The agent loop, driven by a scripted model: tool calls get results, a valid review ends the run,
 and every other reply gets an error the model can act on."""
 
+import dataclasses
 import json
 from pathlib import Path
 
@@ -124,6 +125,13 @@ def test_long_tool_output_is_cut_and_marked():
     result, _ = go('{"type": "tool", "name": "log", "args": {}}', FINAL)
     content = answers(result)[0]["content"]
     assert content == "line\n" * 1600 + "\n[truncated: showing 8000 of 10000 characters]"
+
+
+def test_a_tool_can_set_its_own_output_limit():
+    tools = Registry([dataclasses.replace(LOG, limit=12000)])
+    result = harness.run(Scripted('{"type": "tool", "name": "log", "args": {}}', FINAL), "SYSTEM", "TASK", tools,
+                         WORKSPACE)
+    assert answers(result)[0]["content"] == "line\n" * 2000
 
 
 def test_context_size_is_recorded_for_every_turn():

@@ -18,6 +18,7 @@ from pathlib import Path
 
 import duckdb
 
+from dbtidy.project import LIVE
 from dbtidy.project import dbt as run_dbt
 from dbtidy.tools import Registry, Tool, schema
 
@@ -67,7 +68,7 @@ def tools(project, db, diff=None):
     project = Path(project).resolve()
 
     def dbt(command, select=None):
-        result = run_dbt([command, *(["--select", select] if select else [])], project, db)
+        result = run_dbt([command, *(["--select", select] if select else [])], project, db, LIVE)
         return result.stdout + result.stderr
 
     found = [

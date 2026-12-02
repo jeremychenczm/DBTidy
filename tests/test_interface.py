@@ -20,6 +20,25 @@ def tools(base):
     return interface.tools(base[0] / "project", base[0] / workspace.DB)
 
 
+EDITS = [  # a pull request: a logic change, a docs change, an override, and a renamed leaf model
+    {"file": "models/intermediate/int_shipments.sql",
+     "replace": "rates.base_rate + rates.per_lb_rate", "with": "rates.base_rate * 2 + rates.per_lb_rate"},
+    {"file": "models/staging/_staging.yml",
+     "replace": "Flat charge per shipment, in US dollars.", "with": "Service-level flat rate, in US dollars."},
+    {"file": "catalog/overrides.yml", "replace": "assets: {}", "with": "assets: {fct_shipper_billing: {owner: ops}}"},
+    {"file": "models/marts/operations/dim_facilities.sql", "rename_to": "models/marts/operations/dim_sites.sql"},
+]
+
+
+@pytest.fixture(scope="module")
+def pull_request(base, tmp_path_factory):
+    """A review of EDITS, after the head was built: (interface, head directory)."""
+    dest = tmp_path_factory.mktemp("head")
+    run, _ = workspace.materialize(base[0], EDITS, dest)
+    assert run.returncode == 0, run.stdout[-2000:]
+    return interface.tools(dest / "project", dest / workspace.DB, base=base[0] / "project"), dest
+
+
 @pytest.fixture
 def review(base, tmp_path):
     """A review's interface, with a base where fct_shipper_billing did not round charges and
@@ -130,6 +149,48 @@ def test_run_tests_reports_each_test_with_its_model_and_status(base, tmp_path):
         == [("pass", 0)]
 
 
+def test_the_change_brief_shows_what_the_pull_request_changed(pull_request):
+    brief = yaml.safe_load(call(pull_request[0], "change_brief"))
+    assert list(brief["modified"]) == ["dim_sites", "int_shipments"]
+    assert brief["modified"]["int_shipments"] == {"facts": {"classified.measures.charge_amount": {
+        "base": "rates.base_rate + rates.per_lb_rate * parcel_rollup.billed_weight_lb",
+        "head": "rates.base_rate * 2 + rates.per_lb_rate * parcel_rollup.billed_weight_lb"}}}
+    new = brief["modified"]["dim_sites"]
+    assert new["new"] is True and new["facts"]["main"]["columns"] and new["docs"]["description"] == ""
+    assert brief["downstream"] == {m: {"hop": 1, "facts": "unchanged"}
+                                   for m in ["dim_shippers", "fct_daily_on_time", "fct_shipper_billing"]}
+    assert brief["removed"] == ["dim_facilities"]
+    assert brief["docs"] == {"stg_rate_card": {"columns.base_rate.description": {
+        "base": "Flat charge per shipment, in US dollars.", "head": "Service-level flat rate, in US dollars."}}}
+    assert brief["overrides"] == {"fct_shipper_billing": {"base": None, "head": {"owner": "ops"}}}
+
+
+def test_dbt_run_by_a_tool_leaves_the_build_artifacts_alone(pull_request):
+    tools, dest = pull_request
+    call(tools, "change_brief")
+    call(tools, "run_tests", asset="int_shipments")
+    assert "compiled_code" in project.manifest(dest / "project")["nodes"]["model.parcels.int_shipments"]
+
+
+def test_the_audit_brief_puts_claims_next_to_facts_and_test_results(base, tools):
+    brief = yaml.safe_load(call(tools, "audit_brief", models=["fct_shipper_billing", "stg_rate_card"]))
+    assert list(brief) == ["fct_shipper_billing", "stg_rate_card"]
+    billing = brief["fct_shipper_billing"]
+    assert billing["owner"] == "finance-analytics" and billing["grain"] == ["shipper_id", "billing_month"]
+    assert billing["facts"]["billable"]["filters"] == [
+        "shipments.final_status IN ('delivered', 'in_transit', 'returned_to_shipper')"]
+    assert {"column": None, "test": {"unique_combination": {"columns": ["shipper_id", "billing_month"]}},
+            "status": "pass", "failures": 0} in billing["tests"]
+    assert tools.call("audit_brief", {"models": ["fct_parcels"]}) == \
+        (False, "ValueError: no model 'fct_parcels' in the project")
+
+
+def test_each_trigger_has_its_own_brief(tools, pull_request):
+    assert "audit_brief" in tools.tools and "change_brief" not in tools.tools
+    assert "change_brief" in pull_request[0].tools and "audit_brief" not in pull_request[0].tools
+    assert tools.tools["audit_brief"].limit == pull_request[0].tools["change_brief"].limit == interface.BRIEF_LIMIT
+
+
 def test_query_and_read_file_work_as_the_raw_tools_do(tools):
     assert call(tools, "query", sql="select count(*) as shippers from dim_shippers") == "shippers\n300\n"
     assert call(tools, "read_file", path="dbt_project.yml").startswith("name: parcels")
@@ -159,5 +220,7 @@ def test_each_result_is_evidence_of_a_kind_the_policy_knows(tools):
     for name, (kind, group) in expected.items():
         assert tools.tools[name].evidence(**args) == {"kind": kind, "asset": "int_shipments"} and kind in kinds[group]
     assert tools.tools["query"].evidence(sql="select 1") == {"kind": "query"} and "query" in kinds["data"]
+    assert tools.tools["audit_brief"].evidence(models=["int_shipments"]) == {"kind": "brief"}
+    assert "brief" in kinds["doc"] and "brief" in kinds["code"]
     assert tools.tools["read_file"].evidence(path="models/../dbt_project.yml") == \
         {"kind": "file", "path": "dbt_project.yml"}
