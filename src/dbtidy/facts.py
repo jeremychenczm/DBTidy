@@ -25,6 +25,28 @@ def facts(sql, columns):
     return {**{cte.alias: scope(cte.this) for cte in tree.ctes}, "main": scope(tree)}
 
 
+def keys(sql, columns):
+    """The output columns a model's rows are grouped by, or None when its SQL does not show them.
+    They are traced down from the final select, through selects that read one CTE and pass its
+    columns on, to the GROUP BY that makes the rows; every grouping expression must reach the
+    output as a column."""
+    tree = qualify(sqlglot.parse_one(sql, read="duckdb"), schema=columns, dialect="duckdb", quote_identifiers=False)
+    ctes = {cte.alias: cte.this for cte in tree.ctes}
+    select, output = tree, {e.alias_or_name: e.alias_or_name for e in tree.expressions}  # column here: its output name
+    while isinstance(select, exp.Select) and not select.args.get("group"):
+        source = select.args["from_"].this
+        if select.args.get("joins") or not isinstance(source, exp.Table) or source.name not in ctes:
+            return None
+        output = {e.unalias().name: output[e.alias_or_name] for e in select.expressions
+                  if isinstance(e.unalias(), exp.Column) and e.alias_or_name in output}
+        select = ctes[source.name]
+    if not isinstance(select, exp.Select):
+        return None
+    projected = {e.unalias(): e.alias_or_name for e in select.expressions}
+    names = [output.get(projected.get(g)) for g in select.args["group"].expressions]
+    return None if None in names else names
+
+
 def scope(select):
     joins = select.args.get("joins") or []
     where, group = select.args.get("where"), select.args.get("group")

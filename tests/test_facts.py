@@ -1,7 +1,8 @@
 """Facts summarise compiled SQL per scope. Shorthand does not change them, a measure shows its
-expression, and the inside of a CASE or COALESCE stays hidden."""
+expression, and the inside of a CASE or COALESCE stays hidden. A model's grouping keys are traced
+to its output columns."""
 
-from dbtidy.facts import facts
+from dbtidy.facts import facts, keys
 
 COLUMNS = {"db": {"main": {
     "shipments": {"shipment_id": "INTEGER", "shipper_id": "INTEGER", "status": "VARCHAR", "weight": "DOUBLE"},
@@ -70,3 +71,18 @@ def test_sql_without_ctes_is_one_main_scope():
     assert facts("select * from db.main.rates where rate > 1", COLUMNS) == {
         "main": {"sources": ["rates"], "filters": ["rates.rate > 1"], "joins": [], "grouping": [], "measures": {},
                  "columns": ["shipment_id", "rate"]}}
+
+
+def test_grouping_keys_are_traced_to_the_output_columns():
+    assert keys(SQL, COLUMNS) == ["shipper_id"]
+    renamed = SQL.replace("select * from totals", "select shipper_id as shipper, charges from totals")
+    assert keys(renamed, COLUMNS) == ["shipper"]
+    by_expression = "select cast(weight as int) as w, count(*) as n from db.main.shipments group by cast(weight as int)"
+    assert keys(by_expression, COLUMNS) == ["w"]
+
+
+def test_grouping_keys_that_cannot_be_traced_are_none():
+    assert keys("select * from db.main.rates", COLUMNS) is None
+    assert keys(SQL.replace("select * from totals", "select charges from totals"), COLUMNS) is None
+    assert keys(SQL.replace("select * from totals", "select * from totals join db.main.rates on true"), COLUMNS) is None
+    assert keys("select status, count(*) as n from db.main.shipments group by status, shipper_id", COLUMNS) is None

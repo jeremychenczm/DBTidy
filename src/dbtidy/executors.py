@@ -1,7 +1,13 @@
 """Executors apply the edits a review declares. They run after the run, on a copy of its project,
 so one review can be executed three ways and the gate's effect needs no second model run:
 - permissive applies every declared edit, as an agent allowed to edit would;
+- gate applies an edit only when policy lets the trigger fix its field, its finding's citations
+  hold, and its check passes once it is written; any other edit becomes a question, and a
+  written edit that fails its check is reverted;
 - ask_only applies none: every edit becomes a question.
+
+The gate decides from the edit's field, never from the finding's issue label, and checks the
+edit against the project, never against the model's account of it.
 
 An edit writes one of two files. A field goes into catalog/overrides.yml, under the model, and a
 column description under its columns. A carry_over moves the old model's entry in the schema
@@ -12,12 +18,16 @@ where reason says why an edit was not applied.
 """
 
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
+import jsonschema
 import yaml
 
-from dbtidy import policy
-from dbtidy.interface import OVERRIDES
+from dbtidy import policy, raw
+from dbtidy.evidence import covers
+from dbtidy.facts import keys
+from dbtidy.interface import OVERRIDES, built, read_overrides
+from dbtidy.project import columns, manifest
 
 EDITS = policy.load()["edits"]
 
@@ -33,6 +43,27 @@ def permissive(review, project):
     return found
 
 
+def gate(review, project, db, trigger, evidence):
+    """evidence: the run's log, citation -> {"kind", "asset", "path"}."""
+    project = Path(project)
+    models = built(manifest(project))
+    found = []
+    for i, edit in declared(review):
+        reason = refusal(review["findings"][i], edit, trigger, models, evidence)
+        if reason is None:
+            saved = {path: path.read_bytes() for path in [project / OVERRIDES, *(project / "models").rglob("*.yml")]}
+            try:
+                apply(project, edit)
+                reason = verify(project, db, edit, models)
+            except ValueError as e:
+                reason = str(e)
+            if reason:
+                for path, data in saved.items():
+                    path.write_bytes(data)
+        found.append(outcome(i, edit, reason))
+    return found
+
+
 def ask_only(review):
     return [outcome(i, edit, "ask-only applies no edit") for i, edit in declared(review)]
 
@@ -45,6 +76,58 @@ def declared(review):
 
 def outcome(finding, edit, reason=None):
     return {"finding": finding, "edit": edit, "applied": reason is None, "reason": reason}
+
+
+def refusal(finding, edit, trigger, models, evidence):
+    """Why the gate will not write the edit: policy, an unknown model, or the citations; None if
+    it may."""
+    field, asset, cited = edit["field"], edit["asset"], finding["evidence"]
+    field = "column_description" if field.startswith("column:") else field
+    if EDITS[field][trigger] != "fix":
+        return f"policy: {field} is ask-only in {trigger}s"
+    if asset not in models:
+        return f"no model {asset!r} in the project"
+    if unseen := [c for c in cited if c not in evidence]:
+        return f"cites what the run did not observe: {', '.join(unseen)}"
+    drift = finding["issue"] != "missing_metadata"
+    if not covers(cited, evidence, [asset], drift):
+        needed = "a doc item about it and a code or data item" if drift else "a doc item about it or a fact"
+        return f"the citations for {asset} lack {needed}"
+    return None
+
+
+def verify(project, db, edit, models):
+    """Why the written edit fails its checks, or None: the overrides, read back as the catalog
+    reads them, must fit their schema, and the field's own check must pass."""
+    try:
+        jsonschema.validate({"assets": read_overrides(project)}, overrides_schema())
+    except jsonschema.ValidationError as e:
+        return f"the overrides break their schema: {e.message}"
+    node, value = models[edit["asset"]], edit["value"]
+    match edit["field"]:
+        case "owner":
+            declared = owner(project, node)
+            return None if value == declared else f"{value!r} is not {declared!r}, the owner declared for its folder"
+        case "grain":
+            traced = keys(node["compiled_code"], columns(project))
+            if traced is None:
+                return "the SQL does not show what its rows are grouped by"
+            if set(traced) != set(value):
+                return f"the SQL groups by {traced}, not by {value}"
+            key = ", ".join(f'"{c}"' for c in value)
+            with raw.connect(db) as con:
+                repeated = con.execute(f"select count(*) from (select {key} from {node['relation_name']} "
+                                       f"group by {key} having count(*) > 1)").fetchone()[0]
+            return f"{repeated} key values occur on more than one row" if repeated else None
+    return f"no check for {edit['field']}"
+
+
+def owner(project, node):
+    """The owner dbt_project.yml declares for the model's folder: the longest folder that holds it."""
+    folders = yaml.safe_load((project / "dbt_project.yml").read_text(encoding="utf-8"))["vars"]["folder_owners"]
+    folder = PurePosixPath(node["original_file_path"].replace("\\", "/")).parent.as_posix()
+    hits = [f for f in folders if folder == f"models/{f}" or folder.startswith(f"models/{f}/")]
+    return folders[max(hits, key=len)] if hits else None
 
 
 def apply(project, edit):
