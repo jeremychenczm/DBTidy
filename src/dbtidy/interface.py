@@ -22,7 +22,8 @@ import yaml
 from dbtidy import raw
 from dbtidy.briefs import changes, compact
 from dbtidy.facts import facts as extract
-from dbtidy.project import LIVE, artifact, dbt
+from dbtidy.project import HOPS, LIVE, artifact, dbt
+from dbtidy.project import modified as state_modified
 from dbtidy.project import columns as column_types
 from dbtidy.project import manifest as read_manifest
 from dbtidy.tools import Registry, Tool, schema
@@ -31,7 +32,6 @@ OVERRIDES = "catalog/overrides.yml"
 CATALOG = ["owner", "grain", "lifecycle", "canonical"]  # meta fields in the catalog
 LINEAGE = ("model.", "seed.", "source.")  # the nodes lineage shows; tests and the like are left out
 SAMPLE, SEED = 10_000, 0  # profile reads at most SAMPLE rows, a sample drawn with SEED
-BRIEF_HOPS = 2  # how far downstream of a modified model the change brief looks
 BRIEF_LIMIT = 16_000  # characters of a brief the model sees: an audit brief of seven models is about 13,000
 
 
@@ -125,11 +125,7 @@ def tools(project, db, base=None):
         return found
 
     def change_brief():
-        result = dbt(["ls", "--select", "state:modified", "--state", str(base / "target"), "--resource-type", "model",
-                      "--output", "name", "--quiet"], project, db, LIVE)
-        if result.returncode:
-            raise RuntimeError(result.stdout[-2000:])
-        modified = sorted(result.stdout.split())
+        modified = state_modified(project, db, base)
         old = sides["base"][0]
         old_documents, old_overrides = documented(read_manifest(base)), read_overrides(base)
 
@@ -138,7 +134,7 @@ def tools(project, db, base=None):
                 return {"new": True, "facts": compact(facts_at(asset, "head")), "docs": documents[asset]}
             return {"facts": changes(compact(facts_at(asset, "base")), compact(facts_at(asset, "head"))) or "unchanged"}
 
-        downstream = walk(manifest["child_map"], {current[m]["unique_id"] for m in modified}, BRIEF_HOPS)
+        downstream = walk(manifest["child_map"], {current[m]["unique_id"] for m in modified}, HOPS)
         return dump({
             "modified": {m: change(m) for m in modified},
             "downstream": {m: {"hop": hop, **change(m)} for hop, found in downstream.items()
@@ -197,7 +193,7 @@ def tools(project, db, base=None):
         found.insert(0, Tool(
             "change_brief", f"What the pull request changed. modified: the models dbt state comparison marks modified, "
                             f"with how their SQL facts changed (new models show their facts and docs); downstream: "
-                            f"the models up to {BRIEF_HOPS} hops downstream of them, with the same; removed: models "
+                            f"the models up to {HOPS} hops downstream of them, with the same; removed: models "
                             f"the pull request deleted; docs and overrides: the YAML docs, tests and catalog "
                             f"overrides it changed. A change shows the base and head values under its path.",
             schema(), change_brief, lambda: {"kind": "brief"}, BRIEF_LIMIT))
