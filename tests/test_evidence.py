@@ -1,9 +1,9 @@
 """The evidence log records what a run saw, under IDs that depend only on content, and keeps
-absolute paths away from the model."""
+absolute paths away from the model; a finding's citations count only for what the log holds."""
 
 from pathlib import Path
 
-from dbtidy.evidence import Log
+from dbtidy.evidence import Log, covers
 
 
 def test_an_item_gets_an_id_from_its_kind_and_content(tmp_path):
@@ -41,3 +41,23 @@ def test_paths_of_the_workspace_and_working_directory_are_redacted(tmp_path):
     assert redacted.startswith("Performance info: /workspace") and redacted.count("/workspace") == 3
     assert not [r for r in (tmp_path, Path.cwd()) if str(r).lower() in redacted.lower()
                 or r.as_posix().lower() in redacted.lower()]
+
+
+ITEMS = {"docs:1": {"kind": "docs", "asset": "a", "path": None},
+         "docs:2": {"kind": "docs", "asset": "b", "path": None},
+         "sql:1": {"kind": "sql", "asset": "a", "path": None},
+         "models/_a.yml": {"kind": "file", "asset": None, "path": "models/_a.yml"},
+         "models/a.sql": {"kind": "file", "asset": None, "path": "models/a.sql"}}
+
+
+def test_drift_needs_a_doc_item_about_the_asset_and_a_code_or_data_item():
+    assert covers(["docs:1", "sql:1"], ITEMS, ["a"], drift=True)
+    assert not covers(["docs:2", "sql:1"], ITEMS, ["a"], drift=True)
+    assert not covers(["docs:1", "sql:9"], ITEMS, ["a"], drift=True)
+    assert not covers(["docs:1"], ITEMS, ["a"], drift=True)
+    assert covers(["sql:1"], ITEMS, ["a"], drift=False)
+
+
+def test_a_file_read_counts_by_its_type():
+    assert covers(["models/_a.yml", "models/a.sql"], ITEMS, ["a"], drift=True)
+    assert not covers(["models/a.sql", "sql:1"], ITEMS, ["a"], drift=True)

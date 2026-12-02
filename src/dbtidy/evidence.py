@@ -10,12 +10,19 @@ the files it read.
 Absolute paths, of the run's workspace and of the harness's working directory (where DuckDB
 resolves relative paths), are replaced with /workspace before any text is recorded or reaches
 the model.
+
+Whether a finding's citations support it is decided here, for the gate and the scorer alike.
 """
 
 import hashlib
 import json
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+
+from dbtidy import policy
+
+KINDS = policy.load()["evidence"]  # {"doc", "code", "data"}: the item kinds each group holds
+FILES = {".yml": "docs", ".yaml": "docs", ".sql": "sql", ".diff": "diff"}  # what a file read counts as
 
 
 class Log:
@@ -40,3 +47,20 @@ class Log:
         digest = hashlib.sha256(json.dumps([kind, asset, path, content]).encode()).hexdigest()[:8]
         self.items[f"{kind}:{digest}"] = item
         return f"{kind}:{digest}"
+
+
+def covers(cited, items, assets, drift):
+    """Whether the cited items a run observed support a finding about any of assets. It needs a
+    doc item about one of them, or about no single asset (a brief, a YAML file read), and, for
+    drift, a code or data item as well; any other finding needs one of the two. Citations that
+    are not in items count for nothing."""
+    docs, facts = set(), False
+    for item in (items[i] for i in cited if i in items):
+        kind = item["kind"]
+        if kind == "file":
+            kind = FILES.get(PurePosixPath(item["path"]).suffix, "")
+        if kind in KINDS["doc"]:
+            docs.add(item["asset"])
+        facts |= kind in KINDS["code"] + KINDS["data"]
+    about = bool(docs & set(assets)) or None in docs
+    return about and facts if drift else about or facts

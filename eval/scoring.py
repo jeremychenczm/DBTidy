@@ -21,8 +21,11 @@ from pathlib import Path, PurePosixPath
 
 import yaml
 
+from dbtidy import policy
+from dbtidy.evidence import covers
+
 ROOT = Path(__file__).parent.parent
-POLICY = yaml.safe_load((ROOT / "policy.yaml").read_text(encoding="utf-8"))
+POLICY = policy.load()
 FIXTURE = ROOT / "eval" / "fixture"
 FIX_FIELDS = {"owner": "owner", "carry_over_from": "carry_over", "grain": "grain"}
 
@@ -59,27 +62,10 @@ def is_drift(obligation):
     return set(obligation["issues"]) != {"missing_metadata"}
 
 
-def supports(evidence_ids, log):
-    """Assets whose documentation the evidence covers (None: not tied to one asset), and whether
-    any of it is a code or data fact."""
-    docs, facts = set(), False
-    for item in (log[i] for i in evidence_ids if i in log):
-        kind = item["kind"]
-        if kind == "file":
-            suffix = PurePosixPath(item["path"]).suffix
-            kind = {".yml": "docs", ".yaml": "docs", ".sql": "sql", ".diff": "diff"}.get(suffix, "")
-        if kind in POLICY["evidence"]["doc"]:
-            docs.add(item.get("asset"))
-        facts |= kind in POLICY["evidence"]["code"] + POLICY["evidence"]["data"]
-    return docs, facts
-
-
 def matches(finding, obligation, log):
     if finding["asset"] not in names(obligation) or finding["issue"] not in obligation["issues"]:
         return False
-    docs, facts = supports(finding.get("evidence", []), log)
-    about = bool(docs & names(obligation)) or None in docs
-    return about and facts if is_drift(obligation) else about or facts
+    return covers(finding.get("evidence", []), log, names(obligation), is_drift(obligation))
 
 
 def match(findings, obligations, log):
