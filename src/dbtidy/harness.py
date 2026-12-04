@@ -1,6 +1,7 @@
 """The agent loop: send the conversation to the model, run the tool it calls, and repeat until it
 returns a valid review or the run reaches a limit: the turn limit, three rejected replies in a
-row, or a second invalid review after its one repair.
+row, a second invalid review after its one repair, or the spend cap, when the model refuses to
+make a paid call.
 
 The model is any callable that takes the message list and returns the reply text, so a scripted
 fake stands in for a real client in tests. Messages are {"role": ..., "content": ...} dicts; the
@@ -13,7 +14,7 @@ successful result of an evidence tool is recorded, with its evidence ID sent to 
 import json
 from dataclasses import dataclass, field
 
-from dbtidy import evidence, protocol, review
+from dbtidy import evidence, ledger, protocol, review
 
 MAX_TURNS = 16
 MAX_ERRORS = 3  # rejected replies in a row that end a run
@@ -23,7 +24,7 @@ MAX_OUTPUT = 8000  # characters of one tool output the model sees
 @dataclass
 class Run:
     messages: list
-    status: str = "running"  # then done, turn_limit, protocol_error or invalid_review
+    status: str = "running"  # then done, turn_limit, protocol_error, invalid_review or spend_cap
     review: dict | None = None
     turns: int = 0
     errors: int = 0  # replies the protocol rejected
@@ -56,7 +57,10 @@ def run(model, system, task, registry, workspace, max_turns=MAX_TURNS):
     while result.turns < limit:
         result.turns += 1
         result.context.append(sum(len(m["content"]) for m in result.messages))
-        reply = model(result.messages)
+        try:
+            reply = model(result.messages)
+        except ledger.SpendCap:
+            return result.end("spend_cap")
         result.messages.append({"role": "assistant", "content": reply})
         parsed = protocol.parse(reply, registry)
         streak = streak + 1 if isinstance(parsed, protocol.Rejection) else 0

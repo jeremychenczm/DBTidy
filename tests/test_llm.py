@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 from dbtidy import llm
-from dbtidy.ledger import Ledger
+from dbtidy.ledger import Ledger, SpendCap
 
 MESSAGES = [{"role": "system", "content": "SYSTEM"}, {"role": "user", "content": "TASK"}]
 USAGE = {"input": 1000, "cached": 200, "written": 300, "output": 100, "reasoning": 40}
@@ -33,8 +33,8 @@ def rows(ledger):
     return [json.loads(line) for line in ledger.path.read_text(encoding="utf-8").splitlines()]
 
 
-def model(tmp_path, client, sample=0):
-    ledger = Ledger(tmp_path / "ledger.jsonl")
+def model(tmp_path, client, sample=0, run_cap=1.0):
+    ledger = Ledger(tmp_path / "ledger.jsonl", 10.0, run_cap)
     return llm.Model("gpt-6-luna", "low", ledger, tmp_path / "cache", "run-1", "H-int", sample, client), ledger
 
 
@@ -70,3 +70,13 @@ def test_another_sample_of_the_same_request_is_a_new_call(tmp_path):
     model(tmp_path, Fake("FIRST"))[0](MESSAGES)
     client = Fake("SECOND")
     assert model(tmp_path, client, sample=1)[0](MESSAGES) == "SECOND" and len(client.requests) == 1
+
+
+def test_at_the_cap_a_new_call_is_refused_but_cached_replies_still_replay(tmp_path):
+    model(tmp_path, Fake("REPLY"), run_cap=0.0001)[0](MESSAGES)  # paid about $0.00014
+    client = Fake()
+    again, _ = model(tmp_path, client, run_cap=0.0001)
+    assert again(MESSAGES) == "REPLY"
+    with pytest.raises(SpendCap):
+        again(MESSAGES + [{"role": "user", "content": "MORE"}])
+    assert client.requests == []

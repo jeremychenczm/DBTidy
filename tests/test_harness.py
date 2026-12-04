@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from dbtidy import harness
+from dbtidy.ledger import SpendCap
 from dbtidy.tools import Registry, Tool
 
 DOCS_TEXT = {"fct_shipper_billing": "Bills delivered and returned shipments."}
@@ -138,6 +139,16 @@ def test_context_size_is_recorded_for_every_turn():
     result, model = go(CALL, FINAL)
     assert result.context == [sum(len(m["content"]) for m in seen) for seen in model.seen]
     assert result.context[0] == len("SYSTEM") + len("TASK") and result.context[1] > result.context[0]
+
+
+def test_the_run_stops_when_the_model_refuses_a_call_at_the_spend_cap():
+    def capped(messages):
+        if len(messages) > 2:
+            raise SpendCap("run run-1 has paid $1.0000 of its $1.0 cap")
+        return CALL
+
+    result = harness.run(capped, "SYSTEM", "TASK", TOOLS, WORKSPACE)
+    assert (result.status, result.review, len(result.messages)) == ("spend_cap", None, 4)
 
 
 def test_the_run_stops_at_the_turn_limit():

@@ -7,7 +7,8 @@ first requests are identical, and without it the second sample would replay the 
 
 Every call, cached or not, writes a ledger row with the reply's tokens, list-price cost and
 latency. A cache hit repeats the original reply's cost and latency, so cost and time can be read
-for any run, but the ledger counts it as paying nothing.
+for any run, but the ledger counts it as paying nothing. Only a call that is not cached is
+checked against the spend caps, so a batch at its cap can still replay what it has run.
 """
 
 import hashlib
@@ -49,6 +50,7 @@ class Model:
         if hit:
             reply = json.loads(path.read_text(encoding="utf-8"))
         else:
+            self.ledger.check(self.run)
             reply = self.send(request)
             path.write_text(json.dumps(reply), encoding="utf-8")
         self.ledger.add({"run": self.run, "condition": self.condition, "model": self.name, "effort": self.effort,
