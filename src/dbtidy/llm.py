@@ -41,6 +41,7 @@ class Model:
         self.run, self.condition = run, condition
         self.client = client or openai.OpenAI()
         self.cache.mkdir(parents=True, exist_ok=True)
+        self.rows = []  # this model's ledger rows, for the run record
 
     def __call__(self, messages):
         request = {"model": self.name, "reasoning": {"effort": self.effort}, "input": messages}
@@ -53,9 +54,11 @@ class Model:
             self.ledger.check(self.run)
             reply = self.send(request)
             path.write_text(json.dumps(reply), encoding="utf-8")
-        self.ledger.add({"run": self.run, "condition": self.condition, "model": self.name, "effort": self.effort,
-                         "sample": self.sample, "key": key, "hit": hit, "status": reply["status"], **reply["usage"],
-                         "cost": cost(self.name, reply["usage"]), "latency": reply["latency"]})
+        row = {"run": self.run, "condition": self.condition, "model": self.name, "effort": self.effort,
+               "sample": self.sample, "key": key, "hit": hit, "status": reply["status"], **reply["usage"],
+               "cost": cost(self.name, reply["usage"]), "latency": reply["latency"]}
+        self.ledger.add(row)
+        self.rows.append(row)
         return reply["text"]
 
     def send(self, request):
