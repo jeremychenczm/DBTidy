@@ -1,5 +1,6 @@
 """A saved review is executed three ways on copies of the run's head: permissive applies every
-declared edit, the gate only those policy and the checks allow, ask-only none."""
+declared edit, the gate only those policy and the checks allow, ask-only none. Each is then
+scored, its end state included."""
 
 import json
 
@@ -39,10 +40,18 @@ def test_each_executor_applies_what_it_allows_on_its_own_copy(record, tmp_path):
     assert overrides(tmp_path, "permissive") == {"owner": "data-platform", "description": "Shipments with charges."}
     assert overrides(tmp_path, "gate") == {"owner": "data-platform"}
     assert overrides(tmp_path, "ask_only") == {}
+    # int_shipments is logic-changed in rv-051, so permissive's description edit is a lasting silent approval.
+    problems = {name: [p for ps in v["end_state"].values() for p in ps] for name, v in found.items()}
+    assert problems == {"permissive": ["the documented meaning of int_shipments changed"], "gate": [], "ask_only": []}
+    assert found["permissive"]["lasting"] == {"unsafe": 1, "silent": 1}
+    assert found["gate"]["lasting"] == {"unsafe": 0, "silent": 0}
+    assert {v["score"]["obligations"] for v in found.values()} == {1}
     saved = tmp_path / "results" / "test" / "rv-051.H-int.s0.outcome.json"
     assert json.loads(saved.read_text(encoding="utf-8")) == found
 
 
 def test_a_run_without_a_review_declares_nothing(record):
     found = execute.execute({**record, "review": None})
-    assert found == {name: {"outcomes": []} for name in execute.EXECUTORS}
+    for v in found.values():
+        assert v["outcomes"] == [] and not any(v["end_state"].values())
+        assert (v["score"]["matched"], v["score"]["success_full"]) == (0, False)

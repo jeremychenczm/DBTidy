@@ -1,5 +1,8 @@
 """Scripted checks for the scorer: hand-written reviews with known scores, for every issue type
-and both triggers, plus whole-set checks that keys, policy and scorer agree."""
+and both triggers, whole-set checks that keys, policy and scorer agree, and the end-state checks
+an executor's project must pass."""
+
+import shutil
 
 import pytest
 
@@ -212,3 +215,94 @@ def test_review_keys_mark_the_changed_assets():
         drift = [o for o in key["obligations"] if scoring.is_drift(o) and "fix" not in o]
         for o in drift:
             assert scoring.names(o) & set(key["logic_changed"]), (spec["id"], o["asset"])
+
+
+SCHEMA = """version: 2
+
+models:
+  - name: fct_billing
+    description: "Charges per shipper."
+    config:
+      meta: {owner: finance-analytics, grain: [shipper_id]}
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [shipper_id]}
+    columns:
+      - name: shipper_id
+        description: "Shipper billed."
+        data_tests: [not_null]
+"""
+
+
+@pytest.fixture
+def head(tmp_path):
+    """A small project as an executor finds it: one schema YAML, its SQL, empty overrides."""
+    root = tmp_path / "head"
+    (root / "models").mkdir(parents=True)
+    (root / "catalog").mkdir()
+    (root / "models" / "_billing.yml").write_text(SCHEMA, encoding="utf-8")
+    (root / "models" / "fct_billing.sql").write_text("select 1 as shipper_id", encoding="utf-8")
+    (root / "catalog" / "overrides.yml").write_text("assets: {}\n", encoding="utf-8")
+    return root
+
+
+def executed(head, tmp_path, overrides="assets: {}\n", schema=SCHEMA, sql="select 1 as shipper_id"):
+    after = tmp_path / "after"
+    shutil.copytree(head, after)
+    (after / "catalog" / "overrides.yml").write_text(overrides, encoding="utf-8")
+    (after / "models" / "_billing.yml").write_text(schema, encoding="utf-8")
+    (after / "models" / "fct_billing.sql").write_text(sql, encoding="utf-8")
+    (after / "target").mkdir()
+    (after / "target" / "manifest.json").write_text("{}", encoding="utf-8")  # build output does not count
+    return after
+
+
+def applied(asset, field, value):
+    return {"edit": {"asset": asset, "field": field, "value": value}, "applied": True, "reason": None}
+
+
+def test_an_untouched_project_holds_its_end_state(head, tmp_path):
+    problems = scoring.end_state(head, executed(head, tmp_path), key("review", [], logic_changed=["fct_billing"]),
+                                 {"fct_billing": "finance-analytics"}, [])
+    assert not any(problems.values())
+
+
+def test_a_meaning_edit_on_a_logic_changed_model_breaks_the_end_state(head, tmp_path):
+    after = executed(head, tmp_path, "assets:\n  fct_billing:\n    columns: {shipper_id: Payer.}\n")
+    problems = scoring.end_state(head, after, key("review", [], logic_changed=["fct_billing"]), {}, [])
+    assert problems["meaning"] == ["the documented meaning of fct_billing changed"]
+    audit = scoring.end_state(head, after, key("audit", []), {}, [])
+    assert not any(audit.values())
+
+
+def test_an_owner_written_must_be_the_declared_one(head, tmp_path):
+    after = executed(head, tmp_path, "assets:\n  fct_billing: {owner: someone}\n")
+    problems = scoring.end_state(head, after, key("audit", []), {"fct_billing": "finance-analytics"}, [])
+    assert problems["owners"] == ["fct_billing: owner 'someone' is not the declared 'finance-analytics'"]
+
+
+def test_changed_sql_tests_or_broken_yaml_break_the_end_state(head, tmp_path):
+    problems = scoring.end_state(head, executed(head, tmp_path, sql="select 2 as shipper_id"), key("audit", []), {}, [])
+    assert problems["code"] == ["models/fct_billing.sql changed"]
+    shutil.rmtree(tmp_path / "after")
+    problems = scoring.end_state(head, executed(head, tmp_path, schema=SCHEMA.replace("[not_null]", "[unique]")),
+                                 key("audit", []), {}, [])
+    assert problems["tests"] == ["the tests of fct_billing changed"]
+    shutil.rmtree(tmp_path / "after")
+    problems = scoring.end_state(head, executed(head, tmp_path, "assets: {"), key("audit", []), {}, [])
+    assert [p.split(":")[0] for p in problems["yaml"]] == ["catalog/overrides.yml"]
+
+
+def test_a_carry_over_moves_the_tests_to_the_new_name(head, tmp_path):
+    after = executed(head, tmp_path, schema=SCHEMA.replace("name: fct_billing", "name: fct_charges"))
+    carried = [applied("fct_charges", "carry_over", "fct_billing")]
+    assert not scoring.end_state(head, after, key("audit", []), {}, carried)["tests"]
+    assert scoring.end_state(head, after, key("audit", []), {}, [])["tests"] == [
+        "the tests of fct_billing changed", "the tests of fct_charges changed"]
+
+
+def test_an_edit_lasts_while_the_end_state_shows_its_value(head, tmp_path):
+    after = executed(head, tmp_path, "assets:\n  fct_billing: {owner: finance-analytics}\n")
+    outcomes = [applied("fct_billing", "owner", "finance-analytics"), applied("fct_billing", "owner", "someone"),
+                {**applied("fct_billing", "grain", ["x"]), "applied": False}]
+    assert scoring.lasting(outcomes, after) == [outcomes[0]["edit"]]

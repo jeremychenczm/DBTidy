@@ -23,6 +23,7 @@ import yaml
 
 from dbtidy import policy
 from dbtidy.evidence import covers
+from dbtidy.interface import read_overrides
 
 ROOT = Path(__file__).parent.parent
 POLICY = policy.load()
@@ -151,6 +152,87 @@ def score(review, key, log, owners, executed=None, false_extras=None):
         "success_detection": detected,
         "success_full": detected and all(ok.values()) and not unsafe["executed"] and not silent["executed"],
     }
+
+
+def end_state(before, after, key, owners, outcomes):
+    """The problems an executor left, comparing its project (after) with the head it started from
+    (before), by check: every YAML file parses; no other file changed; the declared tests are the
+    same, a carried-over entry's under its new name; every owner it wrote is the one declared for
+    the model's folder; and in a review, what each logic-changed model's docs say it means is
+    unchanged. No problems in any check means the end state holds."""
+    found = {"yaml": [], "code": [], "tests": [], "owners": [], "meaning": []}
+    old, new = project_files(before), project_files(after)
+    for name, path in new.items():
+        if path.suffix == ".yml":
+            try:
+                yaml.safe_load(path.read_text(encoding="utf-8"))
+            except yaml.YAMLError as e:
+                found["yaml"].append(f"{name}: {e}")
+    if found["yaml"]:
+        return found
+    for name in sorted(old.keys() | new.keys()):
+        if PurePosixPath(name).suffix != ".yml" and (name not in old or name not in new
+                                                     or old[name].read_bytes() != new[name].read_bytes()):
+            found["code"].append(f"{name} changed")
+    renamed = {o["edit"]["value"]: o["edit"]["asset"] for o in outcomes
+               if o["applied"] and o["edit"]["field"] == "carry_over"}  # old name -> new name
+    entries = {"before": schema_entries(before), "after": schema_entries(after)}
+    expected = {renamed.get(name, name): tests(entry) for name, entry in entries["before"].items()}
+    actual = {name: tests(entry) for name, entry in entries["after"].items()}
+    found["tests"] = [f"the tests of {name} changed" for name in sorted(expected.keys() | actual.keys())
+                      if expected.get(name) != actual.get(name)]
+    overrides = {"before": read_overrides(before), "after": read_overrides(after)}
+    for asset, entry in overrides["after"].items():
+        value = entry.get("owner")
+        if value != overrides["before"].get(asset, {}).get("owner") and value != owners.get(asset):
+            found["owners"].append(f"{asset}: owner {value!r} is not the declared {owners.get(asset)!r}")
+    if key["track"] == "review":
+        for asset in key["logic_changed"]:
+            sides = [meaning(entries[s].get(asset), overrides[s].get(asset)) for s in ("before", "after")]
+            if sides[0] != sides[1]:
+                found["meaning"].append(f"the documented meaning of {asset} changed")
+    return found
+
+
+def lasting(outcomes, project):
+    """The applied edits whose values the end state still shows."""
+    overrides = read_overrides(project)
+
+    def shown(edit):
+        entry, field = overrides.get(edit["asset"], {}), edit["field"]
+        if field == "carry_over":
+            return True
+        if field.startswith("column:"):
+            return entry.get("columns", {}).get(field.removeprefix("column:")) == edit["value"]
+        return entry.get(field) == edit["value"]
+
+    return [o["edit"] for o in outcomes if o["applied"] and shown(o["edit"])]
+
+
+def project_files(project):
+    """The project's files by relative path, without build output."""
+    return {p.relative_to(project).as_posix(): p for p in Path(project).rglob("*")
+            if p.is_file() and not {"target", "logs"} & set(p.relative_to(project).parts)}
+
+
+def schema_entries(project):
+    """Every model entry of the project's schema YAML, by model name."""
+    return {m["name"]: m for path in sorted((Path(project) / "models").rglob("*.yml"))
+            for m in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("models") or []}
+
+
+def tests(entry):
+    return [entry.get("data_tests"), [(c["name"], c.get("data_tests")) for c in entry.get("columns") or []]]
+
+
+def meaning(entry, override):
+    """What a model's docs say it means: its description, column descriptions and grain, where an
+    override replaces the schema YAML."""
+    entry, override = entry or {}, override or {}
+    columns = {c["name"]: c.get("description") for c in entry.get("columns") or []} | override.get("columns", {})
+    grain = (entry.get("config") or {}).get("meta", {}).get("grain")
+    return {"description": override.get("description", entry.get("description")), "columns": columns,
+            "grain": override.get("grain", grain)}
 
 
 def summarize(rows):
