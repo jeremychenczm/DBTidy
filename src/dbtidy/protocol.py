@@ -14,6 +14,9 @@ from dataclasses import dataclass
 
 EXPECTED = ('exactly one JSON object and nothing else: {"type": "tool", "name": <tool name>, "args": {...}} '
             'or {"type": "final", "review": {...}}')
+# A model that writes several calls at once tends to read their rejection as broken tools.
+ONE_CALL = ("one tool call and nothing after it. Its result comes in the next message: the tools work, "
+            "and nothing ran only because the reply held more than one call")
 FENCE = re.compile(r"^```[A-Za-z]*[ \t]*\n(.*)\n[ \t]*```$", re.DOTALL)
 
 
@@ -37,24 +40,24 @@ class Rejection:
         return json.dumps({"type": "error", "received": self.received, "expected": self.expected})
 
 
-def describe_invalid(body, error):
-    """Why a reply is not a single JSON object, in the model's terms."""
+def invalid(body, error):
+    """The rejection of a reply that is not a single JSON object, in the model's terms."""
     start = body.find("{")
     if start == -1:
-        return "text with no JSON object"
+        return Rejection("text with no JSON object")
     decoder = json.JSONDecoder()
     try:
         _, end = decoder.raw_decode(body, start)
     except json.JSONDecodeError:
-        return f"invalid JSON: {error.msg} at line {error.lineno}, column {error.colno}"
+        return Rejection(f"invalid JSON: {error.msg} at line {error.lineno}, column {error.colno}")
     rest = body[end:].strip()
     if "{" in rest:
         try:
             decoder.raw_decode(rest, rest.index("{"))
-            return "more than one JSON object; send one tool call per reply"
+            return Rejection("more than one JSON object; none of them ran", ONE_CALL)
         except json.JSONDecodeError:
             pass
-    return "text before the JSON object" if not rest else "text around the JSON object"
+    return Rejection("text before the JSON object" if not rest else "text around the JSON object")
 
 
 def parse(text, registry):
@@ -68,9 +71,9 @@ def parse(text, registry):
     try:
         value = json.loads(body)
     except json.JSONDecodeError as error:
-        return Rejection(describe_invalid(body, error))
+        return invalid(body, error)
     if isinstance(value, list):
-        return Rejection(f"a JSON array of {len(value)} items; send one tool call per reply")
+        return Rejection(f"a JSON array of {len(value)} items; none of them ran", ONE_CALL)
     if not isinstance(value, dict):
         return Rejection(f"a JSON {type(value).__name__}, not an object")
 

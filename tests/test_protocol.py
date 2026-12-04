@@ -34,8 +34,8 @@ def test_a_final_review_is_accepted():
     ("I will look at the docs first.", "text with no JSON object"),
     (f"Let me check the docs.\n{CALL}", "text before the JSON object"),
     (f"{CALL}\nThat should show the description.", "text around the JSON object"),
-    (f"{CALL}\n{CALL}", "more than one JSON object; send one tool call per reply"),
-    (f"[{CALL}, {CALL}]", "a JSON array of 2 items; send one tool call per reply"),
+    (f"{CALL}\n{CALL}", "more than one JSON object; none of them ran"),
+    (f"[{CALL}, {CALL}]", "a JSON array of 2 items; none of them ran"),
     ('{"type": "tool", "name": "docs", "args": {"asset": "x"},}', "invalid JSON"),
     ('"docs"', "a JSON str, not an object"),
     ('{"tool_call": {"name": "docs", "args": {"asset": "x"}}}', "the object wrapped in 'tool_call'"),
@@ -63,6 +63,13 @@ def test_rejections_say_what_to_send_instead():
     assert bad_args.expected.startswith('args matching {"additionalProperties": false')
     wrapped = protocol.parse('{"tool_call": {"name": "docs", "args": {}}}', TOOLS)
     assert wrapped.expected == protocol.EXPECTED
+
+
+def test_several_calls_at_once_are_told_that_the_tools_work():
+    # A model once wrote a call, then went on to imitate its own tool channel and call again.
+    for reply in (f"{CALL}\nassistant to=docs\n{CALL}", f"[{CALL}, {CALL}]"):
+        assert protocol.parse(reply, TOOLS).expected == protocol.ONE_CALL
+    assert "the tools work" in protocol.ONE_CALL and "nothing after it" in protocol.ONE_CALL
 
 
 def test_a_rejection_is_sent_back_as_an_error_object():
